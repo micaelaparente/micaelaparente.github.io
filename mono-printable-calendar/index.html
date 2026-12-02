@@ -235,6 +235,7 @@ button.t:hover .tt{text-decoration:underline;text-decoration-color:var(--rule);t
 .c.flash{animation:flash 1.8s ease-out}
 .ov{position:fixed;inset:0;background:rgba(22,22,22,.4);display:grid;place-items:center;padding:16px;z-index:30}
 .ov[hidden]{display:none}
+.ov.solid{background:var(--ink)}
 .dlg{background:#fff;border-radius:12px;padding:24px;width:min(440px,100%);box-shadow:0 20px 60px rgba(22,22,22,.25)}
 .dlg h2{font:400 28px/1.1 var(--pixel);margin:0 0 10px;letter-spacing:-.01em}
 .dlgH{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -925,8 +926,10 @@ function abrirDlg(modo,o={}){dlgModo=modo;const e=esc;let h='',t='';
   h=`<form id="fDlg" autocomplete="on"><p>Quem usa a senha antiga perde o acesso.</p><input type="text" name="username" autocomplete="username" value="${e(L.nome)}" hidden>
    ${senha(1,'')}${erro}${pe('','<button class="btn pri">Trocar senha</button>')}</form>`}
  else if(modo==='sair'){t='sair';
-  h=`<p>Sair deste aparelho? O calendário continua online.</p>${pe('','<button class="btn pri" data-a="sairJa">Sair</button>')}`}
- $('#shareH').textContent=t;$('#shareBody').innerHTML=h;$('#dlgX').hidden=dlgPreso();$('#shareDlg').hidden=false;
+  h=`<p>Sair deste aparelho? O calendário continua online, e aqui começa um em branco.</p>${pe('','<button class="btn pri" data-a="sairJa">Sair</button>')}`}
+ $('#shareH').textContent=t;$('#shareBody').innerHTML=h;$('#dlgX').hidden=dlgPreso();
+ // entrando por um endereço (ou senha caiu): fundo escuro, sem mostrar calendário nenhum por trás
+ $('#shareDlg').classList.toggle('solid',modo==='entrar'&&(!!pede||dlgPreso()));$('#shareDlg').hidden=false;
  const n=$('#fNome');if(n&&!n.readOnly){const eco=()=>{const x=$('#fNomeEco');if(x)x.textContent=limpaNome(n.value)||'nome'};eco();n.oninput=()=>{const c=n.selectionStart,v=limpaNome(n.value);if(v!==n.value){n.value=v;n.setSelectionRange(c,c)}eco();if(modo==='salvar')checaNome()}}
  setTimeout(()=>{const f=modo==='salvar'?$('#fNome'):modo==='entrar'?(o.nome?$('#fSenha'):$('#fNome')):modo==='trocar'?$('#fSenha'):null;if(f)f.focus()},50)}
 let nomeT;function checaNome(){clearTimeout(nomeT);nomeT=setTimeout(async()=>{const n=$('#fNome');if(!n||!sb)return;const v=n.value.replace(/-+$/,'');
@@ -953,7 +956,8 @@ $('#shareBody').onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)ret
  else if(k==='copiar'){const u=urlDe(L.nome);trk('online_copiou');try{await navigator.clipboard.writeText(u);toast('Endereço copiado')}catch(_){const i=a.previousElementSibling;i.focus();i.select();toast('Endereço selecionado: copie com Ctrl+C')}}
  else if(k==='sair')abrirDlg('sair');
  else if(k==='sairJa'){
-  trk('online_saiu');const s=L.s;try{localStorage.removeItem(LKEY)}catch(_){}if(sb&&!L.erro)try{await sb.rpc('cal_sair',{p_sessao:s})}catch(_){}location.replace(location.pathname)}};
+  // sair = começar do zero neste aparelho (o calendário salvo continua online). "Usar só este aparelho" (senha caiu) guarda a cópia daqui.
+  trk('online_saiu');const s=L.s;try{localStorage.removeItem(LKEY);if(L.erro&&L.S)localStorage.setItem(KEY,JSON.stringify(L.S));else{localStorage.removeItem(KEY);sessionStorage.setItem('saiu',L.nome)}}catch(_){}if(sb&&!L.erro)try{await sb.rpc('cal_sair',{p_sessao:s})}catch(_){}location.replace(location.pathname)}};
 $('#shareBody').onsubmit=async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('.btn.pri'),sn=$('#fSenha'),senhaV=sn.value,n=$('#fNome'),nome=n?n.value.replace(/-+$/,''):L&&L.nome;
  if(!sb){mostraErro('sem_rede');return}if(n&&!nomeOk(nome)){mostraErro('nome_invalido');return}if(senhaV.length<8){mostraErro('senha_curta');return}
  sn.type='password';btn.disabled=true;mostraErro('');let r;
@@ -975,12 +979,12 @@ $('#resetBtn').onclick=()=>{
  toast('Tudo apagado',()=>apply(old))};
 
 (async()=>{statusLink();if(L&&!pede&&!hashNome())history.replaceState(null,'',urlDe(L.nome));
+ // pedir a senha já, antes de carregar a conexão, para não aparecer calendário nenhum por trás
+ if(pede){trk('online_endereco');abrirDlg('entrar',{nome:pede})}else if(L&&L.erro)abrirDlg('entrar',{nome:L.nome});
  try{await loadJs('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js');sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}})}
  catch(e){sb=null;if(L)setStatus('Sem conexão');return}
  $('#shareBtn').hidden=false;
- if(pede){trk('online_endereco');abrirDlg('entrar',{nome:pede})}
- if(L&&L.erro)abrirDlg('entrar',{nome:L.nome,msg:'A senha deste calendário foi trocada, ou este aparelho saiu dele. Digite a senha para continuar.'});
- else if(L){trk('online_abriu');await sync(true);iniciarPoll()}})();
+ if(L&&!L.erro){trk('online_abriu');await sync(true);iniciarPoll()}})();
 
 function loadJs(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 
@@ -1002,6 +1006,7 @@ window.addEventListener('afterprint',()=>{$('#printRoot').innerHTML=''});
 $('#prGo').onclick=()=>{const ms=prMode==='all'?[...Array(12).keys()]:prMode==='cur'?[cur]:[...prSel].sort((x,y)=>x-y);if(!ms.length)return;trk('imprimir');trk('imprimir_'+(prMode==='cur'?'mes_atual':prMode==='all'?'ano_todo':'escolhidos'));ctag('imprimiu','sim');ctag('imprimiu_meses',ms.length);try{window.clarity&&clarity('upgrade','imprimir')}catch(e){}printMonths(ms)};
 renderPrint();
 
+{let x=null;try{x=sessionStorage.getItem('saiu');sessionStorage.removeItem('saiu')}catch(_){}if(x)setTimeout(()=>toast(`Você saiu de ${x}. Este é um calendário novo.`),300)}
 buildStrip();setView(S.items.length?'mine':'new');ctag('visita',S.updatedAt?'volta':'primeira');tagState();renderAll();scale();requestAnimationFrame(()=>goto(cur,'auto'));
 }
 </script>
