@@ -165,17 +165,6 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
 .kind{flex:none;width:28px;height:28px;border-radius:var(--r);background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted)}
 .empty{font-size:14px;color:var(--muted);padding:10px 0}
 
-.sug{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--rule)}
-.sug:last-child{border-bottom:0}
-.sug .t{flex:1;line-height:1.3}
-.sug .t small{display:block;color:var(--muted);font-size:13px}
-.sug input.day{width:64px;height:36px;border:1px solid var(--rule);border-radius:var(--r);background:#fff;text-align:center;font-size:16px}
-.sugAct{display:flex;gap:4px;align-items:center}
-.sugH{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:28px 0 4px}
-.sugH h3{margin:0}
-.sug small input.day{height:28px;width:48px;font:500 14px var(--mono);margin:2px 0 2px 4px;padding:0}
-.sug .add{width:34px;height:34px;border-radius:var(--r);border:1px solid var(--rule);background:#fff;font:400 18px/1 var(--mono);flex:none;color:var(--ink)}
-.sug .add:hover{border-color:var(--ink)}
 
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:var(--r);display:flex;gap:14px;align-items:center;font-size:14px;transition:transform .2s;z-index:40;max-width:calc(100vw - 24px)}
 .toast.on{transform:translateX(-50%) translateY(0)}
@@ -199,9 +188,21 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
 .vsw{position:sticky;top:0;z-index:3;background:var(--card);margin:-18px -20px 6px;padding:14px 20px 12px}
 .vsw button i{font:500 11px/1 var(--mono);font-style:normal;margin-left:4px;opacity:.7}
 .ic{flex:none;width:28px;height:28px;display:grid;place-items:center;color:var(--ink)}
-.ic .cb{width:14px;height:14px;border:1.5px solid currentColor;border-radius:2px}
-.ic .dt{width:9px;height:9px;border-radius:50%;background:currentColor}
-.ic svg{width:17px;height:17px}
+.ic svg{width:16px;height:16px}
+.add{width:34px;height:34px;border-radius:var(--r);border:1px solid var(--rule);background:#fff;font:400 18px/1 var(--mono);flex:none;color:var(--ink)}
+.add:hover{border-color:var(--ink)}
+.add[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.seg.icons button{height:40px;padding:0;display:grid;place-items:center;color:var(--ink)}
+.seg.icons svg{width:16px;height:16px}
+.seg.icons .fl{font:500 11px var(--mono);border:1.5px solid currentColor;border-radius:3px;padding:0 3px}
+#sugs h4{display:flex;align-items:baseline;gap:12px;scroll-margin-top:72px}
+#sugs h4 span{flex:1}
+.mini{border:0;background:none;padding:2px 0;font:400 12.5px var(--sans);letter-spacing:0;text-transform:none;color:var(--muted)}
+.mini:hover{color:var(--red)}
+.mini.r{color:var(--red)}
+.rowH .t small.nt{font:400 12.5px/1.35 var(--sans)}
+.todo li.off{border:0;padding:20px 0 0;font-size:13.5px;color:var(--muted)}
+.todo li.off .link{font-size:13.5px;padding:2px}
 .ic .fl{font:500 11px var(--mono);border:1.5px solid currentColor;border-radius:3px;padding:0 3px}
 .todo{list-style:none;margin:0;padding:0}
 .todo h4{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 4px}
@@ -222,16 +223,8 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
 .ed label.f em{font-style:normal;text-transform:none;letter-spacing:0;font-family:var(--sans);color:#a3a39c}
 .ed .row{margin:0}
 .ed select.in{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b6b66' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 12px center/10px;padding-right:30px}
-.seg.kinds button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:auto;padding:6px 0 7px;font-size:12px}
-.seg.kinds .ic{width:20px;height:20px}
 .seg.wds button{font:500 12px var(--mono);padding:0}
 .edFoot{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
-.cats{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
-.cats button{height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:var(--r);background:#fff;font:500 14px var(--sans);color:var(--muted);display:inline-flex;gap:6px;align-items:center}
-.cats button:hover{border-color:#9a9a94;color:var(--ink)}
-.cats button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.cats button i{font:500 11px/1 var(--mono);font-style:normal;color:var(--muted)}
-.sug .add[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .blank{margin:2px 0 0;font-size:14px}
 @keyframes flash{0%,55%{box-shadow:inset 0 0 0 4px var(--red)}100%{box-shadow:inset 0 0 0 4px transparent}}
 .c.flash{animation:flash 1.8s ease-out}
@@ -244,6 +237,11 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
 .lnk .in{font:400 13px var(--mono);color:var(--muted);text-overflow:ellipsis}
 .lnk .btn{flex:none}
 .dlg .link.sm{font-size:14px;margin-top:4px}
+.dlg p.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.dlg p.note.err{color:var(--red)}
+.dlg .lnk{margin-bottom:0}
+.dlg #fSenha{color:var(--ink)}
+.dlg form>p:first-child{margin-bottom:4px}
 /* link só para ver: some tudo que edita; fica a folha e o imprimir */
 .ro .tabs button[data-t=vis],.ro .tabs button[data-t=lem]{display:none}
 @media(max-width:700px){.ro .tabs{grid-template-columns:minmax(0,1fr)}}
@@ -273,9 +271,7 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
 .c .its{display:flex;flex-direction:column;gap:1px;margin-top:4px}
 .it{font:500 8px/1.25 var(--mono);letter-spacing:.04em;text-transform:uppercase;font-stretch:100%;min-height:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px}
 .it span{overflow:hidden;text-overflow:ellipsis}
-.it .cb{flex:none;width:8px;height:8px;border:1.1px solid #000}
-.it .dt{flex:none;width:6px;height:6px;border-radius:50%;background:#000;margin:0 1px}
-.it svg{flex:none;width:10px;height:10px}
+.it svg{flex:none;width:9px;height:9px}
 .it.more{color:#666}
 .lines{flex:1;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;margin-top:2px}
 .lines i{flex:none;height:17px;border-bottom:1px dashed #c9c9c9}
@@ -320,8 +316,8 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
     <div class="yearSel" aria-label="Ano"><button id="yPrev" aria-label="Ano anterior">‹</button><b id="yLbl">2027</b><button id="yNext" aria-label="Próximo ano">›</button></div>
   </div>
   <div class="acct">
-    <span class="status label"><span class="dot"></span><span id="status">Salvo neste aparelho</span></span>
-    <button class="btn ghost sm" id="shareBtn" aria-label="Compartilhar" hidden><span class="lg">Compartilhar</span><span class="sh">Link</span></button>
+    <span class="status label"><span class="dot"></span><span id="status">Salvo só neste aparelho</span></span>
+    <button class="btn ghost sm" id="shareBtn" aria-label="Salvar online" hidden><span class="lg">Salvar online</span><span class="sh">Salvar</span></button>
   </div>
   <div class="tabs" role="tablist" aria-label="Ajustes">
     <button role="tab" data-t="vis" aria-selected="false" aria-controls="drawer"><i>01</i>Estilo</button>
@@ -380,8 +376,8 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
 
         <h3>Sugestões</h3>
         <div class="locLine">Para <b id="locTxt">Brasil</b><button class="link" id="locBtn">escolher cidade</button></div>
-        <div class="cats" id="cats" role="group" aria-label="Categorias de sugestões"></div>
-        <div id="sugs"></div>
+        <p class="msg" style="margin-top:0">Toque numa sugestão para ajustar o texto, o ícone e a data antes de adicionar.</p>
+        <ul class="todo" id="sugs" data-clarity-mask="True"></ul>
         <p class="note" style="margin-top:14px">Datas de impostos e documentos mudam por estado e por ano: confira antes de imprimir.</p>
       </div>
     </div>
@@ -434,19 +430,23 @@ let tagT;function tagState(){clearTimeout(tagT);tagT=setTimeout(()=>{const it=S.
  ctag('opcoes',Object.keys(S.opts).filter(k=>k!=='grid'&&S.opts[k]));ctag('ano',S.year);
  ctag('lembretes',faixa(it.length));ctag('lembretes_n',it.length);ctag('aniversarios',faixa(c('aniv')));ctag('tarefas',faixa(c('tarefa')));ctag('eventos',faixa(c('evento')));ctag('feriados_locais',faixa(c('feriado')));
  ctag('repeticoes',[...new Set(it.map(i=>i.r))]);ctag('sugestoes_usadas',it.filter(i=>i.sk&&!i.sk.startsWith('loc:')).map(i=>i.sk));
- ctag('local',S.loc?S.loc.uf:'nenhum');ctag('link',L?(L.modo||'abrindo'):'nenhum')},800)}
+ ctag('icones',[...new Set(it.map(icOf))]);ctag('local',S.loc?S.loc.uf:'nenhum');ctag('online',L?'sim':'nao')},800)}
 
 // Fonte do cabeçalho e dos números e grade: ajustes independentes. Geist Pixel vem embutida (é a do site); as demais do Google Fonts.
 const FONTS={pixel:'Geist Pixel',geist:'Geist',mono:'Geist Mono',inter:'Inter',archivo:'Archivo',wide:'Archivo Expanded',grotesk:'Space Grotesk',iserif:'Instrument Serif'};
 const GRIDS=['full','rows'];
 const DEF={year:2027,font:'pixel',wk:0,sub:'',hs:'m',loc:null,locAsked:false,opts:{lines:true,hol:true,shHol:true,shWk:false,out:true,notes:false,grid:'full'},items:[],sug:{},updatedAt:0,owner:null};
-/* Calendário compartilhado: o link (#e=token ou #v=token) é o acesso. L fica guardado no aparelho com a cópia do calendário;
-   o calendário próprio do aparelho (KEY) não é tocado enquanto um link está aberto. */
+/* Calendário salvo online: nome + senha (supabase/compartilhar.sql). L = {nome, s: sessão, S: cópia, base} fica no aparelho;
+   o calendário próprio do aparelho (KEY) não é tocado enquanto um calendário online está aberto. */
 const LKEY='meu-calendario-link';
-const hashTok=()=>{const m=location.hash.match(/^#[ev]=([0-9a-f]{32})$/);return m?m[1]:null};
+const hashNome=()=>{let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}h=h.toLowerCase();return /^[a-z0-9]+(-[a-z0-9]+)*$/.test(h)&&h.length>=3&&h.length<=40?h:null};
+const urlDe=n=>location.origin+location.pathname+'#'+n;
 let L=null;try{L=JSON.parse(localStorage.getItem(LKEY))}catch(e){}
-if(L&&!/^[0-9a-f]{32}$/.test(L.t||''))L=null;
-{const t=hashTok();if(t&&(!L||L.t!==t))L={t,novo:true}}
+// modelo antigo (link com token): o que estava no aparelho volta a ser o calendário do aparelho
+if(L&&!L.nome){try{if(L.S){const k=localStorage.getItem(KEY);if(k)localStorage.setItem(KEY+'-antes-do-nome',k);localStorage.setItem(KEY,JSON.stringify(L.S))}localStorage.removeItem(LKEY)}catch(e){}L=null}
+if(L&&!L.s)L=null;
+if(/^#[ev]=/.test(location.hash))history.replaceState(null,'',location.pathname);
+let pede=null;{const n=hashNome();if(n&&(!L||L.nome!==n))pede=n}// nome no endereço que este aparelho ainda não abriu
 const storeL=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}};
 let S=load();
 function load(){if(L)return L.S?fix(L.S):Object.assign(structuredClone(DEF),{locAsked:true});try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.items)return fix(j)}catch(e){}return structuredClone(DEF)}
@@ -471,7 +471,7 @@ function occurs(it,y,m,d,wd){const D=dim(y,m);switch(it.r){
 function wdText(ws){const n=ws.map(w=>DL[w].toLowerCase());if(ws.length===7)return'Todo dia';if(ws.length>2&&ws.at(-1)-ws[0]===ws.length-1)return`De ${n[0]} a ${n.at(-1)}`;return(ws[0]===0||ws[0]===6?'Todo ':'Toda ')+(n.length>1?n.slice(0,-1).join(', ')+' e '+n.at(-1):n[0])}
 function ruleText(it){switch(it.r){
  case'once':return`${pad(it.d)}/${pad(it.m+1)}/${it.y}`;
- case'yearly':return`Todo ano em ${pad(it.d)}/${pad(it.m+1)}`+(it.age&&it.by?` · nasceu em ${it.by}`:'');
+ case'yearly':return`Todo ano em ${pad(it.d)}/${pad(it.m+1)}`+(it.age&&it.by?` · ${it.sk==='nosso'?'desde':'nasceu em'} ${it.by}`:'');
  case'monthly':return`Todo dia ${it.d}`;
  case'weekly':return wdText(it.wds||[it.wd]);
  case'everyN':return`A cada ${it.n} meses, dia ${it.d}, a partir de ${MES[it.m].toLowerCase()}`;
@@ -479,28 +479,44 @@ function ruleText(it){switch(it.r){
  case'nth':return`${it.nth}º ${DL[it.wd].toLowerCase()} de ${MES[it.m].toLowerCase()}`;}return''}
 
 /* ---------- suggestions ----------
-   Um pacote por região: categorias com até 3 sugestões que servem para quase todo mundo.
+   Um pacote por região, em seções (Para todos, Casa, Carro, Pet) que aparecem todas numa lista só.
+   ask: a data é de cada um (aniversário, seguro, aluguel): o + abre o editor em vez de adicionar uma data inventada.
+   name: o título vira o nome (ex.: "Nina", e a folha mostra "Nina · 3").
    Para uma versão em outro país/idioma, acrescente um pacote com o mesmo formato (ex.: US com títulos em inglês);
    sugPack() escolhe pelo país do local salvo (S.loc.country) e cai no Brasil se não houver.
    Os k são estáveis: é por eles que o app sabe se a sugestão já está na lista (items[].sk). */
 const SUGS={
- BR:{name:'Brasil',cats:[
-  {id:'datas',name:'Datas comemorativas',items:[
-   {k:'maes',title:'Dia das Mães',kind:'evento',r:'nth',m:4,wd:0,nth:2},
-   {k:'pais',title:'Dia dos Pais',kind:'evento',r:'nth',m:7,wd:0,nth:2},
-   {k:'namor',title:'Dia dos Namorados',kind:'evento',r:'yearly',m:5,d:12}]},
-  {id:'carro',name:'Carro',items:[
-   {k:'ipva',title:'Pagar IPVA',kind:'tarefa',r:'yearly',m:0,d:15,note:'Varia por estado e final da placa'},
-   {k:'lic',title:'Licenciamento do carro',kind:'tarefa',r:'yearly',m:6,d:15,note:'Depende do Detran do seu estado'},
-   {k:'carro',title:'Revisão do carro',kind:'tarefa',r:'everyN',n:6,m:5,d:10}]},
-  {id:'saude',name:'Saúde',items:[
-   {k:'checkup',title:'Check-up anual',kind:'tarefa',r:'yearly',m:7,d:15},
-   {k:'dent',title:'Dentista',kind:'tarefa',r:'everyN',n:6,m:3,d:10},
-   {k:'gripe',title:'Vacina da gripe',kind:'tarefa',r:'yearly',m:3,d:15,note:'A campanha costuma começar em abril'}]},
-  {id:'casa',name:'Casa',items:[
-   {k:'iptu',title:'Pagar IPTU',kind:'tarefa',r:'yearly',m:1,d:10,note:'A cota única costuma vencer em fevereiro'},
-   {k:'cxagua',title:'Limpar a caixa d’água',kind:'tarefa',r:'everyN',n:6,m:0,d:10},
-   {k:'filtro',title:'Trocar filtro de água',kind:'tarefa',r:'everyN',n:6,m:2,d:1}]}]}};
+ BR:{name:'Brasil',secs:[
+  {id:'all',name:'Para todos',items:[
+   {k:'nosso',title:'Nosso aniversário',ic:'cake',kind:'aniv',r:'yearly',ask:1,note:'De namoro ou de casamento'},
+   {k:'maes',title:'Dia das Mães',ic:'cake',kind:'evento',r:'nth',m:4,wd:0,nth:2},
+   {k:'pais',title:'Dia dos Pais',ic:'cake',kind:'evento',r:'nth',m:7,wd:0,nth:2},
+   {k:'namor',title:'Dia dos Namorados',ic:'cake',kind:'evento',r:'yearly',m:5,d:12},
+   {k:'ir',title:'Declarar o Imposto de Renda',ic:'cb',kind:'tarefa',r:'yearly',m:4,d:15,note:'O prazo costuma terminar no fim de maio'},
+   {k:'checkup',title:'Check-up anual',ic:'cb',kind:'tarefa',r:'yearly',m:7,d:15},
+   {k:'dent',title:'Dentista',ic:'cb',kind:'tarefa',r:'everyN',n:6,m:3,d:10},
+   {k:'gripe',title:'Vacina da gripe',ic:'cb',kind:'tarefa',r:'yearly',m:3,d:15,note:'A campanha costuma começar em abril'}]},
+  {id:'home',name:'Casa',items:[
+   {k:'aluguel',title:'Pagar o aluguel',ic:'home',kind:'tarefa',r:'monthly',d:5,ask:1},
+   {k:'condo',title:'Pagar o condomínio',ic:'home',kind:'tarefa',r:'monthly',d:10,ask:1},
+   {k:'reajuste',title:'Reajuste do aluguel',ic:'home',kind:'tarefa',r:'yearly',ask:1,note:'No aniversário do contrato'},
+   {k:'iptu',title:'Pagar IPTU',ic:'home',kind:'tarefa',r:'yearly',m:1,d:10,note:'A cota única costuma vencer em fevereiro. No aluguel, veja se vem no contrato'},
+   {k:'seghome',title:'Renovar o seguro da casa',ic:'home',kind:'tarefa',r:'yearly',ask:1,note:'No vencimento da apólice'},
+   {k:'cxagua',title:'Limpar a caixa d’água',ic:'home',kind:'tarefa',r:'everyN',n:6,m:0,d:10},
+   {k:'filtro',title:'Trocar filtro de água',ic:'home',kind:'tarefa',r:'everyN',n:6,m:2,d:1},
+   {k:'arcond',title:'Limpar o ar-condicionado',ic:'home',kind:'tarefa',r:'everyN',n:6,m:2,d:15}]},
+  {id:'car',name:'Carro',items:[
+   {k:'ipva',title:'Pagar IPVA',ic:'car',kind:'tarefa',r:'yearly',m:0,d:15,note:'Varia por estado e final da placa'},
+   {k:'lic',title:'Licenciamento do carro',ic:'car',kind:'tarefa',r:'yearly',m:6,d:15,note:'Depende do Detran do seu estado'},
+   {k:'carro',title:'Revisão do carro',ic:'car',kind:'tarefa',r:'everyN',n:6,m:5,d:10},
+   {k:'segcarro',title:'Renovar o seguro do carro',ic:'car',kind:'tarefa',r:'yearly',ask:1,note:'No vencimento da apólice'},
+   {k:'cnh',title:'Renovar a CNH',ic:'car',kind:'tarefa',r:'once',ask:1,note:'A validade está na carteira'}]},
+  {id:'pet',name:'Pet',items:[
+   {k:'petniver',title:'Aniversário do pet',ic:'pet',kind:'aniv',r:'yearly',ask:1,name:1},
+   {k:'petvac',title:'Vacinas anuais do pet',ic:'pet',kind:'tarefa',r:'yearly',ask:1,note:'Na data da última dose'},
+   {k:'antipulga',title:'Antipulgas',ic:'pet',kind:'tarefa',r:'monthly',d:1,note:'Se o produto dura 3 meses, troque a repetição'},
+   {k:'vermif',title:'Vermífugo',ic:'pet',kind:'tarefa',r:'everyN',n:3,m:0,d:10},
+   {k:'vet',title:'Check-up no veterinário',ic:'pet',kind:'tarefa',r:'yearly',m:8,d:10}]}]}};
 function sugPack(){return SUGS[(S.loc&&S.loc.country)||'BR']||SUGS.BR}
 
 /* ---------- month model ---------- */
@@ -510,9 +526,25 @@ function monthDays(y,m){
   const loc=its.filter(i=>i.kind==='feriado');const hol=H[m+'-'+d]||(loc[0]&&loc[0].title)||'';
   out.push({d,wd,hol,its:its.filter(i=>i.kind!=='feriado').sort((a,b)=>'aniv evento tarefa'.indexOf(a.kind)-'aniv evento tarefa'.indexOf(b.kind))})}
  return out}
-const CAKE='<svg viewBox="0 0 10 10"><path d="M1 9.3h8V5.6H1zM2.2 5.6V4h5.6v1.6M5 4V2.4" stroke="#000" stroke-width="1" fill="none"/><circle cx="5" cy="1.3" r=".8" fill="#000"/></svg>';
+/* ícones: pixel 8×8, como o ponto do site; um path preto só, para sair limpo na impressão.
+   it.ic é opcional: sem ele, vale o ícone da sugestão de origem (sk) ou o do tipo (kind). Resolvido na hora de desenhar,
+   para não carimbar campo novo nos lembretes antigos (isso contaria como mudança e atropelaria o outro aparelho). */
+const PX={
+ cb:['........','.######.','.#....#.','.#....#.','.#....#.','.#....#.','.######.','........'],
+ dt:['........','........','...##...','..####..','..####..','...##...','........','........'],
+ pet:['...##...','##.##.##','##....##','........','..####..','.######.','.######.','..####..'],
+ car:['........','.######.','.#....#.','########','#.####.#','########','##....##','##....##'],
+ home:['...##...','..####..','.######.','########','.######.','.##..##.','.##..##.','.##..##.']};
+const ICO=Object.fromEntries(Object.entries(PX).map(([k,rows])=>{let d='';rows.forEach((r,y)=>{for(let x=0;x<8;){if(r[x]==='#'){const a=x;while(r[x]==='#')x++;d+=`M${a} ${y}h${x-a}v1h-${x-a}z`}else x++}});
+ return[k,`<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`]}));
+// a celebração é a exceção: estrela cheia de pontas arredondadas (contorno da mesma cor com junção redonda), legível a 9px impressa
+ICO.cake='<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M4 1.2L4.97 3.02L7 3.38L5.57 4.86L5.85 6.9L4 6L2.15 6.9L2.43 4.86L1 3.38L3.03 3.02Z" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+const ICN={cb:'Tarefa',dt:'Evento',cake:'Aniversário ou celebração',pet:'Pet',car:'Carro',home:'Casa',hol:'Feriado'};
+const KIC={tarefa:'cb',evento:'dt',aniv:'cake'};
+function icOf(it){if(it.kind==='feriado')return'hol';if(ICO[it.ic])return it.ic;const s=it.sk&&sugByK(it.sk);return s&&ICO[s.ic]?s.ic:KIC[it.kind]||'cb'}
+const icSvg=k=>k==='hol'?'<span class="fl">F</span>':ICO[k]||ICO.cb;
 function itemHTML(it,y){let t=esc(it.title);if(it.kind==='aniv'&&it.age&&it.by&&y>it.by)t+=` · ${y-it.by}`;
- const g=it.kind==='aniv'?CAKE:it.kind==='tarefa'?'<span class="cb"></span>':'<span class="dt"></span>';return`<div class="it">${g}<span>${t}</span></div>`}
+ return`<div class="it">${ICO[icOf(it)]||ICO.cb}<span>${t}</span></div>`}
 function sheetHTML(y,m){
  const o=S.opts,days=monthDays(y,m),f=(new Date(y,m,1).getDay()-S.wk+7)%7,D=days.length,R=Math.ceil((f+D)/7);
  const cls=['sheet','f-'+S.font,'g-'+o.grid,'hs-'+(S.hs||'m'),o.lines?'':'noLines',o.shHol?'shHol':'',o.shWk?'shWk':'',o.out?'':'noOut'].join(' ');
@@ -603,18 +635,16 @@ function fillCities(){const uf=$('#ufSel').value,c=$('#citySel');if(!uf){c.inner
 $('#ufSel').onchange=fillCities;
 $('#locSkip').onclick=()=>{trk('local_agora_nao');S.locAsked=true;$('#locDlg').hidden=true;save()};
 $('#locOk').onclick=()=>{const uf=$('#ufSel').value;if(!uf){$('#ufSel').focus();return}S.loc={uf,city:$('#citySel').value||'—'};trk('escolheu_local');S.locAsked=true;$('#locDlg').hidden=true;
- const n=locSugs().filter(s=>!hasSug(s.k)).length;if(n)sugCat='loc';commit();renderLoc();tab('lem');setView('new');
+ const n=locSugs().filter(s=>!hasSug(s.k)).length;hid.delete('loc');storeHid();commit();renderLoc();tab('lem');setView('new');
+ if(n)requestAnimationFrame(()=>{const h=$('#sugs h4[data-sec="loc"]');if(h)h.scrollIntoView({block:'start',behavior:'smooth'})});
  toast(n?`${n} feriados locais nas sugestões`:'Sem feriados extras para esse local')};
 $('#locBtn').onclick=openLoc;
 function renderLoc(){const p=sugPack(),l=locName();$('#locTxt').textContent=p.name+(l?' · '+l:'');$('#locBtn').textContent=S.loc?'trocar':'escolher cidade (opcional)'}
 
 /* ---------- to-do list ---------- */
-const KORD=['tarefa','aniv','evento','feriado'];
-function kIcon(k){return k==='aniv'?CAKE.replace(/stroke="#000"/,'stroke="currentColor"').replace('fill="#000"','fill="currentColor"'):k==='tarefa'?'<span class="cb"></span>':k==='evento'?'<span class="dt"></span>':'<span class="fl">F</span>'}
-const KNAME={tarefa:'Tarefa',aniv:'Aniversário',evento:'Evento',feriado:'Feriado'};
 /* ---------- meus lembretes: lista + editor na própria linha ---------- */
 let lemV='mine',openId=null;
-function setView(v){lemV=v;$$('#lemView button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#v-mine').hidden=v!=='mine';$('#v-new').hidden=v!=='new'}
+function setView(v){if(v!=='new'&&draft){draft=null;renderSugs()}lemV=v;$$('#lemView button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#v-mine').hidden=v!=='mine';$('#v-new').hidden=v!=='new'}
 $('#lemView').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v!=='mine')closeEd(false);setView(b.dataset.v);trk('lembretes_'+(b.dataset.v==='mine'?'meus':'adicionar'));$('.dBody').scrollTop=0};
 // primeira vez que o lembrete aparece no ano mostrado (ou no ano dele, se for de outro ano)
 function firstOcc(it){if(it.r==='once')return it.y!=null?{y:it.y,m:it.m,d:it.d}:null;
@@ -627,22 +657,23 @@ const MOS=n=>MES.map((x,k)=>OPT(n,k,x)).join('');
 function rowHead(i){const fo=firstOcc(i),open=openId===i.id;
  const age=i.kind==='aniv'&&i.age&&i.by&&S.year>i.by?` <span class="age">· faz ${S.year-i.by}</span>`:'';
  const go=fo?`<button class="go" data-go="${i.id}" aria-label="Ver em ${MES[fo.m].toLowerCase()}${fo.y!==S.year?' de '+fo.y:''}">${MES[fo.m].slice(0,3).toLowerCase()}${fo.y!==S.year?' '+fo.y:''} ›</button>`:'';
- return`<div class="rowH"><span class="ic" title="${KNAME[i.kind]}">${kIcon(i.kind)}</span><button class="t" data-ed="${i.id}" aria-expanded="${open}"><span class="tt">${i.title?esc(i.title):'<em>Sem título</em>'}</span>${age}<small>${ruleText(i)}</small></button>${go}</div>`}
+ return`<div class="rowH"><span class="ic" title="${ICN[icOf(i)]}">${icSvg(icOf(i))}</span><button class="t" data-ed="${i.id}" aria-expanded="${open}"><span class="tt">${i.title?esc(i.title):'<em>Sem título</em>'}</span>${age}<small>${ruleText(i)}</small></button>${go}</div>`}
 function whenHTML(it){switch(it.r){
  case'once':return`<label class="f">Data</label><input class="in" type="date" data-f="date" value="${it.y}-${pad(it.m+1)}-${pad(it.d)}">`;
  case'yearly':return`<div class="row"><div><label class="f">Dia</label><select class="in" data-f="d">${DAYS(it.d)}</select></div><div><label class="f">Mês</label><select class="in" data-f="m">${MOS(it.m)}</select></div></div>`+
-  (it.kind==='aniv'?`<label class="f">Ano de nascimento <em>opcional, mostra a idade</em></label><input class="in" type="number" inputmode="numeric" min="1900" max="${S.year}" placeholder="1990" data-f="by" value="${it.by||''}">`:'');
+  (it.kind==='aniv'?`<label class="f">Ano de nascimento ou de início <em>opcional, mostra quantos anos faz</em></label><input class="in" type="number" inputmode="numeric" min="1900" max="${S.year}" placeholder="1990" data-f="by" value="${it.by||''}">`:'');
  case'monthly':return`<label class="f">Dia do mês</label><select class="in" data-f="d">${DAYS(it.d)}</select>`;
  case'weekly':return`<label class="f">Dias da semana <em>toque em quantos quiser</em></label><div class="seg wds">${DS.map((n,k)=>`<button type="button" data-wd="${k}" aria-pressed="${(it.wds||[it.wd]).includes(k)}">${n}</button>`).join('')}</div>`;
  case'everyN':{const ns=[...new Set([2,3,4,6,it.n])].sort((a,b)=>a-b);return`<label class="f">Repetir a cada</label><select class="in" data-f="n">${ns.map(n=>OPT(it.n,n,n+' meses')).join('')}</select>`+
   `<div class="row"><div><label class="f">Primeira vez: dia</label><select class="in" data-f="d">${DAYS(it.d)}</select></div><div><label class="f">Mês</label><select class="in" data-f="m">${MOS(it.m)}</select></div></div>`}
  default:{const fo=firstOcc(it);return`<p class="note" style="margin-top:12px">${ruleText(it)}${fo&&it.r==='nth'?'':fo?` · ${pad(fo.d)}/${pad(fo.m+1)} em ${fo.y}`:''}. A data muda a cada ano; para fixar um dia, escolha outra repetição.</p>`}}}
-function edHTML(it){const mov=it.r==='nth'||it.r==='easter';
- return`<div class="ed"><label class="f" for="ed-t">Texto</label><input class="in" id="ed-t" data-f="title" maxlength="60" value="${esc(it.title)}" placeholder="O que lembrar">`+
- `<label class="f">Ícone</label><div class="seg kinds">${KORD.map(k=>`<button type="button" data-kind="${k}" aria-pressed="${k===it.kind}"><span class="ic">${kIcon(k)}</span>${KNAME[k]}</button>`).join('')}</div>`+
+function edHTML(it){const mov=it.r==='nth'||it.r==='easter',dr=isDraft(it),ic=icOf(it);
+ return`<div class="ed"><label class="f" for="ed-t">${dr&&draft.s.name?'Nome':'Texto'}</label><input class="in" id="ed-t" data-f="title" maxlength="60" value="${esc(it.title)}" placeholder="${dr&&draft.s.name?'Ex.: Nina':'O que lembrar'}">`+
+ `<label class="f">Ícone <em>${ICN[ic]}</em></label><div class="seg icons">${Object.keys(ICN).map(k=>`<button type="button" data-ic="${k}" aria-pressed="${k===ic}" aria-label="${ICN[k]}" title="${ICN[k]}">${icSvg(k)}</button>`).join('')}</div>`+
  `<label class="f" for="ed-r">Repete</label><select class="in" id="ed-r" data-f="r">${mov?OPT(1,1,'Data móvel'):''}${Object.entries(RN).filter(([k])=>!(it.kind==='aniv'&&k==='once')).map(([k,l])=>OPT(it.r,k,l)).join('')}</select>`+
  `<div class="when">${whenHTML(it)}</div>`+
- `<div class="edFoot"><button type="button" class="link" data-del="${it.id}">Remover</button><button type="button" class="btn sm pri" data-done>Pronto</button></div></div>`}
+ (dr?`<div class="edFoot"><button type="button" class="link" data-cancel>Cancelar</button><button type="button" class="btn sm pri" data-addraft>Adicionar</button></div></div>`
+ :`<div class="edFoot"><button type="button" class="link" data-del="${it.id}">Remover</button><button type="button" class="btn sm pri" data-done>Pronto</button></div></div>`)}
 function renderItems(){
  $('#cntMine').textContent=S.items.length?S.items.length:'';
  if(openId&&!S.items.some(i=>i.id===openId))openId=null;
@@ -655,9 +686,9 @@ function renderItems(){
   h+=`<li data-id="${x.i.id}"${openId===x.i.id?' class="open"':''}>${rowHead(x.i)}${openId===x.i.id?edHTML(x.i):''}</li>`}
  $('#items').innerHTML=h||`<li class="empty">Nenhum lembrete ainda. <button class="link" id="goNew">Adicionar o primeiro</button></li>`}
 // mexe só na linha aberta, para não perder o foco enquanto a pessoa digita
-function patch(it,full){save();render();const li=$(`#items li[data-id="${CSS.escape(it.id)}"]`);if(!li)return;
- if(full){const a=document.activeElement,sel=a&&a.closest('.ed')?['data-kind','data-wd','data-f'].map(x=>a.getAttribute(x)&&`[${x}="${a.getAttribute(x)}"]`).find(Boolean):null;li.innerHTML=rowHead(it)+edHTML(it);if(sel){const n=li.querySelector(sel);if(n)n.focus()}}
- else li.querySelector('.rowH').outerHTML=rowHead(it)}
+function patch(it,full){const dr=isDraft(it);if(!dr){save();render()}const li=$(`li[data-id="${CSS.escape(it.id)}"]`);if(!li)return;const head=dr?sugHead(draft.s,it):rowHead(it);
+ if(full){const a=document.activeElement,sel=a&&a.closest('.ed')?['data-ic','data-wd','data-f'].map(x=>a.getAttribute(x)&&`[${x}="${a.getAttribute(x)}"]`).find(Boolean):null;li.innerHTML=head+edHTML(it);if(sel){const n=li.querySelector(sel);if(n)n.focus()}}
+ else li.querySelector('.rowH').outerHTML=head}
 function openItem(id,jump){setView('mine');openId=id;renderItems();const li=$(`#items li[data-id="${CSS.escape(id)}"]`);if(li){li.scrollIntoView({block:'nearest'});const t=li.querySelector('#ed-t');if(t&&!t.value)t.focus()}if(jump)goItem(id)}
 function closeEd(rerender=true){const it=S.items.find(i=>i.id===openId);openId=null;
  if(it&&!it.title.trim()){S.items=S.items.filter(i=>i!==it);commit();return}if(rerender)renderItems()}
@@ -665,6 +696,9 @@ function goItem(id){const it=S.items.find(i=>i.id===id),fo=it&&firstOcc(it);if(!
  if(fo.y!==S.year){S.year=fo.y;save();renderNow();renderItems();renderSugs()}setCur(fo.m,true);
  setTimeout(()=>{const c=strip.querySelector(`.c[data-d="${fo.y}-${pad(fo.m+1)}-${pad(fo.d)}"]`);if(c){c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}},140)}
 function setKind(it,k){it.kind=k;if(k==='aniv'&&it.r==='once'){it.r='yearly';if(it.y<S.year){it.by=it.y;it.age=true}delete it.y}}
+// ícone: bolo vira aniversário (mostra idade), tarefa/evento/feriado mudam o tipo; pet, criança, carro e casa só trocam o desenho
+function setIcon(it,k){if(k==='hol'){setKind(it,'feriado');delete it.ic;return}it.ic=k;
+ if(k==='cake'){if(it.kind!=='aniv')setKind(it,'aniv')}else if(k==='cb')it.kind='tarefa';else if(k==='dt'||it.kind==='feriado')it.kind='evento'}
 // troca de repetição: parte da primeira data atual para o item continuar válido
 function setRule(it,r){const fo=firstOcc(it)||{y:S.year,m:cur,d:1};const d=fo.d,m=fo.m,y=fo.y,wd=new Date(y,m,d).getDay();
  ['y','m','d','wd','wds','n','nth','o'].forEach(p=>delete it[p]);it.r=r;
@@ -673,24 +707,35 @@ $('#items').onclick=e=>{
  if(e.target.closest('#goNew')){setView('new');return}
  const g=e.target.closest('[data-go]');if(g){goItem(g.dataset.go);trk('lembrete_ir_para_mes');return}
  const t=e.target.closest('[data-ed]');if(t){const id=t.dataset.ed;if(openId===id){closeEd();return}closeEd(false);if(!S.items.some(i=>i.id===id)){renderItems();return}openId=id;renderItems();trk('lembrete_editar');return}
- const li=e.target.closest('li[data-id]'),it=li&&S.items.find(i=>i.id===li.dataset.id);if(!it)return;
- const kb=e.target.closest('[data-kind]');if(kb){setKind(it,kb.dataset.kind);trk('lembrete_icone_'+it.kind);patch(it,true);return}
- const w=e.target.closest('[data-wd]');if(w){const k=+w.dataset.wd,cur=new Set(it.wds||[it.wd]);if(cur.has(k)){if(cur.size>1)cur.delete(k)}else cur.add(k);const ws=[...cur].sort((a,b)=>a-b);it.wd=ws[0];if(ws.length>1)it.wds=ws;else delete it.wds;patch(it,true);return}
- if(e.target.closest('[data-done]')){closeEd();return}
+ edClick(e)};
+// editor (lista e rascunho de sugestão): devolve true se tratou o clique
+const itOf=el=>{const li=el.closest('li[data-id]');if(!li)return null;const id=li.dataset.id;return draft&&draft.it.id===id?draft.it:S.items.find(i=>i.id===id)};
+function edClick(e){const it=itOf(e.target);if(!it)return false;
+ const kb=e.target.closest('[data-ic]');if(kb){setIcon(it,kb.dataset.ic);trk('lembrete_icone_'+kb.dataset.ic);patch(it,true);return true}
+ const w=e.target.closest('[data-wd]');if(w){const k=+w.dataset.wd,cur=new Set(it.wds||[it.wd]);if(cur.has(k)){if(cur.size>1)cur.delete(k)}else cur.add(k);const ws=[...cur].sort((a,b)=>a-b);it.wd=ws[0];if(ws.length>1)it.wds=ws;else delete it.wds;patch(it,true);return true}
+ if(isDraft(it))return false;
+ if(e.target.closest('[data-done]')){closeEd();return true}
  if(e.target.closest('[data-del]')){trk('lembrete_remover');const idx=S.items.indexOf(it);S.items.splice(idx,1);openId=null;commit();
-  if(it.title.trim())toast(`Removido: ${it.title}`,()=>{S.items.splice(idx,0,it);commit()})}};
-$('#items').addEventListener('input',e=>{const f=e.target.dataset.f;if(f!=='title')return;const li=e.target.closest('li[data-id]'),it=li&&S.items.find(i=>i.id===li.dataset.id);if(!it)return;it.title=e.target.value.slice(0,60);patch(it,false)});
-$('#items').addEventListener('change',e=>{const f=e.target.dataset.f;if(!f||f==='title')return;const li=e.target.closest('li[data-id]'),it=li&&S.items.find(i=>i.id===li.dataset.id);if(!it)return;const v=e.target.value;
+  if(it.title.trim())toast(`Removido: ${it.title}`,()=>{S.items.splice(idx,0,it);commit()});return true}
+ return false}
+for(const box of [$('#items'),$('#sugs')]){
+box.addEventListener('input',e=>{const f=e.target.dataset.f;if(f!=='title')return;const it=itOf(e.target);if(!it)return;it.title=e.target.value.slice(0,60);patch(it,false)});
+box.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f||f==='title')return;const it=itOf(e.target);if(!it)return;const v=e.target.value;
  if(f==='r'){if(v!=='1'){setRule(it,v);trk('lembrete_repete_'+v)}patch(it,true);return}
  if(f==='date'){const m=v.match(/^(\d{4})-(\d\d)-(\d\d)$/);if(!m)return;Object.assign(it,{y:+m[1],m:+m[2]-1,d:+m[3]})}
  else if(f==='by'){const y=parseInt(v,10);if(y>1800&&y<=S.year){it.by=y;it.age=true}else{delete it.by;delete it.age}}
  else it[f]=+v;
  patch(it,false)});
-$('#items').addEventListener('keydown',e=>{if(!e.target.closest('.ed'))return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeEd()}else if(e.key==='Enter'&&e.target.dataset.f==='title'){e.preventDefault();closeEd()}});
+box.addEventListener('keydown',e=>{if(!e.target.closest('.ed'))return;const dr=box.id==='sugs';
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(dr)cancelDraft();else closeEd()}else if(e.key==='Enter'&&e.target.dataset.f==='title'){e.preventDefault();if(dr)addDraft();else closeEd()}})}
 
 /* ---------- adicionar do zero ---------- */
+// palavras que puxam um ícone quando a pessoa escreve do zero ("IPVA dia 15" já sai com o carro)
+const GUESS=[['car',/(?<!\p{L})(ipva|carro|cnh|detran|licenciamento|pneus?|troca de [óo]leo)(?!\p{L})/iu],['home',/(?<!\p{L})(iptu|aluguel|condom[íi]nio|caixa d|diarista|faxina)(?!\p{L})/iu],
+ ['pet',/(?<!\p{L})(pet|vet|veterin[áa]rio|cachorr[oa]|c[ãa]o|gat[oa]|ra[çc][ãa]o|antipulgas?|verm[íi]fugo|banho e tosa)(?!\p{L})/iu]];
+const guessIc=t=>(GUESS.find(([,re])=>re.test(t))||[])[0];
 function addLines(text){const lines=text.split(/\n+/).map(l=>l.trim()).filter(Boolean);const ok=[],bad=[];
- for(const l of lines){const r=parseLine(l);if(r&&r.it)ok.push(r.it);else if(r)bad.push(l)}
+ for(const l of lines){const r=parseLine(l);if(r&&r.it){if(r.it.kind!=='feriado'){const g=guessIc(r.it.title);if(g)r.it.ic=g}ok.push(r.it)}else if(r)bad.push(l)}
  if(ok.length){S.items.push(...ok);commit();trk('lembrete_add');trk('lembrete_add_texto');if(ok.some(o=>o.wds))trk('lembrete_varios_dias');const ids=new Set(ok.map(o=>o.id));
   const tasks=ok.filter(o=>o.kind==='tarefa'&&o.r==='yearly');
   if(ok.length>1&&tasks.length>1)toast(`${ok.length} adicionados`,()=>{S.items.forEach(i=>{if(ids.has(i.id)&&i.kind==='tarefa'&&i.r==='yearly')i.kind='aniv'});commit()},'São aniversários');
@@ -740,23 +785,49 @@ function parseLine(line,kind){let s=line.trim();if(!s)return null;let m;const cy
  it.title=clean(s);
  if(!it.title)return{bad:line};it.title=it.title.slice(0,60);return{it}}
 
-/* ---------- sugestões: uma categoria por vez ---------- */
-let sugCat=null;
+/* ---------- sugestões: uma lista só, por seções; tocar abre um rascunho editável que só entra em S.items no "Adicionar" ---------- */
+const HKEY='meu-calendario-sug-ocultas';// seções que a pessoa marcou como "não se aplica" (só neste aparelho)
+let hid=new Set();try{hid=new Set(JSON.parse(localStorage.getItem(HKEY))||[])}catch(e){}
+const storeHid=()=>{try{localStorage.setItem(HKEY,JSON.stringify([...hid]))}catch(e){}};
+let draft=null;// {s: sugestão, it: lembrete em edição}
+const isDraft=it=>!!draft&&draft.it===it;
 const hasSug=k=>S.items.some(i=>i.sk===k);
-function sugCats(){const cats=[...sugPack().cats],ls=locSugs();if(ls.length)cats.push({id:'loc',name:'Feriados locais',items:ls});return cats}
-function sugWhen(s){if(s.r==='nth')return`${ruleText(s)} · ${pad(nthWd(S.year,s.m,s.wd,s.nth))}/${pad(s.m+1)} em ${S.year}`;
+function sugSecs(){const secs=[...sugPack().secs],ls=locSugs();if(ls.length)secs.push({id:'loc',name:'Feriados de '+(S.loc.city&&S.loc.city!=='—'?S.loc.city:LOC[S.loc.uf][0]),items:ls});return secs}
+function sugByK(k){for(const c of sugSecs())for(const s of c.items)if(s.k===k)return s;return null}
+function sugWhen(s){if(s.ask)return{monthly:'Todo mês · vocês escolhem o dia',yearly:'Todo ano · vocês escolhem a data',once:'Uma vez · vocês escolhem a data'}[s.r];
+ if(s.r==='nth')return`${ruleText(s)} · ${pad(nthWd(S.year,s.m,s.wd,s.nth))}/${pad(s.m+1)} em ${S.year}`;
  if(s.r==='easter'){const d=new Date(easter(S.year));d.setDate(d.getDate()+s.o);return`Data móvel · ${pad(d.getDate())}/${pad(d.getMonth()+1)} em ${S.year}`}return ruleText(s)}
-function renderSugs(){const cats=sugCats();if(!cats.some(c=>c.id===sugCat))sugCat=cats[0].id;const c=cats.find(x=>x.id===sugCat);
- $('#cats').innerHTML=cats.map(x=>{const n=x.items.filter(s=>hasSug(s.k)).length;return`<button data-cat="${x.id}" aria-pressed="${x.id===sugCat}">${esc(x.name)}${n?`<i>${n}/${x.items.length}</i>`:''}</button>`}).join('');
- const left=c.items.filter(s=>!hasSug(s.k)).length;
- $('#sugs').innerHTML=(c.id==='loc'&&left>1?`<p class="note" style="margin:4px 0 0">${esc(locName())} · <button class="link" id="locAll">adicionar os ${left}</button></p>`:'')+
-  '<div class="box">'+c.items.map(s=>{const on=hasSug(s.k);return`<div class="sug"><span class="ic">${kIcon(s.kind)}</span><div class="t">${esc(s.title)}<small>${sugWhen(s)}</small>${s.note?`<small>${esc(s.note)}</small>`:''}</div><button class="add" data-sk="${esc(s.k)}" aria-pressed="${on}" aria-label="${on?'Tirar da lista':'Adicionar'}: ${esc(s.title)}">${on?'✓':'+'}</button></div>`}).join('')+'</div>'}
-$('#cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;sugCat=b.dataset.cat;renderSugs();trk('sugestoes_'+sugCat)};
-function acceptSug(s){const it={id:uid(),sk:s.k,title:s.title,kind:s.kind,r:s.r};['m','d','n','wd','nth','o'].forEach(p=>{if(s[p]!=null)it[p]=s[p]});if(s.r==='everyN')it.y=S.year;S.items.push(it);return it}
+function sugHead(s,it){const on=!it&&!s.name&&hasSug(s.k),ic=it?icOf(it):s.kind==='feriado'?'hol':s.ic;
+ return`<div class="rowH"><span class="ic" title="${ICN[ic]}">${icSvg(ic)}</span><button class="t" data-sug="${esc(s.k)}" aria-expanded="${!!it}"><span class="tt">${it?(it.title?esc(it.title):`<em>${esc(s.title)}</em>`):esc(s.title)}</span><small>${it?ruleText(it):sugWhen(s)}</small>${!it&&s.note?`<small class="nt">${esc(s.note)}</small>`:''}</button>`+
+  (it?'':`<button class="add" data-sk="${esc(s.k)}" aria-pressed="${on}" aria-label="${on?'Tirar da lista':s.ask?'Escolher a data e adicionar':'Adicionar'}: ${esc(s.title)}">${on?'✓':'+'}</button>`)+'</div>'}
+function renderSugs(){const secs=sugSecs(),off=[];let h='';
+ if(draft&&!secs.some(c=>!hid.has(c.id)&&c.items.some(s=>s.k===draft.s.k)))draft=null;
+ for(const c of secs){if(hid.has(c.id)){off.push(c);continue}const left=c.items.filter(s=>!hasSug(s.k)).length;
+  h+=`<h4 data-sec="${c.id}"><span>${esc(c.name)}</span>${c.id==='loc'&&left>1?`<button class="mini r" id="locAll">adicionar os ${left}</button>`:''}${c.id!=='all'?`<button class="mini" data-hide="${c.id}">não se aplica</button>`:''}</h4>`;
+  for(const s of c.items){const d=draft&&draft.s.k===s.k?draft.it:null;h+=d?`<li data-id="${d.id}" class="open">${sugHead(s,d)}${edHTML(d)}</li>`:`<li>${sugHead(s)}</li>`}}
+ if(off.length)h+=`<li class="off">Escondidos: ${off.map(c=>`<button class="link" data-show="${c.id}">${esc(c.name)}</button>`).join(' · ')}</li>`;
+ $('#sugs').innerHTML=h}
+function sugItem(s){const it={id:uid(),sk:s.k,title:s.title,kind:s.kind,r:s.r};if(s.ic)it.ic=s.ic;['m','d','n','wd','nth','o'].forEach(p=>{if(s[p]!=null)it[p]=s[p]});
+ if(s.r==='everyN')it.y=S.year;if(s.r==='yearly'||s.r==='once'){if(it.m==null)it.m=cur;if(it.d==null)it.d=1}if(s.r==='once')it.y=S.year;return it}
+function acceptSug(s){const it=sugItem(s);S.items.push(it);return it}
+function openDraft(s){draft={s,it:sugItem(s)};if(s.name)draft.it.title='';renderSugs();trk('sugestao_ajustar');
+ const li=$(`#sugs li[data-id="${draft.it.id}"]`);if(!li)return;li.scrollIntoView({block:'nearest'});
+ const f=s.name?li.querySelector('#ed-t'):s.ask?li.querySelector('.when [data-f]'):null;if(f)f.focus()}
+function cancelDraft(){draft=null;renderSugs()}
+function addDraft(){if(!draft)return;const {s,it}=draft;if(!it.title.trim()){const t=$('#sugs #ed-t');if(t)t.focus();return}
+ draft=null;S.items.push(it);commit();goItem(it.id);trk('lembrete_add');trk('sugestao_add');trk('sugestao_add_ajustada');if(!s.k.startsWith('loc:'))trk('sugestao_'+s.k);
+ toast(`Na lista: ${it.title}`,()=>{S.items=S.items.filter(i=>i!==it);commit()})}
 $('#sugs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='locAll'){trk('feriados_locais_todos');const ls=locSugs().filter(s=>!hasSug(s.k));const ids=new Set(ls.map(s=>acceptSug(s).id));commit();toast(`${ls.length} feriados adicionados`,()=>{S.items=S.items.filter(i=>!ids.has(i.id));commit()});return}
- const k=b.dataset.sk,s=sugCats().flatMap(c=>c.items).find(x=>x.k===k);if(!s)return;
- if(hasSug(k)){trk('sugestao_remover');const old=S.items.filter(i=>i.sk===k);S.items=S.items.filter(i=>i.sk!==k);commit();toast(`Tirado da lista: ${s.title}`,()=>{S.items.push(...old);commit()});return}
+ if(b.dataset.hide){hid.add(b.dataset.hide);storeHid();renderSugs();return}
+ if(b.dataset.show){hid.delete(b.dataset.show);storeHid();renderSugs();return}
+ if(b.matches('[data-cancel]')){cancelDraft();return}
+ if(b.matches('[data-addraft]')){addDraft();return}
+ if(edClick(e))return;
+ const k=b.dataset.sug||b.dataset.sk,s=k&&sugByK(k);if(!s)return;
+ if(b.dataset.sug){if(draft&&draft.s.k===k){cancelDraft();return}const have=!s.name&&S.items.find(i=>i.sk===k);if(have){openItem(have.id,true);return}openDraft(s);return}
+ if(!s.name&&hasSug(k)){trk('sugestao_remover');const old=S.items.filter(i=>i.sk===k);S.items=S.items.filter(i=>i.sk!==k);commit();toast(`Tirado da lista: ${s.title}`,()=>{S.items.push(...old);commit()});return}
+ if(s.ask||s.name){openDraft(s);return}
  const it=acceptSug(s);commit();goItem(it.id);trk('lembrete_add');trk('sugestao_add');if(!k.startsWith('loc:'))trk('sugestao_'+k);toast(`Na lista: ${s.title}`,()=>openItem(it.id,true),'Ajustar')};
 
 /* ---------- save / sync ---------- */
@@ -769,14 +840,12 @@ function commit(){save();renderItems();renderSugs();render()}
  const snap=await dref.get();if(snap.exists){const b=snap.data();const r=fix(JSON.parse(b.state));if((r.updatedAt||0)>(S.updatedAt||0)){S=r;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderAll();if(S.loc||S.locAsked)$('#locDlg').hidden=true}else save()}else if(S.items.length||S.updatedAt)save();
  setStatus('Salvo na sua conta')}catch(e){dref=null}})();
 
-/* ---------- calendário compartilhado por link (Supabase) ----------
+/* ---------- calendário salvo online: nome + senha (Supabase) ----------
    Funções em supabase/compartilhar.sql. A chave publishable pode ficar no HTML: as tabelas são fechadas
-   e cada função confere o token. Estilo é compartilhado e mesclado campo a campo; lembretes, um por um. */
+   e cada função confere a sessão. Estilo é mesclado campo a campo; lembretes, um por um. */
 const SB_URL='https://ctzlzfacmpbdwbkmzjay.supabase.co',SB_KEY='sb_publishable_MEpTT2a1jPM7DhfFGl051A_Uo6QE88D';
-const SHARED=['font','wk','sub','hs','loc','opts'],DIAS=30;
-let sb=null,sbT,pollT,sbQ=Promise.resolve(),avisouExp=false;
-document.body.classList.toggle('ro',!!L&&L.modo==='ler');
-const linkUrl=(t,m)=>location.origin+location.pathname+'#'+(m==='ler'?'v':'e')+'='+t;
+const SHARED=['font','wk','sub','hs','loc','opts'];
+let sb=null,sbT,pollT,sbQ=Promise.resolve();
 // JSON com chaves em ordem: o banco (jsonb) devolve as chaves reordenadas, e a comparação não pode depender disso
 const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
 // estilo "achatado": cada campo vira um caminho (font, opts.grid, opts.notes…)
@@ -790,16 +859,16 @@ function diff(){const b=L.base,fc=flatCfg(S),cfg={},sc={},si={},up=[],seen=new S
  for(const i of S.items){seen.add(i.id);const j=canon(i);if(j!==b.i[i.id]){up.push(JSON.parse(j));si[i.id]=j}}
  const del=Object.keys(b.i).filter(id=>!seen.has(id));del.forEach(id=>si[id]=null);
  return Object.keys(sc).length||up.length||del.length?{cfg,up,del,sc,si}:null}
-function sbPush(){if(!sb||!L||L.modo!=='editar'||!L.base||L.erro)return;clearTimeout(sbT);sbT=setTimeout(()=>sync(false),900)}
-function sync(pull){return sbQ=sbQ.then(()=>syncNow(pull)).catch(e=>{console.warn(e);setStatus('Sem conexão; salvo neste aparelho')})}
+function sbPush(){if(!sb||!L||!L.base||L.erro)return;clearTimeout(sbT);sbT=setTimeout(()=>sync(false),900)}
+function sync(pull){return sbQ=sbQ.then(()=>syncNow(pull)).catch(e=>{console.warn(e);setStatus('Sem conexão · salvo neste aparelho')})}
 async function syncNow(pull){if(!sb||!L||L.erro)return;
- if(L.base&&L.modo==='editar'){const d=diff();if(d){
-  const {error}=await sb.rpc('cal_salvar',{p_token:L.t,p_config:d.cfg,p_itens:d.up,p_apagar:d.del});if(error)return falhou(error);
+ if(L.base){const d=diff();if(d){
+  const {error}=await sb.rpc('cal_salvar',{p_sessao:L.s,p_config:d.cfg,p_itens:d.up,p_apagar:d.del});if(error)return falhou(error);
   Object.assign(L.base.c,d.sc);for(const id in d.si){if(d.si[id]===null)delete L.base.i[id];else L.base.i[id]=d.si[id]}storeL()}}
- if(pull){const {data,error}=await sb.rpc('cal_abrir',{p_token:L.t});if(error)return falhou(error);aplicar(data)}
+ if(pull){const {data,error}=await sb.rpc('cal_abrir',{p_sessao:L.s});if(error)return falhou(error);aplicar(data)}
  statusLink()}
 // junta o que veio do servidor com o que ainda não subiu deste aparelho (o que mudou aqui ganha até ser enviado)
-function aplicar(r){const novo=!L.base;L.modo=r.modo;if(r.ler)L.ler=r.ler;L.exp=r.expira_em;
+function aplicar(r){const novo=!L.base;
  const rcfg=r.config||{},ritems=(r.itens||[]).filter(i=>i&&i.id),ri=new Map(ritems.map(i=>[i.id,i]));let mudou=novo;
  if(novo){const y=S.year;S=fix(Object.assign({},rcfg,{items:ritems}));S.year=y}
  else{const b=L.base,lc=flatCfg(S),rc=flatCfg(rcfg);
@@ -810,68 +879,105 @@ function aplicar(r){const novo=!L.base;L.modo=r.modo;if(r.ler)L.ler=r.ler;L.exp=
    if(canon(x)!==j){out.push(x);mudou=true}else out.push(i)}
   for(const [id,x] of ri)if(!tem.has(id)&&!(id in b.i)){out.push(x);mudou=true}
   S.items=out;S=fix(S)}
- S.locAsked=true;L.base=snapBase(rcfg,ritems);L.S=S;delete L.novo;storeL();
- const ro=L.modo==='ler';document.body.classList.toggle('ro',ro);if(ro&&!drawer.hidden&&!$('#p-imp').classList.contains('on'))closeDrawer();
+ S.locAsked=true;L.base=snapBase(rcfg,ritems);L.S=S;storeL();
  if(mudou){renderAll();tagState()}
- const d=diasRestantes();if(!avisouExp&&d!=null&&d<=7){avisouExp=true;toast(`O período grátis deste calendário acaba em ${d} ${d===1?'dia':'dias'}`)}
  if(!novo)sbPush()}
 function falhou(e){const m=(e&&e.message)||'';
- if(/link_(expirado|invalido)/.test(m)){L.erro=m.includes('expirado')?'expirado':'invalido';clearInterval(pollT);trk('link_'+L.erro);setStatus(L.erro==='expirado'?'Calendário bloqueado':'Link não encontrado');renderShare();$('#shareDlg').hidden=false;return}
- if(m.includes('so_leitura')){L.modo='ler';storeL();document.body.classList.add('ro')}
- setStatus('Sem conexão; salvo neste aparelho')}
-const diasRestantes=()=>L&&L.exp?Math.max(0,Math.ceil((new Date(L.exp)-Date.now())/864e5)):null;
-function statusLink(){if(!L||L.erro)return;const d=diasRestantes();setStatus((L.modo==='ler'?'Só leitura':'Compartilhado')+(d!=null&&d<=7?` · grátis por mais ${d} ${d===1?'dia':'dias'}`:''))}
+ if(m.includes('sessao_invalida')){L.erro=true;storeL();clearInterval(pollT);trk('online_sessao_caiu');setStatus('Precisa da senha');
+  abrirDlg('entrar',{nome:L.nome,msg:'A senha deste calendário foi trocada, ou este aparelho saiu dele. Digite a senha para continuar.'});return}
+ setStatus('Sem conexão · salvo neste aparelho')}
+function statusLink(){setStatus(L?(L.erro?'Precisa da senha':'Salvo online · '+L.nome):'Salvo só neste aparelho');
+ $('#shareBtn .lg').textContent=L?'Acesso':'Salvar online';$('#shareBtn .sh').textContent=L?L.nome:'Salvar';$('#shareBtn').setAttribute('aria-label',L?'Acesso ao calendário '+L.nome:'Salvar online')}
 function puxar(){if(!sb||!L||L.erro)return;const a=document.activeElement;
- if(openId||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!$('#shareDlg').contains(a)))return;sync(true)}
+ if(openId||draft||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!$('#shareDlg').contains(a)))return;sync(true)}
 function iniciarPoll(){clearInterval(pollT);pollT=setInterval(()=>{if(document.visibilityState==='visible')puxar()},30000)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')puxar()});
-window.addEventListener('hashchange',()=>{const t=hashTok();if(t&&(!L||t!==L.t))location.reload()});
-function abrirComo(t,modo,ler,exp,s){L={t,modo,ler,exp,S:s,base:snapBase(cfgOf(s),s.items)};storeL();history.replaceState(null,'',linkUrl(t,modo));
- document.body.classList.toggle('ro',modo==='ler');statusLink();tagState();iniciarPoll()}
+window.addEventListener('hashchange',()=>{const n=hashNome();if(n&&(!L||n!==L.nome))location.reload()});
+// abre (ou reabre) um calendário online neste aparelho. s = estado inicial (null: vem do servidor)
+// s = estado já conhecido (null: vem todo do servidor); base = último ponto em que aparelho e servidor concordavam
+async function entrouEm(nome,sessao,s,base){L={nome,s:sessao,S:s||S};if(s)L.base=base||snapBase(cfgOf(s),s.items);storeL();pede=null;
+ history.replaceState(null,'',urlDe(nome));statusLink();tagState();if(!s||base)await sync(true);iniciarPoll()}
 
-/* diálogo de compartilhar */
-const fmtData=s=>{const d=new Date(s);return`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`};
-function renderShare(msg){const fim='<div class="btns" style="justify-content:flex-end">';let h='';
- if(!L)h=`<p>Cria um link para este calendário. Quem tiver o link abre o mesmo calendário em qualquer aparelho, sem conta nem senha. Fica grátis por ${DIAS} dias.</p>${fim}<button class="btn ghost" data-a="fechar">Cancelar</button><button class="btn pri" data-a="criar">Criar link</button></div>`;
- else if(L.erro)h=`<p>${L.erro==='expirado'?'O período grátis deste calendário acabou. Os lembretes continuam guardados.':'Esse link não existe. Confira se ele foi copiado inteiro.'}</p>${fim}<button class="btn pri" data-a="sair">Voltar para o meu calendário</button></div>`;
- else{const row=(lbl,m,t)=>`<label class="f">${lbl}</label><div class="lnk"><input class="in" readonly data-clarity-mask="True" value="${esc(linkUrl(t,m))}" aria-label="Link: ${lbl.toLowerCase()}"><button class="btn" data-copy="${esc(t)}" data-m="${m}">Copiar</button></div>`;
-  h=(msg?`<p>${esc(msg)}</p>`:'')+(L.modo==='editar'?row('Pode editar','editar',L.t)+(L.ler?row('Só ver','ler',L.ler):''):row('Só ver','ler',L.t))+
-   `<p class="note">Guarde o link: é ele que abre este calendário.${L.exp?' Grátis até '+fmtData(L.exp)+'.':''}</p>`+
-   `<div class="btns" style="justify-content:space-between;align-items:center;margin-top:14px"><button class="link sm" data-a="sair">Sair deste calendário</button><button class="btn pri" data-a="fechar">Pronto</button></div>`}
- $('#shareH').textContent=L&&L.erro?(L.erro==='expirado'?'calendário bloqueado':'link não encontrado'):'compartilhar';$('#shareBody').innerHTML=h}
-$('#shareBtn').onclick=()=>{trk('link_abriu_dialogo');renderShare();$('#shareDlg').hidden=false};
-$('#shareBody').onclick=async e=>{const c=e.target.closest('[data-copy]');
- if(c){const u=linkUrl(c.dataset.copy,c.dataset.m);trk('link_copiou_'+c.dataset.m);try{await navigator.clipboard.writeText(u);toast('Link copiado')}catch(_){const i=c.previousElementSibling;i.focus();i.select();toast('Link selecionado: copie com Ctrl+C')}return}
- const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
- if(k==='fechar')$('#shareDlg').hidden=true;
- else if(k==='criar')criar(a);
- else if(k==='sair'){if(!L.erro&&!confirm('Sair deste calendário neste aparelho? Ele continua existindo e abre de novo pelo link.'))return;trk('link_saiu');try{localStorage.removeItem(LKEY)}catch(_){}location.replace(location.pathname)}};
-async function criar(btn){if(!sb){toast('Sem conexão agora. Tente de novo.');return}btn.disabled=true;trk('link_criou');
- const {data,error}=await sb.rpc('cal_criar',{p_config:cfgOf(S),p_itens:S.items});btn.disabled=false;
- if(error){toast('Não deu para criar o link agora. Tente de novo.');return}
- abrirComo(data.editar,'editar',data.ler,data.expira_em,S);renderShare('Pronto. Mande o link para quem vai usar o calendário com você.')}
+/* diálogo: salvar online, entrar, acesso, trocar senha */
+const PAL='abacate abelha agulha alface amora anzol areia arroz baleia banana barco bigode bolacha bota cabide cacto caderno caju caneca canoa carimbo cebola cenoura chapeu chinelo coco coruja estrela farol feijao figo foguete garfo gaveta girafa goiaba janela jarra lagoa lanterna lapis limao lontra manga mapa martelo melancia mochila nuvem ovelha panela pato pera peteca pipoca pirata planeta polvo quiabo rabanete sapo tapete tatu tijolo tomate uva vassoura vela xicara'.split(' ');
+const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+const sugSenha=()=>[0,0,0].map(()=>PAL[rnd(PAL.length)]).join('-')+'-'+(10+rnd(90));
+const sugNome=()=>'calendario-'+PAL[rnd(PAL.length)]+'-'+(10+rnd(90));
+const limpaNome=v=>v.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+/,'').slice(0,40);
+const nomeOk=n=>/^[a-z0-9]+(-[a-z0-9]+)*$/.test(n)&&n.length>=3&&n.length<=40;
+const ERR={nome_invalido:'Use de 3 a 40 letras sem acento, números e hífen.',nome_em_uso:'Esse nome já está em uso. Escolha outro.',senha_curta:'A senha precisa ter pelo menos 8 caracteres.',
+ senha_errada:'Senha errada.',nao_existe:'Não existe calendário com esse nome. Confira o nome.',muitas_tentativas:'Muitas tentativas erradas. Espere uma hora e tente de novo.',sem_rede:'Sem conexão agora. Tente de novo.'};
+let dlgModo=null;
+function abrirDlg(modo,o={}){dlgModo=modo;const e=esc,fim='<div class="btns" style="justify-content:flex-end;margin-top:20px">';let h='',t='';
+ const senha=(ac,v)=>`<label class="f" for="fSenha">Senha</label><div class="lnk"><input class="in" id="fSenha" name="password" type="${v?'text':'password'}" autocomplete="${ac}" required minlength="8" maxlength="200" value="${e(v||'')}" data-clarity-mask="True" spellcheck="false" autocapitalize="off"><button type="button" class="btn" data-a="ver">${v?'Esconder':'Mostrar'}</button></div>`;
+ const erro='<p class="note err" id="fErro" role="alert" hidden></p>';
+ if(modo==='salvar'){t='salvar online';
+  h=`<form id="fDlg" autocomplete="on"><p>Agora este calendário está salvo só neste aparelho. Para abrir em outro aparelho, editar junto com alguém da casa ou voltar no ano que vem, dê a ele um nome e uma senha.</p>
+   <label class="f" for="fNome">Nome do calendário</label><input class="in" id="fNome" name="username" autocomplete="username" required value="${e(o.nome||sugNome())}" spellcheck="false" autocapitalize="off">
+   <p class="note" id="fNomeDica">O endereço vai ser ${e(location.host+location.pathname)}#<b id="fNomeEco"></b></p>
+   ${senha('new-password',sugSenha())}
+   <p class="note">Quem souber o nome e a senha pode ver e editar. Guarde a senha, por exemplo no gerenciador de senhas: sem ela, não dá para recuperar o calendário (não usamos e-mail).</p>${erro}
+   <div class="btns" style="justify-content:space-between;align-items:center;margin-top:20px"><button type="button" class="link sm" data-a="entrar">Já salvei antes</button><span class="btns"><button type="button" class="btn ghost" data-a="fechar">Cancelar</button><button class="btn pri">Salvar online</button></span></div></form>`}
+ else if(modo==='entrar'){t='abrir calendário';
+  const aviso=o.msg?`<p>${e(o.msg)}</p>`:`<p>Digite o nome e a senha do calendário.${L&&!L.erro&&L.nome!==o.nome?` O calendário <b>${e(L.nome)}</b> continua salvo e abre de novo com a senha dele.`:' O que está neste aparelho continua guardado aqui.'}</p>`;
+  h=`<form id="fDlg" autocomplete="on">${aviso}
+   <label class="f" for="fNome">Nome do calendário</label><input class="in" id="fNome" name="username" autocomplete="username" required value="${e(o.nome||'')}" spellcheck="false" autocapitalize="off">
+   ${senha('current-password','')}${erro}
+   ${fim}<button type="button" class="btn ghost" data-a="${L&&L.erro?'sair':'fechar'}">${L&&L.erro?'Usar só este aparelho':'Cancelar'}</button><button class="btn pri">Abrir</button></div></form>`}
+ else if(modo==='acesso'){t='acesso';
+  h=(o.msg?`<p>${e(o.msg)}</p>`:'')+`<p>Salvo online como <b>${e(L.nome)}</b>. Para abrir em outro aparelho, use este endereço e a senha.</p>
+   <div class="lnk"><input class="in" readonly value="${e(urlDe(L.nome))}" aria-label="Endereço do calendário"><button class="btn" data-a="copiar">Copiar</button></div>
+   <p class="note">Este aparelho fica conectado até você sair. Se a senha vazar, troque: os outros aparelhos vão pedir a senha nova.</p>
+   <div class="btns" style="justify-content:space-between;align-items:center;margin-top:20px"><span class="btns"><button class="link sm" data-a="trocar">Trocar senha</button><button class="link sm" data-a="sair">Sair deste aparelho</button></span><button class="btn pri" data-a="fechar">Pronto</button></div>`}
+ else if(modo==='trocar'){t='trocar senha';
+  h=`<form id="fDlg" autocomplete="on"><p>Depois de trocar, os outros aparelhos vão pedir a senha nova. Avise quem usa o calendário com você.</p>
+   <input type="text" name="username" autocomplete="username" value="${e(L.nome)}" hidden>
+   ${senha('new-password',sugSenha())}${erro}
+   ${fim}<button type="button" class="btn ghost" data-a="acesso">Voltar</button><button class="btn pri">Trocar senha</button></div></form>`}
+ $('#shareH').textContent=t;$('#shareBody').innerHTML=h;$('#shareDlg').hidden=false;
+ const n=$('#fNome');if(n){const eco=()=>{const x=$('#fNomeEco');if(x)x.textContent=limpaNome(n.value)};eco();n.oninput=()=>{const c=n.selectionStart,v=limpaNome(n.value);if(v!==n.value){n.value=v;n.setSelectionRange(c,c)}eco();if(modo==='salvar')checaNome()}}
+ setTimeout(()=>{const f=modo==='entrar'?(o.nome?$('#fSenha'):$('#fNome')):null;if(f)f.focus()},50)}
+let nomeT;function checaNome(){clearTimeout(nomeT);nomeT=setTimeout(async()=>{const n=$('#fNome');if(!n||!sb)return;const v=n.value.replace(/-+$/,'');
+ if(!nomeOk(v)){mostraErro(v?'nome_invalido':'');return}const {data}=await sb.rpc('cal_nome_livre',{p_nome:v});if($('#fNome')===n&&n.value.replace(/-+$/,'')===v)mostraErro(data===false?'nome_em_uso':'')},400)}
+function mostraErro(k){const p=$('#fErro');if(!p)return;p.textContent=ERR[k]||k||'';p.hidden=!k}
+const abrirAcesso=()=>{trk('online_dialogo');abrirDlg(L&&!L.erro?'acesso':L?'entrar':'salvar',L?{nome:L.nome}:{})};
+$('#shareBtn').onclick=abrirAcesso;
+$('#shareBody').onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
+ if(k==='fechar'){$('#shareDlg').hidden=true;if(pede){pede=null;history.replaceState(null,'',L?urlDe(L.nome):location.pathname)}}
+ else if(k==='ver'){const i=$('#fSenha');const v=i.type==='password';i.type=v?'text':'password';a.textContent=v?'Esconder':'Mostrar'}
+ else if(k==='entrar')abrirDlg('entrar');
+ else if(k==='acesso')abrirDlg('acesso');
+ else if(k==='trocar')abrirDlg('trocar');
+ else if(k==='copiar'){const u=urlDe(L.nome);trk('online_copiou');try{await navigator.clipboard.writeText(u);toast('Endereço copiado')}catch(_){const i=a.previousElementSibling;i.focus();i.select();toast('Endereço selecionado: copie com Ctrl+C')}}
+ else if(k==='sair'){if(!L.erro&&!confirm(`Sair do calendário ${L.nome} neste aparelho? Ele continua salvo online e abre de novo com o nome e a senha.`))return;
+  trk('online_saiu');const s=L.s;try{localStorage.removeItem(LKEY)}catch(_){}if(sb&&!L.erro)try{await sb.rpc('cal_sair',{p_sessao:s})}catch(_){}location.replace(location.pathname)}};
+$('#shareBody').onsubmit=async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('.btn.pri'),sn=$('#fSenha'),senhaV=sn.value,n=$('#fNome'),nome=n?n.value.replace(/-+$/,''):L&&L.nome;
+ if(!sb){mostraErro('sem_rede');return}if(n&&!nomeOk(nome)){mostraErro('nome_invalido');return}if(senhaV.length<8){mostraErro('senha_curta');return}
+ sn.type='password';btn.disabled=true;mostraErro('');let r;
+ try{
+  if(dlgModo==='salvar'){trk('online_criou');r=await sb.rpc('cal_criar',{p_nome:nome,p_senha:senhaV,p_config:cfgOf(S),p_itens:S.items});
+   if(r.error)throw r.error;await entrouEm(nome,r.data.sessao,structuredClone(S));abrirDlg('acesso',{msg:'Pronto, salvo online. O navegador pode oferecer para guardar a senha: aceite.'})}
+  else if(dlgModo==='entrar'){r=await sb.rpc('cal_entrar',{p_nome:nome,p_senha:senhaV});if(r.error)throw r.error;if(r.data.erro){trk('online_entrar_'+r.data.erro);mostraErro(r.data.erro);btn.disabled=false;return}
+   trk('online_entrou');const mesmo=L&&L.nome===r.data.nome&&L.base;// mesmo calendário (a senha mudou): o que não subiu daqui ainda sobe
+   if(!mesmo)S=Object.assign(structuredClone(DEF),{year:S.year,locAsked:true});
+   await entrouEm(r.data.nome,r.data.sessao,mesmo?S:null,mesmo?L.base:null);$('#shareDlg').hidden=true;renderAll();toast('Calendário aberto: '+r.data.nome)}
+  else if(dlgModo==='trocar'){r=await sb.rpc('cal_trocar_senha',{p_sessao:L.s,p_nova:senhaV});if(r.error)throw r.error;trk('online_trocou_senha');L.s=r.data.sessao;storeL();abrirDlg('acesso',{msg:'Senha trocada. Os outros aparelhos vão pedir a senha nova.'})}
+ }catch(err){const m=(err&&err.message)||'';const k=Object.keys(ERR).find(x=>m.includes(x));if(m.includes('sessao_invalida')){falhou(err);return}mostraErro(k||'sem_rede');btn.disabled=false}};
 
-/* recomeçar do zero: lembretes e estilo voltam ao padrão (num link, para todo mundo que usa o link) */
-$('#resetBtn').onclick=()=>{if(L&&L.modo==='ler')return;
- if(!confirm(L?'Apagar todos os lembretes e voltar o estilo ao padrão? Isso vale para todo mundo que usa este link.':'Apagar todos os lembretes e voltar o estilo ao padrão?'))return;
+/* recomeçar do zero: lembretes e estilo voltam ao padrão (num calendário online, para todo mundo que usa) */
+$('#resetBtn').onclick=()=>{
+ if(!confirm(L?'Apagar todos os lembretes e voltar o estilo ao padrão? Isso vale para todo mundo que usa este calendário.':'Apagar todos os lembretes e voltar o estilo ao padrão?'))return;
  trk('recomecou');const old=structuredClone(S),apply=s=>{closeEd(false);S=s;save();renderAll()};
  apply(Object.assign(structuredClone(DEF),{year:S.year,locAsked:!!L}));
  toast('Tudo apagado',()=>apply(old))};
 
-/* ponte: quem usava login por e-mail vira link uma vez, e a sessão antiga é encerrada */
-async function ponte(){const {data:{session}}=await sb.auth.getSession();if(!session)return;const uid=session.user.id;setStatus('Trazendo sua conta…');
- const {data,error}=await sb.from('calendarios').select('estado,link_edicao').eq('user_id',uid).maybeSingle();if(error){setStatus('Salvo neste aparelho');return}
- if(data&&data.link_edicao){L={t:data.link_edicao,novo:true};storeL();history.replaceState(null,'',linkUrl(L.t,'editar'));await sync(true);iniciarPoll()}
- else{let s=S;if(data&&data.estado){const r=fix(data.estado),ids=new Set(r.items.map(i=>i.id));r.items.push(...S.items.filter(i=>!ids.has(i.id)));s=r}
-  const {data:c,error:e2}=await sb.rpc('cal_criar',{p_config:cfgOf(s),p_itens:s.items});if(e2){setStatus('Salvo neste aparelho');return}
-  await sb.from('calendarios').update({link_edicao:c.editar}).eq('user_id',uid);S=s;abrirComo(c.editar,'editar',c.ler,c.expira_em,S);renderAll()}
- await sb.auth.signOut();trk('link_migrou');if(L&&!L.erro){renderShare('O calendário agora funciona por link, sem login nem e-mail. Guarde o link abaixo: é ele que abre seus lembretes em qualquer aparelho.');$('#shareDlg').hidden=false}}
-
-(async()=>{if(L){statusLink();if(!hashTok()&&L.modo)history.replaceState(null,'',linkUrl(L.t,L.modo));if(L.novo)setStatus('Abrindo calendário…')}
- try{await loadJs('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js');sb=supabase.createClient(SB_URL,SB_KEY)}
- catch(e){sb=null;if(L)setStatus('Sem conexão; salvo neste aparelho');return}
+(async()=>{statusLink();if(L&&!pede&&!hashNome())history.replaceState(null,'',urlDe(L.nome));
+ try{await loadJs('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js');sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}})}
+ catch(e){sb=null;if(L)setStatus('Sem conexão · salvo neste aparelho');return}
  $('#shareBtn').hidden=false;
- if(L){trk('link_abriu');await sync(true);iniciarPoll()}else{try{await ponte()}catch(e){setStatus('Salvo neste aparelho')}}})();
+ if(pede){trk('online_endereco');abrirDlg('entrar',{nome:pede})}
+ if(L&&L.erro)abrirDlg('entrar',{nome:L.nome,msg:'A senha deste calendário foi trocada, ou este aparelho saiu dele. Digite a senha para continuar.'});
+ else if(L){trk('online_abriu');await sync(true);iniciarPoll()}})();
 
 function loadJs(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 
