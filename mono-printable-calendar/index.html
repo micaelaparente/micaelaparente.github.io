@@ -54,6 +54,8 @@ a{color:inherit;text-decoration:none}
 .acct{display:flex;align-items:center;gap:12px}
 .status{display:inline-flex;align-items:center;gap:8px}
 .status .dot{width:8px;height:8px}
+#shareBtn .dot{width:7px;height:7px;margin-right:7px;vertical-align:1px}
+#shareBtn.on{font:500 13px var(--mono);letter-spacing:.02em}
 .who{font:400 13px var(--mono);color:var(--muted);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tabs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:calc(var(--r) + 3px);background:var(--card)}
 .tabs button{border:0;background:none;height:34px;padding:0 14px;border-radius:var(--r);font:500 14px/1 var(--sans);color:var(--muted);display:inline-flex;align-items:center;gap:8px}
@@ -200,6 +202,8 @@ button.t:hover .tt{text-decoration:underline;text-decoration-color:var(--rule);t
 .rowH .ic{width:16px;height:16px}.rowH .ic svg{width:13px;height:13px}
 .rowH .add{width:30px;height:30px;font-size:16px}
 .todo li.nat .tt{color:var(--muted)}
+.holTg{border-bottom:1px solid var(--rule);margin:0}
+#items h4:first-child{margin-top:24px}
 .vsw{position:sticky;top:0;z-index:3;background:var(--card);margin:-18px -20px 8px;padding:14px 20px 12px}
 .vsw button i{font:500 11px/1 var(--mono);font-style:normal;margin-left:5px;opacity:.7}
 .sugT{margin-top:26px!important}
@@ -233,6 +237,10 @@ button.t:hover .tt{text-decoration:underline;text-decoration-color:var(--rule);t
 .ov[hidden]{display:none}
 .dlg{background:#fff;border-radius:12px;padding:24px;width:min(440px,100%);box-shadow:0 20px 60px rgba(22,22,22,.25)}
 .dlg h2{font:400 28px/1.1 var(--pixel);margin:0 0 10px;letter-spacing:-.01em}
+.dlgH{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dlgH .x{flex:none;width:34px;height:34px;margin:-6px -8px 0 0;border:0;border-radius:var(--r);background:none;color:var(--muted);font-size:15px}
+.dlgH .x:hover{background:var(--soft);color:var(--ink)}
+.dlgH .x[hidden]{display:none}
 .dlg p{margin:0 0 16px;color:var(--muted);font-size:15px}
 .lnk{display:flex;gap:8px;margin-bottom:12px}
 .lnk .in{font:400 13px var(--mono);color:var(--muted);text-overflow:ellipsis}
@@ -241,6 +249,9 @@ button.t:hover .tt{text-decoration:underline;text-decoration-color:var(--rule);t
 .dlg p.note{font-size:13px;color:var(--muted);margin:6px 0 0}
 .dlg p.note.err{color:var(--red)}
 .dlg .lnk{margin-bottom:0}
+.btn.ico{width:42px;padding:0;flex:none;border-color:var(--rule)}.btn.ico:hover{border-color:var(--ink);background:none}.btn.ico svg{width:17px;height:17px}.btn.ico[aria-pressed=true]{color:var(--muted)}
+.dlgF{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.dlg .in[readonly]#fNome{background:var(--paper);color:var(--muted)}
 .dlg #fSenha{color:var(--ink)}
 .dlg form>p:first-child{margin-bottom:4px}
 /* link só para ver: some tudo que edita; fica a folha e o imprimir */
@@ -317,7 +328,7 @@ button.t:hover .tt{text-decoration:underline;text-decoration-color:var(--rule);t
     <div class="yearSel" aria-label="Ano"><button id="yPrev" aria-label="Ano anterior">‹</button><b id="yLbl">2027</b><button id="yNext" aria-label="Próximo ano">›</button></div>
   </div>
   <div class="acct">
-    <span class="status label"><span class="dot"></span><span id="status">Salvo só neste aparelho</span></span>
+    <span class="status label" hidden><span id="status"></span></span>
     <button class="btn ghost sm" id="shareBtn" aria-label="Salvar online" hidden><span class="lg">Salvar online</span><span class="sh">Salvar</span></button>
   </div>
   <div class="tabs" role="tablist" aria-label="Ajustes">
@@ -363,6 +374,7 @@ button.t:hover .tt{text-decoration:underline;text-decoration-color:var(--rule);t
       <div class="vsw"><div class="seg" id="lemView"><button data-v="mine">Meus lembretes<i id="cntMine"></i></button><button data-v="new">Adicionar</button></div></div>
 
       <div id="v-mine">
+        <label class="tg holTg"><span>Mostrar feriados nacionais</span><input type="checkbox" id="holTg"></label>
         <ul class="todo" id="items" data-clarity-mask="True"></ul>
       </div>
 
@@ -392,7 +404,7 @@ button.t:hover .tt{text-decoration:underline;text-decoration-color:var(--rule);t
 <div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="toastBtn" hidden>Desfazer</button></div>
 <div id="printRoot" aria-hidden="true" data-clarity-mask="True"></div>
 <div class="ov" id="shareDlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="shareH">
-  <h2 id="shareH">compartilhar</h2>
+  <div class="dlgH"><h2 id="shareH">compartilhar</h2><button class="x" id="dlgX" aria-label="Fechar">✕</button></div>
   <div id="shareBody"></div>
 </div></div>
 <div class="ov" id="locDlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="locH">
@@ -566,7 +578,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden&&$('
 if(matchMedia('(min-width:1000px)').matches)tab('vis');
 
 /* ---------- visual ---------- */
-const OPTS=[['hol','Feriados nacionais'],['shHol','Sombrear feriados'],['shWk','Sombrear fins de semana'],['lines','Linhas para escrever'],['out','Mostrar dias de outros meses'],['notes','Coluna de notas']];
+const OPTS=[['shHol','Sombrear feriados'],['shWk','Sombrear fins de semana'],['lines','Linhas para escrever'],['out','Mostrar dias de outros meses'],['notes','Coluna de notas']];
 function renderVis(){$$('#fonts .fo').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.font));$$('#wkStart button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.wk));$$('#hSize button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.hs||'m')));$$('#gridSel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.opts.grid||'full')));
  $('#opts').innerHTML=OPTS.map(([k,l])=>`<label class="tg"><span>${l}</span><input type="checkbox" data-o="${k}" ${S.opts[k]?'checked':''}></label>`).join('')}
 $('#fonts').innerHTML=Object.entries(FONTS).map(([k,n])=>`<button class="fo f-${k}" data-f="${k}" role="radio"><span class="smp">Janeiro</span><small>${n}</small></button>`).join('');
@@ -574,6 +586,7 @@ $('#fonts').onclick=e=>{const b=e.target.closest('.fo');if(!b)return;S.font=b.da
 $('#wkStart').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.wk=+b.dataset.v;trk('estilo_semana_'+(S.wk?'segunda':'domingo'));save();renderVis();render()};
 $('#hSize').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.hs=b.dataset.v;trk('estilo_titulo_'+S.hs);save();renderVis();render()};
 $('#gridSel').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.opts.grid=b.dataset.v;trk('estilo_grade_'+S.opts.grid);save();renderVis();render()};
+$('#holTg').onchange=e=>{S.opts.hol=e.target.checked;trk(`opcao_hol_${e.target.checked?'liga':'desliga'}`);save();render();renderItems()};
 $('#opts').onchange=e=>{const k=e.target.dataset.o;if(!k)return;S.opts[k]=e.target.checked;trk(`opcao_${k}_${e.target.checked?'liga':'desliga'}`);save();render()};
 
 /* ---------- local holidays (estado + cidade) ---------- */
@@ -658,6 +671,7 @@ function edHTML(it){const mov=it.r==='nth'||it.r==='easter',dr=isDraft(it),ic=ic
  (dr?`<div class="edFoot"><button type="button" class="link" data-cancel>Cancelar</button><button type="button" class="btn sm pri" data-addraft>Adicionar</button></div></div>`
  :`<div class="edFoot"><button type="button" class="link" data-del="${it.id}">Remover</button><button type="button" class="btn sm pri" data-done>Pronto</button></div></div>`)}
 function renderItems(){
+ $('#holTg').checked=!!S.opts.hol;
  $('#cntMine').textContent=S.items.length||'';
  if(openId&&!S.items.some(i=>i.id===openId))openId=null;
  const rows=S.items.map(i=>({i,fo:firstOcc(i)}));
@@ -808,7 +822,7 @@ $('#sugs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 
 /* ---------- save / sync ---------- */
 let db=null,dref=null,dbt,writing=Promise.resolve(),lastSent='';
-function setStatus(t){$('#status').textContent=t}
+function setStatus(t){$('#status').textContent=t||'';$('.status').hidden=!t}
 function save(){S.updatedAt=Date.now();tagState();if(L){L.S=S;storeL()}else try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sbPush();
  if(dref&&!L){clearTimeout(dbt);dbt=setTimeout(()=>{const body=JSON.stringify(S);if(body===lastSent)return;lastSent=body;writing=writing.then(()=>dref.set({state:body,updatedAt:S.updatedAt})).then(()=>setStatus('Salvo na sua conta'),()=>{dref=null;setStatus('Salvo neste aparelho')})},900)}}
 function commit(){save();renderItems();renderSugs();render()}
@@ -836,7 +850,7 @@ function diff(){const b=L.base,fc=flatCfg(S),cfg={},sc={},si={},up=[],seen=new S
  const del=Object.keys(b.i).filter(id=>!seen.has(id));del.forEach(id=>si[id]=null);
  return Object.keys(sc).length||up.length||del.length?{cfg,up,del,sc,si}:null}
 function sbPush(){if(!sb||!L||!L.base||L.erro)return;clearTimeout(sbT);sbT=setTimeout(()=>sync(false),900)}
-function sync(pull){return sbQ=sbQ.then(()=>syncNow(pull)).catch(e=>{console.warn(e);setStatus('Sem conexão · salvo neste aparelho')})}
+function sync(pull){return sbQ=sbQ.then(()=>syncNow(pull)).catch(e=>{console.warn(e);setStatus('Sem conexão')})}
 async function syncNow(pull){if(!sb||!L||L.erro)return;
  if(L.base){const d=diff();if(d){
   const {error}=await sb.rpc('cal_salvar',{p_sessao:L.s,p_config:d.cfg,p_itens:d.up,p_apagar:d.del});if(error)return falhou(error);
@@ -861,9 +875,10 @@ function aplicar(r){const novo=!L.base;
 function falhou(e){const m=(e&&e.message)||'';
  if(m.includes('sessao_invalida')){L.erro=true;storeL();clearInterval(pollT);trk('online_sessao_caiu');setStatus('Precisa da senha');
   abrirDlg('entrar',{nome:L.nome,msg:'A senha deste calendário foi trocada, ou este aparelho saiu dele. Digite a senha para continuar.'});return}
- setStatus('Sem conexão · salvo neste aparelho')}
-function statusLink(){setStatus(L?(L.erro?'Precisa da senha':'Salvo online · '+L.nome):'Salvo só neste aparelho');
- $('#shareBtn .lg').textContent=L?'Acesso':'Salvar online';$('#shareBtn .sh').textContent=L?L.nome:'Salvar';$('#shareBtn').setAttribute('aria-label',L?'Acesso ao calendário '+L.nome:'Salvar online')}
+ setStatus('Sem conexão')}
+function statusLink(){setStatus(L&&L.erro?'Precisa da senha':'');const b=$('#shareBtn');b.classList.toggle('on',!!L&&!L.erro);
+ b.querySelector('.lg').innerHTML=L?`<span class="dot" aria-hidden="true"></span>${esc(L.nome)}`:'Salvar online';b.querySelector('.sh').innerHTML=L?`<span class="dot" aria-hidden="true"></span>${esc(L.nome)}`:'Salvar';
+ b.setAttribute('aria-label',L?`Salvo online como ${L.nome}. Acesso`:'Salvar online');b.title=L?'Salvo online · acesso e senha':'Só neste aparelho'}
 function puxar(){if(!sb||!L||L.erro)return;const a=document.activeElement;
  if(openId||draft||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!$('#shareDlg').contains(a)))return;sync(true)}
 function iniciarPoll(){clearInterval(pollT);pollT=setInterval(()=>{if(document.visibilityState==='visible')puxar()},30000)}
@@ -883,61 +898,73 @@ const limpaNome=v=>v.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').repla
 const nomeOk=n=>/^[a-z0-9]+(-[a-z0-9]+)*$/.test(n)&&n.length>=3&&n.length<=40;
 const ERR={nome_invalido:'Use de 3 a 40 letras sem acento, números e hífen.',nome_em_uso:'Esse nome já está em uso. Escolha outro.',senha_curta:'A senha precisa ter pelo menos 8 caracteres.',
  senha_errada:'Senha errada.',nao_existe:'Não existe calendário com esse nome. Confira o nome.',muitas_tentativas:'Muitas tentativas erradas. Espere uma hora e tente de novo.',sem_rede:'Sem conexão agora. Tente de novo.'};
+// janela de acesso: todo estado segue o mesmo esqueleto (título, uma frase, campos com ações em ícone, link à esquerda, ação principal à direita)
+const IC={
+ ger:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M13.6 1.8v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ cop:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+ ver:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>'};
+const icBtn=(a,ic,lbl)=>`<button type="button" class="btn ico" data-a="${a}" aria-label="${lbl}" title="${lbl}">${IC[ic]}</button>`;
 let dlgModo=null;
-function abrirDlg(modo,o={}){dlgModo=modo;const e=esc,fim='<div class="btns" style="justify-content:flex-end;margin-top:20px">';let h='',t='';
- const senha=(ac,v)=>`<label class="f" for="fSenha">Senha</label><div class="lnk"><input class="in" id="fSenha" name="password" type="${v?'text':'password'}" autocomplete="${ac}" required minlength="8" maxlength="200" value="${e(v||'')}" data-clarity-mask="True" spellcheck="false" autocapitalize="off"><button type="button" class="btn" data-a="ver">${v?'Esconder':'Mostrar'}</button></div>`;
+function abrirDlg(modo,o={}){dlgModo=modo;const e=esc;let h='',t='';
+ // senha nova (salvar, trocar): visível, com gerar e copiar; senha atual (abrir): escondida, com olho
+ const senha=(nova,v)=>`<label class="f" for="fSenha">${modo==='trocar'?'Nova senha':'Senha'}</label><div class="lnk">${nova?icBtn('sugerir','ger','Gerar uma senha'):''}<input class="in" id="fSenha" name="password" type="${nova?'text':'password'}" autocomplete="${nova?'new-password':'current-password'}" required minlength="8" maxlength="200" value="${e(v||'')}" data-clarity-mask="True" spellcheck="false" autocapitalize="off">${nova?icBtn('copiaSenha','cop','Copiar a senha'):icBtn('ver','ver','Mostrar a senha')}</div>`;
+ const nome=(v,trava)=>`<label class="f" for="fNome">Nome do calendário</label><input class="in" id="fNome" name="username" autocomplete="username" required value="${e(v||'')}" placeholder="ex.: casa-silva" spellcheck="false" autocapitalize="off"${trava?' readonly':''}>`;
  const erro='<p class="note err" id="fErro" role="alert" hidden></p>';
+ const pe=(esq,dir)=>`<div class="dlgF">${esq||'<span></span>'}${dir||''}</div>`;
  if(modo==='salvar'){t='salvar online';
-  h=`<form id="fDlg" autocomplete="on"><p>Agora este calendário está salvo só neste aparelho. Para abrir em outro aparelho, editar junto com alguém da casa ou voltar no ano que vem, dê a ele um nome e uma senha.</p>
-   <label class="f" for="fNome">Nome do calendário</label><input class="in" id="fNome" name="username" autocomplete="username" required value="${e(o.nome||sugNome())}" spellcheck="false" autocapitalize="off">
-   <p class="note" id="fNomeDica">O endereço vai ser ${e(location.host+location.pathname)}#<b id="fNomeEco"></b></p>
-   ${senha('new-password',sugSenha())}
-   <p class="note">Quem souber o nome e a senha pode ver e editar. Guarde a senha, por exemplo no gerenciador de senhas: sem ela, não dá para recuperar o calendário (não usamos e-mail).</p>${erro}
-   <div class="btns" style="justify-content:space-between;align-items:center;margin-top:20px"><button type="button" class="link sm" data-a="entrar">Já salvei antes</button><span class="btns"><button type="button" class="btn ghost" data-a="fechar">Cancelar</button><button class="btn pri">Salvar online</button></span></div></form>`}
- else if(modo==='entrar'){t='abrir calendário';
-  const aviso=o.msg?`<p>${e(o.msg)}</p>`:`<p>Digite o nome e a senha do calendário.${L&&!L.erro&&L.nome!==o.nome?` O calendário <b>${e(L.nome)}</b> continua salvo e abre de novo com a senha dele.`:' O que está neste aparelho continua guardado aqui.'}</p>`;
-  h=`<form id="fDlg" autocomplete="on">${aviso}
-   <label class="f" for="fNome">Nome do calendário</label><input class="in" id="fNome" name="username" autocomplete="username" required value="${e(o.nome||'')}" spellcheck="false" autocapitalize="off">
-   ${senha('current-password','')}${erro}
-   ${fim}<button type="button" class="btn ghost" data-a="${L&&L.erro?'sair':'fechar'}">${L&&L.erro?'Usar só este aparelho':'Cancelar'}</button><button class="btn pri">Abrir</button></div></form>`}
- else if(modo==='acesso'){t='acesso';
-  h=(o.msg?`<p>${e(o.msg)}</p>`:'')+`<p>Salvo online como <b>${e(L.nome)}</b>. Para abrir em outro aparelho, use este endereço e a senha.</p>
-   <div class="lnk"><input class="in" readonly value="${e(urlDe(L.nome))}" aria-label="Endereço do calendário"><button class="btn" data-a="copiar">Copiar</button></div>
-   <p class="note">Este aparelho fica conectado até você sair. Se a senha vazar, troque: os outros aparelhos vão pedir a senha nova.</p>
-   <div class="btns" style="justify-content:space-between;align-items:center;margin-top:20px"><span class="btns"><button class="link sm" data-a="trocar">Trocar senha</button><button class="link sm" data-a="sair">Sair deste aparelho</button></span><button class="btn pri" data-a="fechar">Pronto</button></div>`}
+  h=`<form id="fDlg" autocomplete="on"><p>Para abrir em outros aparelhos e editar junto.</p>${nome(o.nome)}<p class="note" id="fNomeDica">Endereço: ${e(location.host+location.pathname)}#<b id="fNomeEco"></b></p>
+   ${senha(1,sugSenha())}<p class="note">Guarde a senha: não usamos e-mail.</p>${erro}
+   ${pe('<button type="button" class="link sm" data-a="entrar">Abrir um calendário salvo</button>','<button class="btn pri">Salvar online</button>')}</form>`}
+ else if(modo==='entrar'){const preso=!!L&&!!L.erro;t='abrir calendário';
+  h=`<form id="fDlg" autocomplete="on">${preso?'<p>A senha mudou. Digite a nova para continuar.</p>':o.msg?`<p>${e(o.msg)}</p>`:''}${nome(o.nome,preso)}${senha(0)}${erro}
+   ${pe(preso?'<button type="button" class="link sm" data-a="sairJa">Usar só este aparelho</button>':'','<button class="btn pri">Abrir</button>')}</form>`}
+ else if(modo==='acesso'){t=L.nome;
+  h=`<p>Em outro aparelho, abra o endereço e use a senha.</p><div class="lnk"><input class="in" readonly value="${e(urlDe(L.nome))}" aria-label="Endereço do calendário">${icBtn('copiar','cop','Copiar o endereço')}</div>
+   ${pe('<span class="btns"><button class="link sm" data-a="trocar">Trocar senha</button><button class="link sm" data-a="sair">Sair</button></span>')}`}
  else if(modo==='trocar'){t='trocar senha';
-  h=`<form id="fDlg" autocomplete="on"><p>Depois de trocar, os outros aparelhos vão pedir a senha nova. Avise quem usa o calendário com você.</p>
-   <input type="text" name="username" autocomplete="username" value="${e(L.nome)}" hidden>
-   ${senha('new-password',sugSenha())}${erro}
-   ${fim}<button type="button" class="btn ghost" data-a="acesso">Voltar</button><button class="btn pri">Trocar senha</button></div></form>`}
- $('#shareH').textContent=t;$('#shareBody').innerHTML=h;$('#shareDlg').hidden=false;
- const n=$('#fNome');if(n){const eco=()=>{const x=$('#fNomeEco');if(x)x.textContent=limpaNome(n.value)};eco();n.oninput=()=>{const c=n.selectionStart,v=limpaNome(n.value);if(v!==n.value){n.value=v;n.setSelectionRange(c,c)}eco();if(modo==='salvar')checaNome()}}
- setTimeout(()=>{const f=modo==='entrar'?(o.nome?$('#fSenha'):$('#fNome')):null;if(f)f.focus()},50)}
+  h=`<form id="fDlg" autocomplete="on"><p>Quem usa a senha antiga perde o acesso.</p><input type="text" name="username" autocomplete="username" value="${e(L.nome)}" hidden>
+   ${senha(1,'')}${erro}${pe('','<button class="btn pri">Trocar senha</button>')}</form>`}
+ else if(modo==='sair'){t='sair';
+  h=`<p>Sair deste aparelho? O calendário continua online.</p>${pe('','<button class="btn pri" data-a="sairJa">Sair</button>')}`}
+ $('#shareH').textContent=t;$('#shareBody').innerHTML=h;$('#dlgX').hidden=dlgPreso();$('#shareDlg').hidden=false;
+ const n=$('#fNome');if(n&&!n.readOnly){const eco=()=>{const x=$('#fNomeEco');if(x)x.textContent=limpaNome(n.value)||'nome'};eco();n.oninput=()=>{const c=n.selectionStart,v=limpaNome(n.value);if(v!==n.value){n.value=v;n.setSelectionRange(c,c)}eco();if(modo==='salvar')checaNome()}}
+ setTimeout(()=>{const f=modo==='salvar'?$('#fNome'):modo==='entrar'?(o.nome?$('#fSenha'):$('#fNome')):modo==='trocar'?$('#fSenha'):null;if(f)f.focus()},50)}
 let nomeT;function checaNome(){clearTimeout(nomeT);nomeT=setTimeout(async()=>{const n=$('#fNome');if(!n||!sb)return;const v=n.value.replace(/-+$/,'');
  if(!nomeOk(v)){mostraErro(v?'nome_invalido':'');return}const {data}=await sb.rpc('cal_nome_livre',{p_nome:v});if($('#fNome')===n&&n.value.replace(/-+$/,'')===v)mostraErro(data===false?'nome_em_uso':'')},400)}
 function mostraErro(k){const p=$('#fErro');if(!p)return;p.textContent=ERR[k]||k||'';p.hidden=!k}
+// a senha caiu: o diálogo de entrar não fecha por fora (sai por "Abrir" ou "Usar só este aparelho")
+const dlgPreso=()=>dlgModo==='entrar'&&!!L&&!!L.erro;
+function fecharDlg(){if(dlgPreso())return;$('#shareDlg').hidden=true;if(pede){pede=null;history.replaceState(null,'',L?urlDe(L.nome):location.pathname)}}
+$('#dlgX').onclick=fecharDlg;
+// telas com campos não fecham por fora nem com Esc (só pelo ✕ ou pela ação): assim nada digitado se perde
+const dlgFirme=()=>dlgPreso()||['salvar','entrar','trocar'].includes(dlgModo);
+$('#shareDlg').addEventListener('mousedown',e=>{if(e.target===e.currentTarget&&!dlgFirme())fecharDlg()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#shareDlg').hidden){e.stopPropagation();if(!dlgFirme())fecharDlg()}},true);
 const abrirAcesso=()=>{trk('online_dialogo');abrirDlg(L&&!L.erro?'acesso':L?'entrar':'salvar',L?{nome:L.nome}:{})};
 $('#shareBtn').onclick=abrirAcesso;
 $('#shareBody').onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
- if(k==='fechar'){$('#shareDlg').hidden=true;if(pede){pede=null;history.replaceState(null,'',L?urlDe(L.nome):location.pathname)}}
- else if(k==='ver'){const i=$('#fSenha');const v=i.type==='password';i.type=v?'text':'password';a.textContent=v?'Esconder':'Mostrar'}
+ if(k==='fechar')fecharDlg();
+ else if(k==='copiaSenha'){const i=$('#fSenha');if(!i.value)return;try{await navigator.clipboard.writeText(i.value);toast('Senha copiada')}catch(_){i.focus();i.select();toast('Senha selecionada: copie com Ctrl+C')}}
+ else if(k==='sugerir'){const i=$('#fSenha');i.value=sugSenha();i.focus()}
+ else if(k==='ver'){const i=$('#fSenha');const v=i.type==='password';i.type=v?'text':'password';a.setAttribute('aria-pressed',v);a.setAttribute('aria-label',v?'Esconder a senha':'Mostrar a senha')}
  else if(k==='entrar')abrirDlg('entrar');
  else if(k==='acesso')abrirDlg('acesso');
  else if(k==='trocar')abrirDlg('trocar');
  else if(k==='copiar'){const u=urlDe(L.nome);trk('online_copiou');try{await navigator.clipboard.writeText(u);toast('Endereço copiado')}catch(_){const i=a.previousElementSibling;i.focus();i.select();toast('Endereço selecionado: copie com Ctrl+C')}}
- else if(k==='sair'){if(!L.erro&&!confirm(`Sair do calendário ${L.nome} neste aparelho? Ele continua salvo online e abre de novo com o nome e a senha.`))return;
+ else if(k==='sair')abrirDlg('sair');
+ else if(k==='sairJa'){
   trk('online_saiu');const s=L.s;try{localStorage.removeItem(LKEY)}catch(_){}if(sb&&!L.erro)try{await sb.rpc('cal_sair',{p_sessao:s})}catch(_){}location.replace(location.pathname)}};
 $('#shareBody').onsubmit=async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('.btn.pri'),sn=$('#fSenha'),senhaV=sn.value,n=$('#fNome'),nome=n?n.value.replace(/-+$/,''):L&&L.nome;
  if(!sb){mostraErro('sem_rede');return}if(n&&!nomeOk(nome)){mostraErro('nome_invalido');return}if(senhaV.length<8){mostraErro('senha_curta');return}
  sn.type='password';btn.disabled=true;mostraErro('');let r;
  try{
   if(dlgModo==='salvar'){trk('online_criou');r=await sb.rpc('cal_criar',{p_nome:nome,p_senha:senhaV,p_config:cfgOf(S),p_itens:S.items});
-   if(r.error)throw r.error;await entrouEm(nome,r.data.sessao,structuredClone(S));abrirDlg('acesso',{msg:'Pronto, salvo online. O navegador pode oferecer para guardar a senha: aceite.'})}
+   if(r.error)throw r.error;await entrouEm(nome,r.data.sessao,structuredClone(S));abrirDlg('acesso');toast('Salvo online')}
   else if(dlgModo==='entrar'){r=await sb.rpc('cal_entrar',{p_nome:nome,p_senha:senhaV});if(r.error)throw r.error;if(r.data.erro){trk('online_entrar_'+r.data.erro);mostraErro(r.data.erro);btn.disabled=false;return}
    trk('online_entrou');const mesmo=L&&L.nome===r.data.nome&&L.base;// mesmo calendário (a senha mudou): o que não subiu daqui ainda sobe
    if(!mesmo)S=Object.assign(structuredClone(DEF),{year:S.year,locAsked:true});
    await entrouEm(r.data.nome,r.data.sessao,mesmo?S:null,mesmo?L.base:null);$('#shareDlg').hidden=true;renderAll();toast('Calendário aberto: '+r.data.nome)}
-  else if(dlgModo==='trocar'){r=await sb.rpc('cal_trocar_senha',{p_sessao:L.s,p_nova:senhaV});if(r.error)throw r.error;trk('online_trocou_senha');L.s=r.data.sessao;storeL();abrirDlg('acesso',{msg:'Senha trocada. Os outros aparelhos vão pedir a senha nova.'})}
+  else if(dlgModo==='trocar'){r=await sb.rpc('cal_trocar_senha',{p_sessao:L.s,p_nova:senhaV});if(r.error)throw r.error;trk('online_trocou_senha');L.s=r.data.sessao;storeL();$('#shareDlg').hidden=true;toast('Senha trocada')}
  }catch(err){const m=(err&&err.message)||'';const k=Object.keys(ERR).find(x=>m.includes(x));if(m.includes('sessao_invalida')){falhou(err);return}mostraErro(k||'sem_rede');btn.disabled=false}};
 
 /* recomeçar do zero: lembretes e estilo voltam ao padrão (num calendário online, para todo mundo que usa) */
@@ -949,7 +976,7 @@ $('#resetBtn').onclick=()=>{
 
 (async()=>{statusLink();if(L&&!pede&&!hashNome())history.replaceState(null,'',urlDe(L.nome));
  try{await loadJs('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js');sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}})}
- catch(e){sb=null;if(L)setStatus('Sem conexão · salvo neste aparelho');return}
+ catch(e){sb=null;if(L)setStatus('Sem conexão');return}
  $('#shareBtn').hidden=false;
  if(pede){trk('online_endereco');abrirDlg('entrar',{nome:pede})}
  if(L&&L.erro)abrirDlg('entrar',{nome:L.nome,msg:'A senha deste calendário foi trocada, ou este aparelho saiu dele. Digite a senha para continuar.'});
