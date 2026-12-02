@@ -251,6 +251,8 @@ button.t:hover .tt{text-decoration:underline;text-decoration-color:var(--rule);t
 .dlg p.note.err{color:var(--red)}
 .dlg .lnk{margin-bottom:0}
 .btn.ico{width:42px;padding:0;flex:none;border-color:var(--rule)}.btn.ico:hover{border-color:var(--ink);background:none}.btn.ico svg{width:17px;height:17px}.btn.ico[aria-pressed=true]{color:var(--muted)}
+.dlgCopy{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+.dlgCopy .btn{gap:7px;border-color:var(--rule)}.dlgCopy .btn:hover{border-color:var(--ink);background:none}.dlgCopy svg{width:14px;height:14px}
 .dlgF{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
 .dlg .in[readonly]#fNome{background:var(--paper);color:var(--muted)}
 .dlg #fSenha{color:var(--ink)}
@@ -908,13 +910,13 @@ const icBtn=(a,ic,lbl)=>`<button type="button" class="btn ico" data-a="${a}" ari
 let dlgModo=null;
 function abrirDlg(modo,o={}){dlgModo=modo;const e=esc;let h='',t='';
  // senha nova (salvar, trocar): visível, com gerar e copiar; senha atual (abrir): escondida, com olho
- const senha=(nova,v)=>`<label class="f" for="fSenha">${modo==='trocar'?'Nova senha':'Senha'}</label><div class="lnk">${nova?icBtn('sugerir','ger','Gerar uma senha'):''}<input class="in" id="fSenha" name="password" type="${nova?'text':'password'}" autocomplete="${nova?'new-password':'current-password'}" required minlength="8" maxlength="200" value="${e(v||'')}" data-clarity-mask="True" spellcheck="false" autocapitalize="off">${nova?icBtn('copiaSenha','cop','Copiar a senha'):icBtn('ver','ver','Mostrar a senha')}</div>`;
+ const senha=(nova,v,semCopia)=>`<label class="f" for="fSenha">${modo==='trocar'?'Nova senha':'Senha'}</label><div class="lnk">${nova?icBtn('sugerir','ger','Gerar uma senha'):''}<input class="in" id="fSenha" name="password" type="${nova?'text':'password'}" autocomplete="${nova?'new-password':'current-password'}" required minlength="8" maxlength="200" value="${e(v||'')}" data-clarity-mask="True" spellcheck="false" autocapitalize="off">${nova?(semCopia?'':icBtn('copiaSenha','cop','Copiar a senha')):icBtn('ver','ver','Mostrar a senha')}</div>`;
  const nome=(v,trava)=>`<label class="f" for="fNome">Nome do calendário</label><input class="in" id="fNome" name="username" autocomplete="username" required value="${e(v||'')}" placeholder="ex.: casa-silva" spellcheck="false" autocapitalize="off"${trava?' readonly':''}>`;
  const erro='<p class="note err" id="fErro" role="alert" hidden></p>';
  const pe=(esq,dir)=>`<div class="dlgF">${esq||'<span></span>'}${dir||''}</div>`;
  if(modo==='salvar'){t='salvar online';
   h=`<form id="fDlg" autocomplete="on"><p>Para abrir em outros aparelhos e editar junto.</p>${nome(o.nome)}<p class="note" id="fNomeDica">Endereço: ${e(location.host+location.pathname)}#<b id="fNomeEco"></b></p>
-   ${senha(1,sugSenha())}<p class="note">Guarde a senha: não usamos e-mail.</p>${erro}
+   ${senha(1,sugSenha(),1)}<div class="dlgCopy"><button type="button" class="btn sm ghost" data-a="copiaTudo">${IC.cop}Copiar endereço e senha</button><span>Guarde os dois: não usamos e-mail.</span></div>${erro}
    ${pe('<button type="button" class="link sm" data-a="entrar">Abrir um calendário salvo</button>','<button class="btn pri">Salvar online</button>')}</form>`}
  else if(modo==='entrar'){const preso=!!L&&!!L.erro;t='abrir calendário';
   h=`<form id="fDlg" autocomplete="on">${preso?'<p>A senha mudou. Digite a nova para continuar.</p>':o.msg?`<p>${e(o.msg)}</p>`:''}${nome(o.nome,preso)}${senha(0)}${erro}
@@ -948,6 +950,8 @@ $('#shareBtn').onclick=abrirAcesso;
 $('#shareBody').onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
  if(k==='fechar')fecharDlg();
  else if(k==='copiaSenha'){const i=$('#fSenha');if(!i.value)return;try{await navigator.clipboard.writeText(i.value);toast('Senha copiada')}catch(_){i.focus();i.select();toast('Senha selecionada: copie com Ctrl+C')}}
+ else if(k==='copiaTudo'){const nm=limpaNome($('#fNome').value).replace(/-+$/,''),sv=$('#fSenha').value;if(!nomeOk(nm)){mostraErro('nome_invalido');$('#fNome').focus();return}if(sv.length<8){mostraErro('senha_curta');return}
+  const txt=`Calendário: ${urlDe(nm)}\nSenha: ${sv}`;trk('online_copiou_tudo');try{await navigator.clipboard.writeText(txt);toast('Endereço e senha copiados')}catch(_){toast('Não deu para copiar. Anote o endereço e a senha.')}}
  else if(k==='sugerir'){const i=$('#fSenha');i.value=sugSenha();i.focus()}
  else if(k==='ver'){const i=$('#fSenha');const v=i.type==='password';i.type=v?'text':'password';a.setAttribute('aria-pressed',v);a.setAttribute('aria-label',v?'Esconder a senha':'Mostrar a senha')}
  else if(k==='entrar')abrirDlg('entrar');
