@@ -240,6 +240,16 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
 .dlg{background:#fff;border-radius:12px;padding:24px;width:min(440px,100%);box-shadow:0 20px 60px rgba(22,22,22,.25)}
 .dlg h2{font:400 28px/1.1 var(--pixel);margin:0 0 10px;letter-spacing:-.01em}
 .dlg p{margin:0 0 16px;color:var(--muted);font-size:15px}
+.lnk{display:flex;gap:8px;margin-bottom:12px}
+.lnk .in{font:400 13px var(--mono);color:var(--muted);text-overflow:ellipsis}
+.lnk .btn{flex:none}
+.dlg .link.sm{font-size:14px;margin-top:4px}
+/* link só para ver: some tudo que edita; fica a folha e o imprimir */
+.ro .tabs button[data-t=vis],.ro .tabs button[data-t=lem]{display:none}
+@media(max-width:700px){.ro .tabs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:999px){.acct .status{display:none}}
+#shareBtn .sh{display:none}
+@media(max-width:700px){#shareBtn .lg{display:none}#shareBtn .sh{display:inline}}
 #printRoot{display:none}
 @media print{@page{size:A4 landscape;margin:0}html,body{background:#fff!important;height:auto!important;overflow:visible!important}body>*:not(#printRoot){display:none!important}#printRoot{display:block}#printRoot .sheet{width:297mm;height:209.5mm;overflow:hidden;break-after:page;page-break-after:always}#printRoot .sheet:last-child{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -309,7 +319,7 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
   </div>
   <div class="acct">
     <span class="status label"><span class="dot"></span><span id="status">Salvo neste aparelho</span></span>
-    <span class="who" id="authWho" data-clarity-mask="True"></span><button class="btn ghost sm" id="authBtn" hidden>Entrar</button>
+    <button class="btn ghost sm" id="shareBtn" aria-label="Compartilhar" hidden><span class="lg">Compartilhar</span><span class="sh">Link</span></button>
   </div>
   <div class="tabs" role="tablist" aria-label="Ajustes">
     <button role="tab" data-t="vis" aria-selected="false" aria-controls="drawer"><i>01</i>Estilo</button>
@@ -386,12 +396,10 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
 </div>
 <div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="toastBtn" hidden>Desfazer</button></div>
 <div id="printRoot" aria-hidden="true" data-clarity-mask="True"></div>
-<div class="ov" id="authDlg" hidden><form class="dlg" id="authF" role="dialog" aria-modal="true" aria-labelledby="authH">
-  <h2 id="authH">entrar</h2>
-  <p id="authMsg">Mandamos um link de acesso para o seu e-mail. Sem senha. Seus lembretes ficam guardados na sua conta e só você vê.</p>
-  <div class="row one"><div><label class="f" for="authEmail">E-mail</label><input class="in" data-clarity-mask="True" id="authEmail" type="email" autocomplete="email" required></div></div>
-  <div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn ghost" type="button" id="authCancel">Cancelar</button><button class="btn pri" id="authSend">Enviar link</button></div>
-</form></div>
+<div class="ov" id="shareDlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="shareH">
+  <h2 id="shareH">compartilhar</h2>
+  <div id="shareBody"></div>
+</div></div>
 <div class="ov" id="locDlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="locH">
   <h2 id="locH">onde você mora?</h2>
   <p>Assim o calendário sugere os feriados do seu estado e da sua cidade. Você escolhe quais entram.</p>
@@ -423,14 +431,22 @@ let tagT;function tagState(){clearTimeout(tagT);tagT=setTimeout(()=>{const it=S.
  ctag('opcoes',Object.keys(S.opts).filter(k=>k!=='grid'&&S.opts[k]));ctag('ano',S.year);
  ctag('lembretes',faixa(it.length));ctag('lembretes_n',it.length);ctag('aniversarios',faixa(c('aniv')));ctag('tarefas',faixa(c('tarefa')));ctag('eventos',faixa(c('evento')));ctag('feriados_locais',faixa(c('feriado')));
  ctag('repeticoes',[...new Set(it.map(i=>i.r))]);ctag('sugestoes_usadas',it.filter(i=>i.sk&&!i.sk.startsWith('loc:')).map(i=>i.sk));
- ctag('local',S.loc?S.loc.uf:'nenhum');ctag('logado',typeof sbUser!=='undefined'&&sbUser?'sim':'nao')},800)}
+ ctag('local',S.loc?S.loc.uf:'nenhum');ctag('link',L?(L.modo||'abrindo'):'nenhum')},800)}
 
 // Fonte do cabeçalho e dos números e grade: ajustes independentes. Geist Pixel vem embutida (é a do site); as demais do Google Fonts.
 const FONTS={pixel:'Geist Pixel',geist:'Geist',mono:'Geist Mono',inter:'Inter',archivo:'Archivo',wide:'Archivo Expanded',grotesk:'Space Grotesk',iserif:'Instrument Serif'};
 const GRIDS=['full','rows'];
 const DEF={year:2027,font:'pixel',wk:0,sub:'',hs:'m',loc:null,locAsked:false,opts:{lines:true,hol:true,shHol:true,shWk:false,out:true,notes:false,grid:'full'},items:[],sug:{},updatedAt:0,owner:null};
+/* Calendário compartilhado: o link (#e=token ou #v=token) é o acesso. L fica guardado no aparelho com a cópia do calendário;
+   o calendário próprio do aparelho (KEY) não é tocado enquanto um link está aberto. */
+const LKEY='meu-calendario-link';
+const hashTok=()=>{const m=location.hash.match(/^#[ev]=([0-9a-f]{32})$/);return m?m[1]:null};
+let L=null;try{L=JSON.parse(localStorage.getItem(LKEY))}catch(e){}
+if(L&&!/^[0-9a-f]{32}$/.test(L.t||''))L=null;
+{const t=hashTok();if(t&&(!L||L.t!==t))L={t,novo:true}}
+const storeL=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}};
 let S=load();
-function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.items)return fix(j)}catch(e){}return structuredClone(DEF)}
+function load(){if(L)return L.S?fix(L.S):Object.assign(structuredClone(DEF),{locAsked:true});try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.items)return fix(j)}catch(e){}return structuredClone(DEF)}
 function fix(j){const o=structuredClone(DEF);Object.assign(o,j);o.opts=Object.assign({},DEF.opts,j.opts||{});o.sug=j.sug||{};if(!j.font){const T={suico:['archivo','full'],cartaz:['archivo','full'],papel:['iserif','rows'],classico:['iserif','full'],bloco:['wide','full']}[j.theme]||['pixel','full'];o.font=T[0];if(!(j.opts&&j.opts.grid))o.opts.grid=T[1]}delete o.theme;if(!FONTS[o.font])o.font='pixel';if(!GRIDS.includes(o.opts.grid))o.opts.grid='full';o.items=Array.isArray(j.items)?j.items.filter(i=>i&&typeof i.title==='string'):[];return o}
 
 /* ---------- holidays ---------- */
@@ -522,7 +538,7 @@ $('#mPrev').onclick=()=>setCur((cur+11)%12,true);$('#mNext').onclick=()=>setCur(
 $('#months').onclick=e=>{const b=e.target.closest('button');if(b)setCur(+b.dataset.m,true)};
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft')$('#mPrev').click();if(e.key==='ArrowRight')$('#mNext').click()});
 $('#yPrev').onclick=()=>{trk('trocou_ano');S.year--;save();render();renderItems();renderSugs()};$('#yNext').onclick=()=>{trk('trocou_ano');S.year++;save();render();renderItems();renderSugs()};
-strip.addEventListener('click',e=>{const c=e.target.closest('.c[data-d]');if(!c)return;const [y,m,d]=c.dataset.d.split('-');tab('lem');closeEd(false);setView('new');trk('clicou_dia_na_folha');addIn.value=` ${d}/${m}/${y}`;grow();$('.dBody').scrollTop=0;setTimeout(()=>{addIn.focus({preventScroll:true});addIn.setSelectionRange(0,0)},120);$('#addMsg').textContent=`Escreva o que acontece em ${+d}/${+m} antes da data. Para repetir, troque a data por "todo ano 12/03", "dia 10"…`});
+strip.addEventListener('click',e=>{const c=e.target.closest('.c[data-d]');if(!c||document.body.classList.contains('ro'))return;const [y,m,d]=c.dataset.d.split('-');tab('lem');closeEd(false);setView('new');trk('clicou_dia_na_folha');addIn.value=` ${d}/${m}/${y}`;grow();$('.dBody').scrollTop=0;setTimeout(()=>{addIn.focus({preventScroll:true});addIn.setSelectionRange(0,0)},120);$('#addMsg').textContent=`Escreva o que acontece em ${+d}/${+m} antes da data. Para repetir, troque a data por "todo ano 12/03", "dia 10"…`});
 
 /* ---------- tabs ---------- */
 const TT={vis:'estilo',lem:'lembretes',imp:'imprimir'};const drawer=$('#drawer');
@@ -530,7 +546,7 @@ function tab(t){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.d
 function closeDrawer(){drawer.hidden=true;$('.app').classList.remove('dOpen');$$('.tabs button').forEach(b=>b.setAttribute('aria-selected','false'))}
 $('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!drawer.hidden&&b.getAttribute('aria-selected')==='true')closeDrawer();else{tab(b.dataset.t);$('.dBody').scrollTop=0;trk('aba_'+b.dataset.t)}};
 $('#dClose').onclick=closeDrawer;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden&&$('#authDlg').hidden&&$('#locDlg').hidden&&!e.target.closest('.drawer input,.drawer select,.drawer textarea'))closeDrawer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden&&$('#shareDlg').hidden&&$('#locDlg').hidden&&!e.target.closest('.drawer input,.drawer select,.drawer textarea'))closeDrawer()});
 if(matchMedia('(min-width:1000px)').matches)tab('vis');
 
 /* ---------- visual ---------- */
@@ -743,43 +759,109 @@ $('#sugs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 /* ---------- save / sync ---------- */
 let db=null,dref=null,dbt,writing=Promise.resolve(),lastSent='';
 function setStatus(t){$('#status').textContent=t}
-function save(){S.updatedAt=Date.now();tagState();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sbPush();
- if(dref){clearTimeout(dbt);dbt=setTimeout(()=>{const body=JSON.stringify(S);if(body===lastSent)return;lastSent=body;writing=writing.then(()=>dref.set({state:body,updatedAt:S.updatedAt})).then(()=>setStatus('Salvo na sua conta'),()=>{dref=null;setStatus('Salvo neste aparelho')})},900)}}
+function save(){S.updatedAt=Date.now();tagState();if(L){L.S=S;storeL()}else try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sbPush();
+ if(dref&&!L){clearTimeout(dbt);dbt=setTimeout(()=>{const body=JSON.stringify(S);if(body===lastSent)return;lastSent=body;writing=writing.then(()=>dref.set({state:body,updatedAt:S.updatedAt})).then(()=>setStatus('Salvo na sua conta'),()=>{dref=null;setStatus('Salvo neste aparelho')})},900)}}
 function commit(){save();renderItems();renderSugs();render()}
-(async()=>{try{const c=window.claude;if(!c||!c.use)return;const [d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u)return;const id=await u.id();if(!id)return;db=d;dref=db.collection('data/users/'+id).doc('calendario');
+(async()=>{try{const c=window.claude;if(!c||!c.use||L)return;const [d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u)return;const id=await u.id();if(!id)return;db=d;dref=db.collection('data/users/'+id).doc('calendario');
  const snap=await dref.get();if(snap.exists){const b=snap.data();const r=fix(JSON.parse(b.state));if((r.updatedAt||0)>(S.updatedAt||0)){S=r;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderAll();if(S.loc||S.locAsked)$('#locDlg').hidden=true}else save()}else if(S.items.length||S.updatedAt)save();
  setStatus('Salvo na sua conta')}catch(e){dref=null}})();
 
-/* ---------- conta (Supabase) ---------- */
-// URL e chave pública (anon) do projeto. A chave anon pode ficar no HTML: quem protege os dados são as regras RLS em supabase/schema.sql.
+/* ---------- calendário compartilhado por link (Supabase) ----------
+   Funções em supabase/compartilhar.sql. A chave publishable pode ficar no HTML: as tabelas são fechadas
+   e cada função confere o token. Estilo é compartilhado e mesclado campo a campo; lembretes, um por um. */
 const SB_URL='https://ctzlzfacmpbdwbkmzjay.supabase.co',SB_KEY='sb_publishable_MEpTT2a1jPM7DhfFGl051A_Uo6QE88D';
-let sb=null,sbUser=null,sbT,sbLast='';
-function sbPush(){if(!sb||!sbUser)return;clearTimeout(sbT);sbT=setTimeout(async()=>{const body=JSON.stringify(S);if(body===sbLast)return;sbLast=body;
- const {error}=await sb.from('calendarios').upsert({user_id:sbUser.id,estado:S,atualizado_em:new Date(S.updatedAt||Date.now()).toISOString()});
- if(error){sbLast='';setStatus('Não salvou na conta; salvo neste aparelho')}else setStatus('Salvo na sua conta')},900)}
-function sbAdopt(r){S=r;S.owner=sbUser.id;sbLast=JSON.stringify(S);try{localStorage.setItem(KEY,sbLast)}catch(e){}renderAll()}
-async function sbPull(){const id=sbUser.id;setStatus('Carregando sua conta…');
- const {data,error}=await sb.from('calendarios').select('estado').eq('user_id',id).maybeSingle();
- if(error){setStatus('Sem conexão com a conta; salvo neste aparelho');return}
- const r=data&&data.estado?fix(data.estado):null;
- if(!r){S.owner=id;sbLast='';save();return}
- if(S.owner===id){if((r.updatedAt||0)>(S.updatedAt||0))sbAdopt(r);else{sbLast='';sbPush()}setStatus('Salvo na sua conta');return}
- if(S.owner||!S.items.length){sbAdopt(r);setStatus('Salvo na sua conta');return}
- // dados feitos antes do login neste aparelho: junta com os da conta
- const ids=new Set(r.items.map(i=>i.id)),add=S.items.filter(i=>!ids.has(i.id));r.items.push(...add);r.sug=Object.assign({},S.sug,r.sug);
- sbAdopt(r);sbLast='';save();if(add.length)toast(`${add.length} lembretes deste aparelho foram para a sua conta`)}
-function renderAuth(){const b=$('#authBtn');b.hidden=!sb;b.textContent=sbUser?'Sair':'Entrar';$('#authWho').textContent=sbUser?sbUser.email:''}
-$('#authBtn').onclick=async()=>{trk(sbUser?'login_sair':'login_abriu');
- if(sbUser){if(!confirm('Sair da conta? Seus lembretes continuam salvos nela e somem deste aparelho.'))return;clearTimeout(sbT);await sb.auth.signOut();
-  S=structuredClone(DEF);sbLast='';try{localStorage.removeItem(KEY)}catch(e){}renderAll();setStatus('Salvo neste aparelho');return}
- $('#authDlg').hidden=false;setTimeout(()=>$('#authEmail').focus(),50)};
-$('#authCancel').onclick=()=>{$('#authDlg').hidden=true};
-$('#authF').onsubmit=async e=>{e.preventDefault();trk('login_pediu_link');const email=$('#authEmail').value.trim();if(!email)return;const b=$('#authSend');b.disabled=true;
- const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});b.disabled=false;
- $('#authMsg').textContent=error?'Não deu para enviar agora. Espere uns minutos e tente de novo.':`Pronto. Abra o link que chegou em ${email}, neste aparelho.`};
-(async()=>{if(!SB_URL||!SB_KEY)return;try{await loadJs('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js');
- sb=supabase.createClient(SB_URL,SB_KEY);renderAuth();
- sb.auth.onAuthStateChange((ev,session)=>{const u=session?session.user:null,was=sbUser&&sbUser.id;sbUser=u;renderAuth();if(u&&u.id!==was){trk('login_ok');tagState();$('#authDlg').hidden=true;setTimeout(sbPull,0)}})}catch(e){sb=null}})();
+const SHARED=['font','wk','sub','hs','loc','opts'],DIAS=30;
+let sb=null,sbT,pollT,sbQ=Promise.resolve(),avisouExp=false;
+document.body.classList.toggle('ro',!!L&&L.modo==='ler');
+const linkUrl=(t,m)=>location.origin+location.pathname+'#'+(m==='ler'?'v':'e')+'='+t;
+// JSON com chaves em ordem: o banco (jsonb) devolve as chaves reordenadas, e a comparação não pode depender disso
+const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
+// estilo "achatado": cada campo vira um caminho (font, opts.grid, opts.notes…)
+function flatCfg(o){const f={};SHARED.forEach(k=>{if(k==='opts')Object.entries(o.opts||{}).forEach(([s,v])=>f['opts.'+s]=canon(v));else if(o[k]!==undefined)f[k]=canon(o[k])});return f}
+function setPath(p,v){if(p.startsWith('opts.'))S.opts[p.slice(5)]=v;else S[p]=v}
+function cfgOf(s){const c={};SHARED.forEach(k=>c[k]=s[k]);return c}
+function snapBase(cfg,items){return{c:flatCfg(cfg),i:Object.fromEntries(items.map(i=>[i.id,canon(i)]))}}
+// o que mudou neste aparelho desde a última vez que o servidor e o aparelho concordaram (L.base)
+function diff(){const b=L.base,fc=flatCfg(S),cfg={},sc={},si={},up=[],seen=new Set();
+ for(const p in fc)if(fc[p]!==b.c[p]){sc[p]=fc[p];const v=JSON.parse(fc[p]);if(p.startsWith('opts.'))(cfg.opts=cfg.opts||{})[p.slice(5)]=v;else cfg[p]=v}
+ for(const i of S.items){seen.add(i.id);const j=canon(i);if(j!==b.i[i.id]){up.push(JSON.parse(j));si[i.id]=j}}
+ const del=Object.keys(b.i).filter(id=>!seen.has(id));del.forEach(id=>si[id]=null);
+ return Object.keys(sc).length||up.length||del.length?{cfg,up,del,sc,si}:null}
+function sbPush(){if(!sb||!L||L.modo!=='editar'||!L.base||L.erro)return;clearTimeout(sbT);sbT=setTimeout(()=>sync(false),900)}
+function sync(pull){return sbQ=sbQ.then(()=>syncNow(pull)).catch(e=>{console.warn(e);setStatus('Sem conexão; salvo neste aparelho')})}
+async function syncNow(pull){if(!sb||!L||L.erro)return;
+ if(L.base&&L.modo==='editar'){const d=diff();if(d){
+  const {error}=await sb.rpc('cal_salvar',{p_token:L.t,p_config:d.cfg,p_itens:d.up,p_apagar:d.del});if(error)return falhou(error);
+  Object.assign(L.base.c,d.sc);for(const id in d.si){if(d.si[id]===null)delete L.base.i[id];else L.base.i[id]=d.si[id]}storeL()}}
+ if(pull){const {data,error}=await sb.rpc('cal_abrir',{p_token:L.t});if(error)return falhou(error);aplicar(data)}
+ statusLink()}
+// junta o que veio do servidor com o que ainda não subiu deste aparelho (o que mudou aqui ganha até ser enviado)
+function aplicar(r){const novo=!L.base;L.modo=r.modo;if(r.ler)L.ler=r.ler;L.exp=r.expira_em;
+ const rcfg=r.config||{},ritems=(r.itens||[]).filter(i=>i&&i.id),ri=new Map(ritems.map(i=>[i.id,i]));let mudou=novo;
+ if(novo){const y=S.year;S=fix(Object.assign({},rcfg,{items:ritems}));S.year=y}
+ else{const b=L.base,lc=flatCfg(S),rc=flatCfg(rcfg);
+  for(const p in rc)if(lc[p]===b.c[p]&&rc[p]!==lc[p]){setPath(p,JSON.parse(rc[p]));mudou=true}
+  const out=[],tem=new Set();
+  for(const i of S.items){tem.add(i.id);const j=canon(i);if(j!==b.i[i.id]){out.push(i);continue}
+   const x=ri.get(i.id);if(!x){mudou=true;continue}
+   if(canon(x)!==j){out.push(x);mudou=true}else out.push(i)}
+  for(const [id,x] of ri)if(!tem.has(id)&&!(id in b.i)){out.push(x);mudou=true}
+  S.items=out;S=fix(S)}
+ S.locAsked=true;L.base=snapBase(rcfg,ritems);L.S=S;delete L.novo;storeL();
+ const ro=L.modo==='ler';document.body.classList.toggle('ro',ro);if(ro&&!drawer.hidden&&!$('#p-imp').classList.contains('on'))closeDrawer();
+ if(mudou){renderAll();tagState()}
+ const d=diasRestantes();if(!avisouExp&&d!=null&&d<=7){avisouExp=true;toast(`Este link expira em ${d} ${d===1?'dia':'dias'}`)}
+ if(!novo)sbPush()}
+function falhou(e){const m=(e&&e.message)||'';
+ if(/link_(expirado|invalido)/.test(m)){L.erro=m.includes('expirado')?'expirado':'invalido';clearInterval(pollT);trk('link_'+L.erro);setStatus(L.erro==='expirado'?'Link expirado':'Link não encontrado');renderShare();$('#shareDlg').hidden=false;return}
+ if(m.includes('so_leitura')){L.modo='ler';storeL();document.body.classList.add('ro')}
+ setStatus('Sem conexão; salvo neste aparelho')}
+const diasRestantes=()=>L&&L.exp?Math.max(0,Math.ceil((new Date(L.exp)-Date.now())/864e5)):null;
+function statusLink(){if(!L||L.erro)return;const d=diasRestantes();setStatus((L.modo==='ler'?'Só leitura':'Compartilhado')+(d!=null&&d<=7?` · expira em ${d} ${d===1?'dia':'dias'}`:''))}
+function puxar(){if(!sb||!L||L.erro)return;const a=document.activeElement;
+ if(openId||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!$('#shareDlg').contains(a)))return;sync(true)}
+function iniciarPoll(){clearInterval(pollT);pollT=setInterval(()=>{if(document.visibilityState==='visible')puxar()},30000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')puxar()});
+window.addEventListener('hashchange',()=>{const t=hashTok();if(t&&(!L||t!==L.t))location.reload()});
+function abrirComo(t,modo,ler,exp,s){L={t,modo,ler,exp,S:s,base:snapBase(cfgOf(s),s.items)};storeL();history.replaceState(null,'',linkUrl(t,modo));
+ document.body.classList.toggle('ro',modo==='ler');statusLink();tagState();iniciarPoll()}
+
+/* diálogo de compartilhar */
+const fmtData=s=>{const d=new Date(s);return`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`};
+function renderShare(msg){const fim='<div class="btns" style="justify-content:flex-end">';let h='';
+ if(!L)h=`<p>Cria um link para este calendário. Quem tiver o link abre o mesmo calendário em qualquer aparelho, sem conta nem senha. O link vale por ${DIAS} dias.</p>${fim}<button class="btn ghost" data-a="fechar">Cancelar</button><button class="btn pri" data-a="criar">Criar link</button></div>`;
+ else if(L.erro)h=`<p>${L.erro==='expirado'?'Este link expirou e o calendário dele não está mais disponível.':'Esse link não existe. Confira se ele foi copiado inteiro.'}</p>${fim}<button class="btn pri" data-a="sair">Voltar para o meu calendário</button></div>`;
+ else{const row=(lbl,m,t)=>`<label class="f">${lbl}</label><div class="lnk"><input class="in" readonly data-clarity-mask="True" value="${esc(linkUrl(t,m))}" aria-label="Link: ${lbl.toLowerCase()}"><button class="btn" data-copy="${esc(t)}" data-m="${m}">Copiar</button></div>`;
+  h=(msg?`<p>${esc(msg)}</p>`:'')+(L.modo==='editar'?row('Pode editar','editar',L.t)+(L.ler?row('Só ver','ler',L.ler):''):row('Só ver','ler',L.t))+
+   `<p class="note">Guarde o link: é ele que abre este calendário.${L.exp?' Vale até '+fmtData(L.exp)+'.':''}</p>`+
+   `<div class="btns" style="justify-content:space-between;align-items:center;margin-top:14px"><button class="link sm" data-a="sair">Sair deste calendário</button><button class="btn pri" data-a="fechar">Pronto</button></div>`}
+ $('#shareH').textContent=L&&L.erro?(L.erro==='expirado'?'link expirado':'link não encontrado'):'compartilhar';$('#shareBody').innerHTML=h}
+$('#shareBtn').onclick=()=>{trk('link_abriu_dialogo');renderShare();$('#shareDlg').hidden=false};
+$('#shareBody').onclick=async e=>{const c=e.target.closest('[data-copy]');
+ if(c){const u=linkUrl(c.dataset.copy,c.dataset.m);trk('link_copiou_'+c.dataset.m);try{await navigator.clipboard.writeText(u);toast('Link copiado')}catch(_){const i=c.previousElementSibling;i.focus();i.select();toast('Link selecionado: copie com Ctrl+C')}return}
+ const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
+ if(k==='fechar')$('#shareDlg').hidden=true;
+ else if(k==='criar')criar(a);
+ else if(k==='sair'){if(!L.erro&&!confirm('Sair deste calendário neste aparelho? Ele continua existindo e abre de novo pelo link.'))return;trk('link_saiu');try{localStorage.removeItem(LKEY)}catch(_){}location.replace(location.pathname)}};
+async function criar(btn){if(!sb){toast('Sem conexão agora. Tente de novo.');return}btn.disabled=true;trk('link_criou');
+ const {data,error}=await sb.rpc('cal_criar',{p_config:cfgOf(S),p_itens:S.items});btn.disabled=false;
+ if(error){toast('Não deu para criar o link agora. Tente de novo.');return}
+ abrirComo(data.editar,'editar',data.ler,data.expira_em,S);renderShare('Pronto. Mande o link para quem vai usar o calendário com você.')}
+
+/* ponte: quem usava login por e-mail vira link uma vez, e a sessão antiga é encerrada */
+async function ponte(){const {data:{session}}=await sb.auth.getSession();if(!session)return;const uid=session.user.id;setStatus('Trazendo sua conta…');
+ const {data,error}=await sb.from('calendarios').select('estado,link_edicao').eq('user_id',uid).maybeSingle();if(error){setStatus('Salvo neste aparelho');return}
+ if(data&&data.link_edicao){L={t:data.link_edicao,novo:true};storeL();history.replaceState(null,'',linkUrl(L.t,'editar'));await sync(true);iniciarPoll()}
+ else{let s=S;if(data&&data.estado){const r=fix(data.estado),ids=new Set(r.items.map(i=>i.id));r.items.push(...S.items.filter(i=>!ids.has(i.id)));s=r}
+  const {data:c,error:e2}=await sb.rpc('cal_criar',{p_config:cfgOf(s),p_itens:s.items});if(e2){setStatus('Salvo neste aparelho');return}
+  await sb.from('calendarios').update({link_edicao:c.editar}).eq('user_id',uid);S=s;abrirComo(c.editar,'editar',c.ler,c.expira_em,S);renderAll()}
+ await sb.auth.signOut();trk('link_migrou');if(L&&!L.erro){renderShare('O calendário agora funciona por link, sem login nem e-mail. Guarde o link abaixo: é ele que abre seus lembretes em qualquer aparelho.');$('#shareDlg').hidden=false}}
+
+(async()=>{if(L){statusLink();if(L.novo)setStatus('Abrindo calendário…')}
+ try{await loadJs('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js');sb=supabase.createClient(SB_URL,SB_KEY)}
+ catch(e){sb=null;if(L)setStatus('Sem conexão; salvo neste aparelho');return}
+ $('#shareBtn').hidden=false;
+ if(L){trk('link_abriu');await sync(true);iniciarPoll()}else{try{await ponte()}catch(e){setStatus('Salvo neste aparelho')}}})();
 
 function loadJs(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 
