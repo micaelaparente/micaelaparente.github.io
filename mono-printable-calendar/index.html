@@ -194,6 +194,7 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
 .add[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .seg.icons button{height:40px;padding:0;display:grid;place-items:center;color:var(--ink)}
 .seg.icons svg{width:16px;height:16px}
+.seg.icons .no{width:14px;height:1.5px;background:currentColor;opacity:.55}
 .seg.icons .fl{font:500 11px var(--mono);border:1.5px solid currentColor;border-radius:3px;padding:0 3px}
 #sugs h4{display:flex;align-items:baseline;gap:12px;scroll-margin-top:72px}
 #sugs h4 span{flex:1}
@@ -517,12 +518,13 @@ const ICO=Object.fromEntries(Object.entries(PX).map(([k,rows])=>{let d='';rows.f
  return[k,`<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`]}));
 // a celebração é a exceção: estrela cheia de pontas arredondadas (contorno da mesma cor com junção redonda), legível a 9px impressa
 ICO.cake='<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M4 1.2L4.97 3.02L7 3.38L5.57 4.86L5.85 6.9L4 6L2.15 6.9L2.43 4.86L1 3.38L3.03 3.02Z" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
-const ICN={cb:'Tarefa',dt:'Evento',cake:'Aniversário ou celebração',pet:'Pet',car:'Carro',home:'Casa',hol:'Feriado'};
+const ICN={cb:'Tarefa',dt:'Evento',cake:'Aniversário ou celebração',pet:'Pet',car:'Carro',home:'Casa',none:'Sem ícone',hol:'Feriado'};
+const PICK=['cb','dt','cake','pet','car','home','none'];// opções do seletor (feriado não tem ícone: vira rótulo no topo do dia)
 const KIC={tarefa:'cb',evento:'dt',aniv:'cake'};
-function icOf(it){if(it.kind==='feriado')return'hol';if(ICO[it.ic])return it.ic;const s=it.sk&&sugByK(it.sk);return s&&ICO[s.ic]?s.ic:KIC[it.kind]||'cb'}
-const icSvg=k=>k==='hol'?'<span class="fl">F</span>':ICO[k]||ICO.cb;
+function icOf(it){if(it.kind==='feriado')return'hol';if(ICO[it.ic]||it.ic==='none')return it.ic;const s=it.sk&&sugByK(it.sk);return s&&ICO[s.ic]?s.ic:KIC[it.kind]||'cb'}
+const icSvg=k=>k==='hol'?'<span class="fl">F</span>':k==='none'?'<span class="no" aria-hidden="true"></span>':ICO[k]||ICO.cb;
 function itemHTML(it,y){let t=esc(it.title);if(it.kind==='aniv'&&it.age&&it.by&&y>it.by)t+=` · ${y-it.by}`;
- return`<div class="it">${ICO[icOf(it)]||ICO.cb}<span>${t}</span></div>`}
+ const k=icOf(it);return`<div class="it">${k==='none'?'':ICO[k]||ICO.cb}<span>${t}</span></div>`}
 function sheetHTML(y,m){
  const o=S.opts,days=monthDays(y,m),f=(new Date(y,m,1).getDay()-S.wk+7)%7,D=days.length,R=Math.ceil((f+D)/7);
  const cls=['sheet','f-'+S.font,'g-'+o.grid,'hs-'+(S.hs||'m'),o.lines?'':'noLines',o.shHol?'shHol':'',o.shWk?'shWk':'',o.out?'':'noOut'].join(' ');
@@ -647,7 +649,7 @@ function whenHTML(it){switch(it.r){
  default:{const fo=firstOcc(it);return`<p class="note" style="margin-top:12px">${ruleText(it)}${fo&&it.r==='nth'?'':fo?` · ${pad(fo.d)}/${pad(fo.m+1)} em ${fo.y}`:''}. A data muda a cada ano; para fixar um dia, escolha outra repetição.</p>`}}}
 function edHTML(it){const mov=it.r==='nth'||it.r==='easter',dr=isDraft(it),ic=icOf(it);
  return`<div class="ed"><label class="f" for="ed-t">${dr&&draft.s.name?'Nome':'Texto'}</label><input class="in" id="ed-t" data-f="title" maxlength="60" value="${esc(it.title)}" placeholder="${dr&&draft.s.name?'Ex.: Nina':'O que lembrar'}">`+
- `<label class="f">Ícone <em>${ICN[ic]}</em></label><div class="seg icons">${Object.keys(ICN).map(k=>`<button type="button" data-ic="${k}" aria-pressed="${k===ic}" aria-label="${ICN[k]}" title="${ICN[k]}">${icSvg(k)}</button>`).join('')}</div>`+
+ `<label class="f">Ícone <em>${ICN[ic]}</em></label><div class="seg icons">${PICK.map(k=>`<button type="button" data-ic="${k}" aria-pressed="${k===ic}" aria-label="${ICN[k]}" title="${ICN[k]}">${icSvg(k)}</button>`).join('')}</div>`+
  `<label class="f" for="ed-r">Repete</label><select class="in" id="ed-r" data-f="r">${mov?OPT(1,1,'Data móvel'):''}${Object.entries(RN).filter(([k])=>!(it.kind==='aniv'&&k==='once')).map(([k,l])=>OPT(it.r,k,l)).join('')}</select>`+
  (dr&&draft.s.lead?`<p class="note" style="margin:14px 0 -4px">Data ${esc(draft.s.at)}</p>`:'')+
  `<div class="when">${whenHTML(it)}</div>`+
@@ -676,7 +678,7 @@ function goItem(id){const it=S.items.find(i=>i.id===id),fo=it&&firstOcc(it);if(!
  setTimeout(()=>{const c=strip.querySelector(`.c[data-d="${fo.y}-${pad(fo.m+1)}-${pad(fo.d)}"]`);if(c){c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}},140)}
 function setKind(it,k){it.kind=k;if(k==='aniv'&&it.r==='once'){it.r='yearly';if(it.y<S.year){it.by=it.y;it.age=true}delete it.y}}
 // ícone: bolo vira aniversário (mostra idade), tarefa/evento/feriado mudam o tipo; pet, criança, carro e casa só trocam o desenho
-function setIcon(it,k){if(k==='hol'){setKind(it,'feriado');delete it.ic;return}it.ic=k;
+function setIcon(it,k){if(k==='hol'){setKind(it,'feriado');delete it.ic;return}it.ic=k;if(k==='none'){if(it.kind==='feriado')it.kind='evento';return}
  if(k==='cake'){if(it.kind!=='aniv')setKind(it,'aniv')}else if(k==='cb')it.kind='tarefa';else if(k==='dt'||it.kind==='feriado')it.kind='evento'}
 // troca de repetição: parte da primeira data atual para o item continuar válido
 function setRule(it,r){const fo=firstOcc(it)||{y:S.year,m:cur,d:1};const d=fo.d,m=fo.m,y=fo.y,wd=new Date(y,m,d).getDay();
