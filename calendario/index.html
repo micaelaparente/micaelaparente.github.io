@@ -810,14 +810,14 @@ function aplicar(r){const novo=!L.base;L.modo=r.modo;if(r.ler)L.ler=r.ler;L.exp=
  S.locAsked=true;L.base=snapBase(rcfg,ritems);L.S=S;delete L.novo;storeL();
  const ro=L.modo==='ler';document.body.classList.toggle('ro',ro);if(ro&&!drawer.hidden&&!$('#p-imp').classList.contains('on'))closeDrawer();
  if(mudou){renderAll();tagState()}
- const d=diasRestantes();if(!avisouExp&&d!=null&&d<=7){avisouExp=true;toast(`Este link expira em ${d} ${d===1?'dia':'dias'}`)}
+ const d=diasRestantes();if(!avisouExp&&d!=null&&d<=7){avisouExp=true;toast(`O período grátis deste calendário acaba em ${d} ${d===1?'dia':'dias'}`)}
  if(!novo)sbPush()}
 function falhou(e){const m=(e&&e.message)||'';
- if(/link_(expirado|invalido)/.test(m)){L.erro=m.includes('expirado')?'expirado':'invalido';clearInterval(pollT);trk('link_'+L.erro);setStatus(L.erro==='expirado'?'Link expirado':'Link não encontrado');renderShare();$('#shareDlg').hidden=false;return}
+ if(/link_(expirado|invalido)/.test(m)){L.erro=m.includes('expirado')?'expirado':'invalido';clearInterval(pollT);trk('link_'+L.erro);setStatus(L.erro==='expirado'?'Calendário bloqueado':'Link não encontrado');renderShare();$('#shareDlg').hidden=false;return}
  if(m.includes('so_leitura')){L.modo='ler';storeL();document.body.classList.add('ro')}
  setStatus('Sem conexão; salvo neste aparelho')}
 const diasRestantes=()=>L&&L.exp?Math.max(0,Math.ceil((new Date(L.exp)-Date.now())/864e5)):null;
-function statusLink(){if(!L||L.erro)return;const d=diasRestantes();setStatus((L.modo==='ler'?'Só leitura':'Compartilhado')+(d!=null&&d<=7?` · expira em ${d} ${d===1?'dia':'dias'}`:''))}
+function statusLink(){if(!L||L.erro)return;const d=diasRestantes();setStatus((L.modo==='ler'?'Só leitura':'Compartilhado')+(d!=null&&d<=7?` · grátis por mais ${d} ${d===1?'dia':'dias'}`:''))}
 function puxar(){if(!sb||!L||L.erro)return;const a=document.activeElement;
  if(openId||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!$('#shareDlg').contains(a)))return;sync(true)}
 function iniciarPoll(){clearInterval(pollT);pollT=setInterval(()=>{if(document.visibilityState==='visible')puxar()},30000)}
@@ -829,13 +829,13 @@ function abrirComo(t,modo,ler,exp,s){L={t,modo,ler,exp,S:s,base:snapBase(cfgOf(s
 /* diálogo de compartilhar */
 const fmtData=s=>{const d=new Date(s);return`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`};
 function renderShare(msg){const fim='<div class="btns" style="justify-content:flex-end">';let h='';
- if(!L)h=`<p>Cria um link para este calendário. Quem tiver o link abre o mesmo calendário em qualquer aparelho, sem conta nem senha. O link vale por ${DIAS} dias.</p>${fim}<button class="btn ghost" data-a="fechar">Cancelar</button><button class="btn pri" data-a="criar">Criar link</button></div>`;
- else if(L.erro)h=`<p>${L.erro==='expirado'?'Este link expirou e o calendário dele não está mais disponível.':'Esse link não existe. Confira se ele foi copiado inteiro.'}</p>${fim}<button class="btn pri" data-a="sair">Voltar para o meu calendário</button></div>`;
+ if(!L)h=`<p>Cria um link para este calendário. Quem tiver o link abre o mesmo calendário em qualquer aparelho, sem conta nem senha. Fica grátis por ${DIAS} dias.</p>${fim}<button class="btn ghost" data-a="fechar">Cancelar</button><button class="btn pri" data-a="criar">Criar link</button></div>`;
+ else if(L.erro)h=`<p>${L.erro==='expirado'?'O período grátis deste calendário acabou. Os lembretes continuam guardados.':'Esse link não existe. Confira se ele foi copiado inteiro.'}</p>${fim}<button class="btn pri" data-a="sair">Voltar para o meu calendário</button></div>`;
  else{const row=(lbl,m,t)=>`<label class="f">${lbl}</label><div class="lnk"><input class="in" readonly data-clarity-mask="True" value="${esc(linkUrl(t,m))}" aria-label="Link: ${lbl.toLowerCase()}"><button class="btn" data-copy="${esc(t)}" data-m="${m}">Copiar</button></div>`;
   h=(msg?`<p>${esc(msg)}</p>`:'')+(L.modo==='editar'?row('Pode editar','editar',L.t)+(L.ler?row('Só ver','ler',L.ler):''):row('Só ver','ler',L.t))+
-   `<p class="note">Guarde o link: é ele que abre este calendário.${L.exp?' Vale até '+fmtData(L.exp)+'.':''}</p>`+
+   `<p class="note">Guarde o link: é ele que abre este calendário.${L.exp?' Grátis até '+fmtData(L.exp)+'.':''}</p>`+
    `<div class="btns" style="justify-content:space-between;align-items:center;margin-top:14px"><button class="link sm" data-a="sair">Sair deste calendário</button><button class="btn pri" data-a="fechar">Pronto</button></div>`}
- $('#shareH').textContent=L&&L.erro?(L.erro==='expirado'?'link expirado':'link não encontrado'):'compartilhar';$('#shareBody').innerHTML=h}
+ $('#shareH').textContent=L&&L.erro?(L.erro==='expirado'?'calendário bloqueado':'link não encontrado'):'compartilhar';$('#shareBody').innerHTML=h}
 $('#shareBtn').onclick=()=>{trk('link_abriu_dialogo');renderShare();$('#shareDlg').hidden=false};
 $('#shareBody').onclick=async e=>{const c=e.target.closest('[data-copy]');
  if(c){const u=linkUrl(c.dataset.copy,c.dataset.m);trk('link_copiou_'+c.dataset.m);try{await navigator.clipboard.writeText(u);toast('Link copiado')}catch(_){const i=c.previousElementSibling;i.focus();i.select();toast('Link selecionado: copie com Ctrl+C')}return}
