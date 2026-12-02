@@ -96,13 +96,13 @@ a{color:inherit;text-decoration:none}
 .box{border-top:1px solid var(--rule);margin-bottom:8px}
 /* phones and tablets: the drawer sits under the sheet instead of over it, so every change stays visible */
 @media(max-width:999px){
+  .vsw{margin:-14px -16px 8px;padding:10px 16px}
   .main{display:flex;flex-direction:column}
   .stage{flex:1 1 auto}
   .drawer{width:auto;flex:1 1 0;min-height:0;border-left:0;border-top:1px solid var(--rule);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(22,22,22,.07)}
   .dHead{padding:12px 16px 10px}
   .dHead h2{font-size:22px}
   .pane{padding:14px 16px 24px}
-  .vsw{margin:-14px -16px 6px;padding:10px 16px}
   .app.dOpen .stage{flex:none;padding-top:10px;padding-bottom:12px;gap:8px}
   .app.dOpen .months{display:none}
   .app.dOpen .fit{flex:none;height:min(36dvh,calc((100vw - 32px)*794/1123))}
@@ -185,8 +185,25 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
 .msg b{font:500 12.5px var(--mono);color:var(--ink)}
 .msg.err{color:var(--red)}
 /* lembretes: duas vistas (meus / adicionar) */
-.vsw{position:sticky;top:0;z-index:3;background:var(--card);margin:-18px -20px 6px;padding:14px 20px 12px}
-.vsw button i{font:500 11px/1 var(--mono);font-style:normal;margin-left:4px;opacity:.7}
+#addF .in{height:46px}
+#sugs h4{display:flex;align-items:baseline;gap:12px;scroll-margin-top:72px}
+#sugs h4 span{flex:1}
+#addMsg{margin:8px 2px 0}
+.todo li.new{animation:newrow 1.6s ease-out}
+.rowH{display:flex;align-items:center;gap:12px;min-height:46px}
+.rowH .dc{flex:none;width:42px;font:500 12px/1 var(--mono);color:var(--muted);letter-spacing:.02em}
+.rowH .t{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;border:0;background:none;padding:13px 0;text-align:left;line-height:1.25;font-size:15px;color:var(--ink)}
+.rowH .t .tt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rowH .t em{color:var(--muted)}
+.rowH .t small{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 12px/1 var(--mono);color:var(--muted)}
+button.t:hover .tt{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.rowH .ic{width:16px;height:16px}.rowH .ic svg{width:13px;height:13px}
+.rowH .add{width:30px;height:30px;font-size:16px}
+.todo li.nat .tt{color:var(--muted)}
+.vsw{position:sticky;top:0;z-index:3;background:var(--card);margin:-18px -20px 8px;padding:14px 20px 12px}
+.vsw button i{font:500 11px/1 var(--mono);font-style:normal;margin-left:5px;opacity:.7}
+.sugT{margin-top:26px!important}
+@keyframes newrow{0%,40%{background:var(--soft)}100%{background:transparent}}
 .ic{flex:none;width:28px;height:28px;display:grid;place-items:center;color:var(--ink)}
 .ic svg{width:16px;height:16px}
 .add{width:34px;height:34px;border-radius:var(--r);border:1px solid var(--rule);background:#fff;font:400 18px/1 var(--mono);flex:none;color:var(--ink)}
@@ -196,17 +213,6 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
 .seg.icons svg{width:16px;height:16px}
 .seg.icons .no{width:14px;height:1.5px;background:currentColor;opacity:.55}
 .seg.icons .fl{font:500 11px var(--mono);border:1.5px solid currentColor;border-radius:3px;padding:0 3px}
-#sugs h4{display:flex;align-items:baseline;gap:12px;scroll-margin-top:72px}
-#sugs h4 span{flex:1}
-#sugs h4 .hi{flex:none;display:inline-flex;align-self:center;color:var(--ink)}
-#sugs h4 .hi svg{width:12px;height:12px}
-#sugs .rowH{padding-left:2px}
-.mini{border:0;background:none;padding:2px 0;font:400 12.5px var(--sans);letter-spacing:0;text-transform:none;color:var(--muted)}
-.mini:hover{color:var(--red)}
-.mini.r{color:var(--red)}
-.rowH .t small.nt{font:400 12.5px/1.35 var(--sans)}
-.todo li.off{border:0;padding:20px 0 0;font-size:13.5px;color:var(--muted)}
-.todo li.off .link{font-size:13.5px;padding:2px}
 .ic .fl{font:500 11px var(--mono);border:1.5px solid currentColor;border-radius:3px;padding:0 3px}
 .todo{list-style:none;margin:0;padding:0}
 .todo h4{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 4px}
@@ -214,14 +220,6 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
 .todo li{border-bottom:1px dashed var(--rule)}
 .todo li:last-child{border-bottom:0}
 .todo li.empty{border:0;padding:14px 0}
-.rowH{display:flex;align-items:center;gap:8px;min-height:54px}
-.rowH .t{flex:1;border:0;background:none;padding:8px 0;text-align:left;line-height:1.3;font-size:15px;border-radius:var(--r)}
-.rowH .t em{color:var(--muted)}
-.rowH .t .age{color:var(--muted)}
-.rowH .t small{display:block;color:var(--muted);font:400 12.5px/1.4 var(--mono);margin-top:2px}
-.rowH .t:hover .tt{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
-.go{flex:none;height:30px;padding:0 9px;border:1px solid var(--rule);border-radius:var(--r);background:#fff;font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.go:hover{border-color:var(--ink);color:var(--ink)}
 .todo li.open{background:var(--paper);margin:0 -12px;padding:0 12px 4px;border-radius:var(--r);border-bottom-color:transparent}
 .ed label.f{margin:14px 0 6px}
 .ed label.f em{font-style:normal;text-transform:none;letter-spacing:0;font-family:var(--sans);color:#a3a39c}
@@ -229,7 +227,6 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
 .ed select.in{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b6b66' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 12px center/10px;padding-right:30px}
 .seg.wds button{font:500 12px var(--mono);padding:0}
 .edFoot{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
-.blank{margin:2px 0 0;font-size:14px}
 @keyframes flash{0%,55%{box-shadow:inset 0 0 0 4px var(--red)}100%{box-shadow:inset 0 0 0 4px transparent}}
 .c.flash{animation:flash 1.8s ease-out}
 .ov{position:fixed;inset:0;background:rgba(22,22,22,.4);display:grid;place-items:center;padding:16px;z-index:30}
@@ -370,15 +367,12 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
       </div>
 
       <div id="v-new" hidden>
-        <h3 style="margin-top:14px">Do zero</h3>
         <form class="adder" id="addF" autocomplete="off">
-          <textarea data-clarity-mask="True" id="addIn" rows="1" placeholder="Natação toda terça" aria-label="Novo lembrete"></textarea>
+          <input class="in" data-clarity-mask="True" id="addIn" placeholder="Ex.: pagar luz todo dia 5" aria-label="Novo lembrete" aria-describedby="addMsg">
           <button class="btn pri" type="submit" aria-label="Adicionar">+</button>
         </form>
-        <p class="msg" id="addMsg">Escreva o quê e quando: <b>Ana 12/03/1990</b> · <b>Boleto dia 10</b> · <b>Filtro a cada 6 meses 05/03</b>. Dá para colar várias linhas.</p>
-        <button class="link blank" id="blankBtn">ou preencher campo a campo</button>
-
-        <h3>Sugestões</h3>
+        <p class="msg err" id="addMsg" role="status" hidden></p>
+        <h3 class="sugT">Sugestões</h3>
         <div class="locLine">Para <b id="locTxt">Brasil</b><button class="link" id="locBtn">escolher cidade</button></div>
         <ul class="todo" id="sugs" data-clarity-mask="True"></ul>
       </div>
@@ -482,7 +476,7 @@ function ruleText(it){switch(it.r){
 
 /* ---------- suggestions ----------
    Um pacote por região: uma lista curta e certeira (as datas da tabela de referência), mais os feriados locais.
-   Sugestão é só ponto de partida: mesmos campos de qualquer lembrete, a pessoa edita. rep: dá para adicionar mais de um (aniversários).
+   Sugestão é só ponto de partida: mesmos campos de qualquer lembrete, a pessoa edita. rep: dá para adicionar mais de um; edit: o + abre o editor (aniversário precisa de nome e data).
    ask: a data é de cada um (aniversário, seguro, aluguel): o + abre o editor em vez de adicionar uma data inventada.
    name: o título vira o nome (ex.: "Nina", e a folha mostra "Nina · 3").
    Para uma versão em outro país/idioma, acrescente um pacote com o mesmo formato (ex.: US com títulos em inglês);
@@ -491,7 +485,7 @@ function ruleText(it){switch(it.r){
 const SUGS={
  BR:{name:'Brasil',secs:[
   {id:'niver',name:'Aniversários',ic:'cake',items:[
-   {k:'niver',title:'Aniversário',ic:'cake',kind:'aniv',r:'yearly',m:0,d:1,rep:1}]},
+   {k:'niver',title:'Aniversário',ic:'cake',kind:'aniv',r:'yearly',m:0,d:1,rep:1,edit:1}]},
   {id:'car',name:'Carro',ic:'car',items:[
    {k:'ipva',title:'IPVA',ic:'car',kind:'tarefa',r:'yearly',m:0,d:4},
    {k:'lic',title:'Licenciamento',ic:'car',kind:'tarefa',r:'yearly',m:6,d:1},
@@ -560,7 +554,7 @@ $('#mPrev').onclick=()=>setCur((cur+11)%12,true);$('#mNext').onclick=()=>setCur(
 $('#months').onclick=e=>{const b=e.target.closest('button');if(b)setCur(+b.dataset.m,true)};
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft')$('#mPrev').click();if(e.key==='ArrowRight')$('#mNext').click()});
 $('#yPrev').onclick=()=>{trk('trocou_ano');S.year--;save();render();renderItems();renderSugs()};$('#yNext').onclick=()=>{trk('trocou_ano');S.year++;save();render();renderItems();renderSugs()};
-strip.addEventListener('click',e=>{const c=e.target.closest('.c[data-d]');if(!c||document.body.classList.contains('ro'))return;const [y,m,d]=c.dataset.d.split('-');tab('lem');closeEd(false);setView('new');trk('clicou_dia_na_folha');addIn.value=` ${d}/${m}/${y}`;grow();$('.dBody').scrollTop=0;setTimeout(()=>{addIn.focus({preventScroll:true});addIn.setSelectionRange(0,0)},120);$('#addMsg').textContent=`Escreva o que acontece em ${+d}/${+m} antes da data. Para repetir, troque a data por "todo ano 12/03", "dia 10"…`});
+strip.addEventListener('click',e=>{const c=e.target.closest('.c[data-d]');if(!c||document.body.classList.contains('ro'))return;const [y,m,d]=c.dataset.d.split('-');tab('lem');setView('new');trk('clicou_dia_na_folha');addIn.value=` ${d}/${m}/${y}`;$('.dBody').scrollTop=0;setTimeout(()=>{addIn.focus({preventScroll:true});addIn.setSelectionRange(0,0)},120)});
 
 /* ---------- tabs ---------- */
 const TT={vis:'estilo',lem:'lembretes',imp:'imprimir'};const drawer=$('#drawer');
@@ -622,17 +616,15 @@ function fillCities(){const uf=$('#ufSel').value,c=$('#citySel');if(!uf){c.inner
 $('#ufSel').onchange=fillCities;
 $('#locSkip').onclick=()=>{trk('local_agora_nao');S.locAsked=true;$('#locDlg').hidden=true;save()};
 $('#locOk').onclick=()=>{const uf=$('#ufSel').value;if(!uf){$('#ufSel').focus();return}S.loc={uf,city:$('#citySel').value||'—'};trk('escolheu_local');S.locAsked=true;$('#locDlg').hidden=true;
- const n=locSugs().filter(s=>!hasSug(s.k)).length;hid.delete('loc');storeHid();commit();renderLoc();tab('lem');setView('new');
+ const n=locSugs().filter(s=>!hasSug(s.k)).length;commit();renderLoc();tab('lem');setView('new');
  if(n)requestAnimationFrame(()=>{const h=$('#sugs h4[data-sec="loc"]');if(h)h.scrollIntoView({block:'start',behavior:'smooth'})});
- toast(n?`${n} feriados locais nas sugestões`:'Sem feriados extras para esse local')};
+ toast(n?`${n} feriados da cidade nas sugestões`:'Essa cidade não tem feriados além dos nacionais')};
 $('#locBtn').onclick=openLoc;
 function renderLoc(){const p=sugPack(),l=locName();$('#locTxt').textContent=p.name+(l?' · '+l:'');$('#locBtn').textContent=S.loc?'trocar':'escolher cidade (opcional)'}
 
 /* ---------- to-do list ---------- */
 /* ---------- meus lembretes: lista + editor na própria linha ---------- */
-let lemV='mine',openId=null;
-function setView(v){if(v!=='new'&&draft){draft=null;renderSugs()}lemV=v;$$('#lemView button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#v-mine').hidden=v!=='mine';$('#v-new').hidden=v!=='new'}
-$('#lemView').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v!=='mine')closeEd(false);setView(b.dataset.v);trk('lembretes_'+(b.dataset.v==='mine'?'meus':'adicionar'));$('.dBody').scrollTop=0};
+let openId=null;
 // primeira vez que o lembrete aparece no ano mostrado (ou no ano dele, se for de outro ano)
 function firstOcc(it){if(it.r==='once')return it.y!=null?{y:it.y,m:it.m,d:it.d}:null;
  const y=S.year;for(let m=0;m<12;m++){const D=dim(y,m);for(let d=1;d<=D;d++)if(occurs(it,y,m,d,new Date(y,m,d).getDay()))return{y,m,d}}
@@ -641,10 +633,14 @@ const RN={once:'Uma vez',yearly:'Todo ano',monthly:'Todo mês',weekly:'Toda sema
 const OPT=(n,v,l)=>`<option value="${v}"${n===v?' selected':''}>${l}</option>`;
 const DAYS=n=>Array.from({length:31},(_,k)=>OPT(n,k+1,k+1)).join('');
 const MOS=n=>MES.map((x,k)=>OPT(n,k,x)).join('');
-function rowHead(i){const fo=firstOcc(i),open=openId===i.id;
- const age=i.kind==='aniv'&&i.age&&i.by&&S.year>i.by?` <span class="age">· faz ${S.year-i.by}</span>`:'';
- const go=fo?`<button class="go" data-go="${i.id}" aria-label="Ver em ${MES[fo.m].toLowerCase()}${fo.y!==S.year?' de '+fo.y:''}">${MES[fo.m].slice(0,3).toLowerCase()}${fo.y!==S.year?' '+fo.y:''} ›</button>`:'';
- return`<div class="rowH"><span class="ic" title="${ICN[icOf(i)]}">${icSvg(icOf(i))}</span><button class="t" data-ed="${i.id}" aria-expanded="${open}"><span class="tt">${i.title?esc(i.title):'<em>Sem título</em>'}</span>${age}<small>${ruleText(i)}</small></button>${go}</div>`}
+const ddmm=(m,d)=>`${pad(d)}/${pad(m+1)}`;
+// coluna da data, igual para lembretes, feriados e sugestões: dd/mm, ou "sem" / "mês" para o que repete toda semana ou todo mês
+function dcOf(x){if(x.r==='weekly')return'sem';if(x.r==='monthly')return'mês';const fo=firstOcc(x);return fo?ddmm(fo.m,fo.d):'—'}
+// detalhe curto ao lado do título, só quando a data sozinha não diz tudo
+function subOf(x){if(x.kind==='feriado')return'';switch(x.r){case'weekly':return wdText(x.wds||[x.wd]).toLowerCase();case'monthly':return`todo dia ${x.d}`;case'everyN':return`a cada ${x.n} meses`;
+ case'once':return x.y!==S.year?`só em ${x.y}`:'uma vez';case'nth':case'easter':return'data móvel'}return x.kind==='aniv'&&x.age&&x.by&&S.year>x.by?`faz ${S.year-x.by}`:''}
+function rowHead(i){const ic=icOf(i),sub=subOf(i);
+ return`<div class="rowH"><span class="dc">${dcOf(i)}</span><span class="ic" title="${ICN[ic]||''}">${ic==='none'?'':ic==='hol'?ICO.dt:icSvg(ic)}</span><button class="t" data-ed="${i.id}" aria-expanded="${openId===i.id}"><span class="tt">${i.title?esc(i.title):'<em>Sem título</em>'}</span>${sub?`<small>${sub}</small>`:''}</button></div>`}
 function whenHTML(it){switch(it.r){
  case'once':return`<label class="f">Data</label><input class="in" type="date" data-f="date" value="${it.y}-${pad(it.m+1)}-${pad(it.d)}">`;
  case'yearly':return`<div class="row"><div><label class="f">Dia</label><select class="in" data-f="d">${DAYS(it.d)}</select></div><div><label class="f">Mês</label><select class="in" data-f="m">${MOS(it.m)}</select></div></div>`+
@@ -655,23 +651,25 @@ function whenHTML(it){switch(it.r){
   `<div class="row"><div><label class="f">Primeira vez: dia</label><select class="in" data-f="d">${DAYS(it.d)}</select></div><div><label class="f">Mês</label><select class="in" data-f="m">${MOS(it.m)}</select></div></div>`}
  default:{const fo=firstOcc(it);return`<p class="note" style="margin-top:12px">${ruleText(it)}${fo&&it.r==='nth'?'':fo?` · ${pad(fo.d)}/${pad(fo.m+1)} em ${fo.y}`:''}. A data muda a cada ano; para fixar um dia, escolha outra repetição.</p>`}}}
 function edHTML(it){const mov=it.r==='nth'||it.r==='easter',dr=isDraft(it),ic=icOf(it);
- return`<div class="ed"><label class="f" for="ed-t">Texto</label><input class="in" id="ed-t" data-f="title" maxlength="60" value="${esc(it.title)}" placeholder="O que lembrar">`+
+ return`<div class="ed"><label class="f" for="ed-t">Texto</label><input class="in" id="ed-t" data-f="title" maxlength="60" value="${esc(it.title)}" placeholder="${dr&&draft.s.edit?'Nome':'O que lembrar'}">`+
  `<label class="f">Ícone <em>${ICN[ic]}</em></label><div class="seg icons">${PICK.map(k=>`<button type="button" data-ic="${k}" aria-pressed="${k===ic}" aria-label="${ICN[k]}" title="${ICN[k]}">${icSvg(k)}</button>`).join('')}</div>`+
  `<label class="f" for="ed-r">Repete</label><select class="in" id="ed-r" data-f="r">${mov?OPT(1,1,'Data móvel'):''}${Object.entries(RN).filter(([k])=>!(it.kind==='aniv'&&k==='once')).map(([k,l])=>OPT(it.r,k,l)).join('')}</select>`+
  `<div class="when">${whenHTML(it)}</div>`+
  (dr?`<div class="edFoot"><button type="button" class="link" data-cancel>Cancelar</button><button type="button" class="btn sm pri" data-addraft>Adicionar</button></div></div>`
  :`<div class="edFoot"><button type="button" class="link" data-del="${it.id}">Remover</button><button type="button" class="btn sm pri" data-done>Pronto</button></div></div>`)}
 function renderItems(){
- $('#cntMine').textContent=S.items.length?S.items.length:'';
+ $('#cntMine').textContent=S.items.length||'';
  if(openId&&!S.items.some(i=>i.id===openId))openId=null;
  const rows=S.items.map(i=>({i,fo:firstOcc(i)}));
+ if(S.opts.hol)for(const [k,n] of Object.entries(holidays(S.year))){const [m,d]=k.split('-').map(Number);rows.push({i:{id:'nat-'+k,title:n,r:'nat'},fo:{y:S.year,m,d},nat:true})}
  const grp=x=>x.i.r==='weekly'||x.i.r==='monthly'?-1:x.fo?(x.fo.y-S.year)*12+x.fo.m:9999;
  const key=x=>x.i.r==='weekly'?x.i.wd:x.i.r==='monthly'?10+x.i.d:x.fo?x.fo.d:0;
  rows.sort((a,b)=>grp(a)-grp(b)||key(a)-key(b)||a.i.title.localeCompare(b.i.title));
  const lab=x=>{const g=grp(x);return g===-1?'Toda semana e todo mês':g===9999?'Sem data':x.fo.y===S.year?MES[x.fo.m]:`${MES[x.fo.m]} de ${x.fo.y}`};
  let h='',g=null;for(const x of rows){if(grp(x)!==g){g=grp(x);h+=`<h4>${lab(x)}</h4>`}
-  h+=`<li data-id="${x.i.id}"${openId===x.i.id?' class="open"':''}>${rowHead(x.i)}${openId===x.i.id?edHTML(x.i):''}</li>`}
- $('#items').innerHTML=h||`<li class="empty">Nenhum lembrete ainda. <button class="link" id="goNew">Adicionar o primeiro</button></li>`}
+  h+=x.nat?`<li class="nat"><div class="rowH"><span class="dc">${ddmm(x.fo.m,x.fo.d)}</span><span class="ic">${ICO.dt}</span><span class="t"><span class="tt">${esc(x.i.title)}</span></span></div></li>`
+   :`<li data-id="${x.i.id}"${openId===x.i.id?' class="open"':''}>${rowHead(x.i)}${openId===x.i.id?edHTML(x.i):''}</li>`}
+ $('#items').innerHTML=h||`<li class="empty">Nada ainda.</li>`}
 // mexe só na linha aberta, para não perder o foco enquanto a pessoa digita
 function patch(it,full){const dr=isDraft(it);if(!dr){save();render()}const li=$(`li[data-id="${CSS.escape(it.id)}"]`);if(!li)return;const head=dr?sugHead(draft.s,it):rowHead(it);
  if(full){const a=document.activeElement,sel=a&&a.closest('.ed')?['data-ic','data-wd','data-f'].map(x=>a.getAttribute(x)&&`[${x}="${a.getAttribute(x)}"]`).find(Boolean):null;li.innerHTML=head+edHTML(it);if(sel){const n=li.querySelector(sel);if(n)n.focus()}}
@@ -691,9 +689,8 @@ function setRule(it,r){const fo=firstOcc(it)||{y:S.year,m:cur,d:1};const d=fo.d,
  ['y','m','d','wd','wds','n','nth','o'].forEach(p=>delete it[p]);it.r=r;
  if(r==='once')Object.assign(it,{y,m,d});else if(r==='yearly')Object.assign(it,{m,d});else if(r==='monthly')it.d=d;else if(r==='weekly')it.wd=wd;else if(r==='everyN')Object.assign(it,{n:6,m,d,y:S.year})}
 $('#items').onclick=e=>{
- if(e.target.closest('#goNew')){setView('new');return}
  const g=e.target.closest('[data-go]');if(g){goItem(g.dataset.go);trk('lembrete_ir_para_mes');return}
- const t=e.target.closest('[data-ed]');if(t){const id=t.dataset.ed;if(openId===id){closeEd();return}closeEd(false);if(!S.items.some(i=>i.id===id)){renderItems();return}openId=id;renderItems();trk('lembrete_editar');return}
+ const t=e.target.closest('[data-ed]');if(t){const id=t.dataset.ed;if(openId===id){closeEd();return}closeEd(false);if(!S.items.some(i=>i.id===id)){renderItems();return}openId=id;renderItems();goItem(id);trk('lembrete_editar');return}
  edClick(e)};
 // editor (lista e rascunho de sugestão): devolve true se tratou o clique
 const itOf=el=>{const li=el.closest('li[data-id]');if(!li)return null;const id=li.dataset.id;return draft&&draft.it.id===id?draft.it:S.items.find(i=>i.id===id)};
@@ -721,23 +718,20 @@ box.addEventListener('keydown',e=>{if(!e.target.closest('.ed'))return;const dr=b
 const GUESS=[['car',/(?<!\p{L})(ipva|carro|cnh|detran|licenciamento|pneus?|troca de [óo]leo)(?!\p{L})/iu],['home',/(?<!\p{L})(iptu|aluguel|condom[íi]nio|caixa d|diarista|faxina)(?!\p{L})/iu],
  ['pet',/(?<!\p{L})(pet|vet|veterin[áa]rio|cachorr[oa]|c[ãa]o|gat[oa]|ra[çc][ãa]o|antipulgas?|verm[íi]fugo|banho e tosa)(?!\p{L})/iu]];
 const guessIc=t=>(GUESS.find(([,re])=>re.test(t))||[])[0];
-function addLines(text){const lines=text.split(/\n+/).map(l=>l.trim()).filter(Boolean);const ok=[],bad=[];
- for(const l of lines){const r=parseLine(l);if(r&&r.it){if(r.it.kind!=='feriado'){const g=guessIc(r.it.title);if(g)r.it.ic=g}ok.push(r.it)}else if(r)bad.push(l)}
- if(ok.length){S.items.push(...ok);commit();trk('lembrete_add');trk('lembrete_add_texto');if(ok.some(o=>o.wds))trk('lembrete_varios_dias');const ids=new Set(ok.map(o=>o.id));
-  const tasks=ok.filter(o=>o.kind==='tarefa'&&o.r==='yearly');
-  if(ok.length>1&&tasks.length>1)toast(`${ok.length} adicionados`,()=>{S.items.forEach(i=>{if(ids.has(i.id)&&i.kind==='tarefa'&&i.r==='yearly')i.kind='aniv'});commit()},'São aniversários');
-  else if(ok.length>1)toast(`${ok.length} adicionados`,()=>{S.items=S.items.filter(i=>!ids.has(i.id));commit()});
-  else{toast(`Adicionado: ${ok[0].title}`,()=>openItem(ok[0].id,true),'Ajustar');goItem(ok[0].id)}}
- const msg=$('#addMsg');if(bad.length){trk('lembrete_texto_nao_entendido');msg.classList.add('err');msg.textContent=`Não entendi a data de: ${bad.join(' · ')}. Tente "dia 10", "12/03", "toda terça" ou "a cada 6 meses 05/03". Ou preencha campo a campo.`}else{msg.classList.remove('err');msg.innerHTML=MSG0}
- return bad}
-const MSG0=$('#addMsg').innerHTML;
-const addIn=$('#addIn');
-function grow(){addIn.style.height='48px';addIn.style.height=Math.min(200,addIn.scrollHeight+2)+'px'}
-addIn.addEventListener('input',grow);
-addIn.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#addF').requestSubmit()}});
-$('#addF').onsubmit=e=>{e.preventDefault();const v=addIn.value;if(!v.trim())return;const bad=addLines(v);addIn.value=bad.join('\n');grow();addIn.focus()};
-$('#blankBtn').onclick=()=>{trk('lembrete_add');trk('lembrete_add_em_branco');const t=new Date(),d=t.getFullYear()===S.year&&t.getMonth()===cur?t.getDate():1;
- const it={id:uid(),kind:'tarefa',title:'',r:'once',y:S.year,m:cur,d};S.items.push(it);save();openItem(it.id)};
+/* ---------- adicionar: um lembrete por vez; entra sem ícone (dá para escolher depois, no editor) ---------- */
+const addIn=$('#addIn'),addMsg=$('#addMsg');
+function addOne(){const v=addIn.value.trim();if(!v)return;const r=parseLine(v);
+ if(!r||!r.it){addMsg.hidden=false;addMsg.textContent='Falta o quê ou o quando. Ex.: Dentista 12/03 · Academia toda seg e qui · Aniversário da Mica 30/09';addIn.focus();return}
+ const it=r.it;if(it.kind!=='feriado')it.ic='none';if(it.kind==='aniv')it.title=it.title.charAt(0).toUpperCase()+it.title.slice(1);
+ addIn.value='';addMsg.hidden=true;S.items.push(it);commit();trk('lembrete_add');trk('lembrete_add_texto');
+ const li=$(`#items li[data-id="${CSS.escape(it.id)}"]`);if(li)li.classList.add('new');goItem(it.id);
+ toast(`Adicionado: ${it.title}`,()=>openItem(it.id,true),'Editar');addIn.focus()}
+$('#addF').onsubmit=e=>{e.preventDefault();addOne()};
+let lemV='mine';
+function setView(v){if(v!=='new'&&draft){draft=null;renderSugs()}if(v!=='mine')closeEd(false);lemV=v;$$('#lemView button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#v-mine').hidden=v!=='mine';$('#v-new').hidden=v!=='new'}
+$('#lemView').onclick=e=>{const b=e.target.closest('button');if(!b)return;setView(b.dataset.v);trk('lembretes_'+(b.dataset.v==='mine'?'meus':'adicionar'));$('.dBody').scrollTop=0};
+addIn.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();addIn.blur()}});
+addIn.addEventListener('input',()=>{addMsg.hidden=true});
 
 /* ---------- parser ---------- */
 const MN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -751,7 +745,7 @@ const SEP=/^[\s\-–—:,;|()]+|[\s\-–—:,;|()]+$/g;
 function clean(s){let t=s.replace(/\s{2,}/g,' ').replace(SEP,'');for(let i=0;i<3;i++)t=t.replace(/(?:^|\s)(?:em|no|na|de|do|da|tod[oa]s?|-)$/iu,'').replace(/^(?:de|do|da|dos|das)\s+/iu,'').replace(SEP,'');return t.replace(/\s{2,}/g,' ').trim()}
 function cut(s,m){return s.slice(0,m.index)+' '+s.slice(m.index+m[0].length)}
 function parseLine(line,kind){let s=line.trim();if(!s)return null;let m;const cy=new Date().getFullYear();const auto=!kind;
- if(auto){kind='tarefa';const km=s.match(/(?<!\p{L})(anivers[áa]rio|aniv\.?|niver)(?!\p{L})(\s+(?:d[aoe]s?\s+)?(?=\p{Lu}))?/u)||s.match(/(?<!\p{L})(anivers[áa]rio|aniv\.?|niver)(?!\p{L})/iu);
+ if(auto){kind='tarefa';const km=s.match(/(?<!\p{L})([Aa]nivers[áa]rio|[Aa]niv\.?|[Nn]iver)(?!\p{L})(\s+(?:d[aoe]s?\s+)?(?=\p{Lu}))?/u)||s.match(/(?<!\p{L})(anivers[áa]rio|aniv\.?|niver)(?!\p{L})/iu);
   if(km){kind='aniv';if(km[2]||/^(aniv\.?|niver)$/i.test(km[1]))s=cut(s,km)}else{const fm=s.match(/(?<!\p{L})feriado(?!\p{L})/iu);if(fm){kind='feriado';s=cut(s,fm)}}}
  let it={id:uid(),kind,title:''};
  const U='iu';
@@ -773,9 +767,6 @@ function parseLine(line,kind){let s=line.trim();if(!s)return null;let m;const cy
  if(!it.title)return{bad:line};it.title=it.title.slice(0,60);return{it}}
 
 /* ---------- sugestões: uma lista só, por seções; tocar abre um rascunho editável que só entra em S.items no "Adicionar" ---------- */
-const HKEY='meu-calendario-sug-ocultas';// seções que a pessoa marcou como "não se aplica" (só neste aparelho)
-let hid=new Set();try{hid=new Set(JSON.parse(localStorage.getItem(HKEY))||[])}catch(e){}
-const storeHid=()=>{try{localStorage.setItem(HKEY,JSON.stringify([...hid]))}catch(e){}};
 let draft=null;// {s: sugestão, it: lembrete em edição}
 const isDraft=it=>!!draft&&draft.it===it;
 const hasSug=k=>S.items.some(i=>i.sk===k);
@@ -784,20 +775,20 @@ function sugByK(k){for(const c of sugSecs())for(const s of c.items)if(s.k===k)re
 function sugWhen(s){
  if(s.r==='nth')return`${ruleText(s)} · ${pad(nthWd(S.year,s.m,s.wd,s.nth))}/${pad(s.m+1)} em ${S.year}`;
  if(s.r==='easter'){const d=new Date(easter(S.year));d.setDate(d.getDate()+s.o);return`Data móvel · ${pad(d.getDate())}/${pad(d.getMonth()+1)} em ${S.year}`}return ruleText(s)}
-function sugHead(s,it){const on=!it&&!s.rep&&hasSug(s.k),ic=it?icOf(it):s.kind==='feriado'?'hol':s.ic;
- return`<div class="rowH"><button class="t" data-sug="${esc(s.k)}" aria-expanded="${!!it}"><span class="tt">${it?(it.title?esc(it.title):`<em>${esc(s.title)}</em>`):esc(s.title)}</span><small>${it?ruleText(it):sugWhen(s)}</small>${!it&&s.note?`<small class="nt">${esc(s.note)}</small>`:''}</button>`+
+function sugHead(s,it){const x=it||s,on=!it&&!s.rep&&hasSug(s.k),sub=subOf(x),ic=it?icOf(it):s.kind==='feriado'?'hol':s.ic;
+ return`<div class="rowH"><span class="dc">${!it&&s.edit?'—':dcOf(x)}</span><span class="ic">${ic==='hol'?ICO.dt:ic&&ic!=='none'?icSvg(ic):''}</span><button class="t" data-sug="${esc(s.k)}" aria-expanded="${!!it}"><span class="tt">${it?(it.title?esc(it.title):`<em>${esc(s.title)}</em>`):esc(s.title)}</span>${sub?`<small>${sub}</small>`:''}</button>`+
   (it?'':`<button class="add" data-sk="${esc(s.k)}" aria-pressed="${on}" aria-label="${on?'Tirar da lista':'Adicionar'}: ${esc(s.title)}">${on?'✓':'+'}</button>`)+'</div>'}
 function renderSugs(){const secs=sugSecs(),off=[];let h='';
- if(draft&&!secs.some(c=>!hid.has(c.id)&&c.items.some(s=>s.k===draft.s.k)))draft=null;
- for(const c of secs){if(hid.has(c.id)){off.push(c);continue}
-  if(c.name)h+=`<h4 data-sec="${c.id}">${c.ic?`<i class="hi">${icSvg(c.ic)}</i>`:''}<span>${esc(c.name)}</span>${c.id!=='all'?`<button class="mini" data-hide="${c.id}">não se aplica</button>`:''}</h4>`;
-  for(const s of c.items){const d=draft&&draft.s.k===s.k?draft.it:null;h+=d?`<li data-id="${d.id}" class="open">${sugHead(s,d)}${edHTML(d)}</li>`:`<li>${sugHead(s)}</li>`}}
- if(off.length)h+=`<li class="off">Escondidos: ${off.map(c=>`<button class="link" data-show="${c.id}">${esc(c.name)}</button>`).join(' · ')}</li>`;
- $('#sugs').innerHTML=h}
+ if(draft&&!secs.some(c=>c.items.some(s=>s.k===draft.s.k)))draft=null;
+ for(const c of secs){
+  const vis=c.items.filter(s=>s.rep||!hasSug(s.k)||(draft&&draft.s.k===s.k));if(!vis.length)continue;
+  if(c.name)h+=`<h4 data-sec="${c.id}"><span>${esc(c.name)}</span></h4>`;
+  for(const s of vis){const d=draft&&draft.s.k===s.k?draft.it:null;h+=d?`<li data-id="${d.id}" class="open">${sugHead(s,d)}${edHTML(d)}</li>`:`<li>${sugHead(s)}</li>`}}
+ $('#sugs').innerHTML=h||'<li class="empty">Todas as sugestões já estão na sua lista.</li>'}
 function sugItem(s){const it={id:uid(),sk:s.k,title:s.title,kind:s.kind,r:s.r};if(s.ic)it.ic=s.ic;['m','d','n','wd','nth','o'].forEach(p=>{if(s[p]!=null)it[p]=s[p]});
  if(s.r==='everyN')it.y=S.year;if(s.r==='yearly'||s.r==='once'){if(it.m==null)it.m=cur;if(it.d==null)it.d=1}if(s.r==='once')it.y=S.year;return it}
 function acceptSug(s){const it=sugItem(s);S.items.push(it);return it}
-function openDraft(s){draft={s,it:sugItem(s)};renderSugs();trk('sugestao_ajustar');
+function openDraft(s){draft={s,it:sugItem(s)};if(s.edit)draft.it.title='';renderSugs();trk('sugestao_ajustar');
  const li=$(`#sugs li[data-id="${draft.it.id}"]`);if(!li)return;li.scrollIntoView({block:'nearest'});
  const f=li.querySelector('#ed-t');if(f)f.focus()}
 function cancelDraft(){draft=null;renderSugs()}
@@ -806,14 +797,13 @@ function addDraft(){if(!draft)return;const {s,it}=draft;if(!it.title.trim()){con
  toast(`Na lista: ${it.title}`,()=>{S.items=S.items.filter(i=>i!==it);commit()})}
 $('#sugs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='locAll'){trk('feriados_locais_todos');const ls=locSugs().filter(s=>!hasSug(s.k));const ids=new Set(ls.map(s=>acceptSug(s).id));commit();toast(`${ls.length} feriados adicionados`,()=>{S.items=S.items.filter(i=>!ids.has(i.id));commit()});return}
- if(b.dataset.hide){hid.add(b.dataset.hide);storeHid();renderSugs();return}
- if(b.dataset.show){hid.delete(b.dataset.show);storeHid();renderSugs();return}
  if(b.matches('[data-cancel]')){cancelDraft();return}
  if(b.matches('[data-addraft]')){addDraft();return}
  if(edClick(e))return;
  const k=b.dataset.sug||b.dataset.sk,s=k&&sugByK(k);if(!s)return;
  if(b.dataset.sug){if(draft&&draft.s.k===k){cancelDraft();return}const have=!s.rep&&S.items.find(i=>i.sk===k);if(have){openItem(have.id,true);return}openDraft(s);return}
  if(!s.rep&&hasSug(k)){trk('sugestao_remover');const old=S.items.filter(i=>i.sk===k);S.items=S.items.filter(i=>i.sk!==k);commit();toast(`Tirado da lista: ${s.title}`,()=>{S.items.push(...old);commit()});return}
+ if(s.edit){openDraft(s);return}
  const it=acceptSug(s);commit();goItem(it.id);trk('lembrete_add');trk('sugestao_add');if(!k.startsWith('loc:'))trk('sugestao_'+k);toast(`Na lista: ${s.title}`,()=>openItem(it.id,true),'Ajustar')};
 
 /* ---------- save / sync ---------- */
