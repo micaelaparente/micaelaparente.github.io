@@ -201,6 +201,8 @@ textarea.in{height:120px;padding:10px 12px;resize:vertical;line-height:1.4}
 .icMenu button[aria-checked=true]{background:var(--paper);font-weight:500}
 .aRow{flex-wrap:wrap}.aRow .in{flex:1;min-width:0;width:auto}
 .ed .aRow .in{height:46px}
+.edFoot.edAct{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0}.edFoot.edAct .btn{width:100%}
+.edDel{display:flex;align-items:center;gap:6px;margin:12px auto 6px;padding:6px 8px;border:0;background:none;color:var(--muted);font:400 13.5px var(--sans)}.edDel:hover{color:var(--red)}.edDel svg{width:14px;height:14px}
 .edFoot.wideF{display:block;margin:18px 0 10px}.edFoot.wideF .btn{width:100%}.edFoot.wideF .link{display:block;margin:10px auto 0}
 @media(max-width:700px){
  .icMenu{position:static;order:3;flex:1 0 100%;flex-direction:row;gap:2px;min-width:0;padding:3px;background:var(--paper);box-shadow:none}
@@ -728,12 +730,18 @@ function edHTML(it){const dr=isDraft(it),ic=icOf(it);
  `<label class="f">Repete</label><div class="seg rep">${reps.map(([k,l])=>`<button type="button" data-rr="${k}" aria-pressed="${it.r===k}">${l}</button>`).join('')}</div>`+
  `<div class="when">${whenHTML(it)}</div>`+
  (dr?`<div class="edFoot wideF"><button type="button" class="btn pri" data-addraft>Adicionar</button><button type="button" class="link sm" data-cancel>Cancelar</button></div></div>`
- :`<div class="edFoot wideF"><button type="button" class="btn pri" data-done>Pronto</button><button type="button" class="link sm" data-del="${it.id}">Remover</button></div></div>`)}
+ :`<div class="edFoot edAct"><button type="button" class="btn ghost" data-undo>Cancelar</button><button type="button" class="btn pri" data-done${edDirty(it)?'':' disabled'}>Salvar</button></div>`+
+  `<button type="button" class="edDel" data-del="${it.id}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Remover lembrete</button></div>`)}
+// o editor grava na hora (a folha acompanha); edOrig guarda como estava ao abrir, para o Cancelar voltar
+let edOrig=null;
+const edDirty=it=>!!edOrig&&edOrig.id===it.id&&canon(edOrig)!==canon(it);
+function cancelEd(){const i=S.items.findIndex(x=>x.id===openId);if(i>=0&&edOrig&&edOrig.id===openId&&edDirty(S.items[i])){S.items[i]=edOrig;trk('lembrete_cancelou')}openId=null;edOrig=null;commit()}
 function renderItems(){
  $('#holTg').checked=!!S.opts.hol;
  $('#cntMine').textContent=S.items.length||'';
  $('#addF').hidden=!!openId&&S.items.some(i=>i.id===openId);
  if(openId&&!S.items.some(i=>i.id===openId))openId=null;
+ if(!openId)edOrig=null;else if(!edOrig||edOrig.id!==openId)edOrig=structuredClone(S.items.find(i=>i.id===openId));
  const dd=dayD,ddWd=dd&&new Date(dd.y,dd.m,dd.d).getDay();
  const rows=S.items.filter(i=>S.opts.hol||i.kind!=='feriado').filter(i=>!dd||(dd.d!==0&&occurs(i,dd.y,dd.m,dd.d,ddWd))||noteIn(i,dd.y,dd.m)).map(i=>({i,fo:firstOcc(i)}));
  if(S.opts.hol)for(const [k,n] of Object.entries(holidays(dd?dd.y:S.year))){if(dd&&k!==dd.m+'-'+dd.d)continue;const [m,d]=k.split('-').map(Number);rows.push({i:{id:'nat-'+k,title:n,r:'nat'},fo:{y:dd?dd.y:S.year,m,d},nat:true})}
@@ -751,7 +759,8 @@ function renderItems(){
 // mexe só na linha aberta, para não perder o foco enquanto a pessoa digita
 function patch(it,full){const dr=isDraft(it);if(!dr){save();render()}const li=$(`li[data-id="${CSS.escape(it.id)}"]`);if(!li)return;const head=dr?sugHead(draft.s,it):rowHead(it);
  if(full){const a=document.activeElement,sel=a&&a.closest('.ed')?['data-ic','data-wd','data-rr','data-f'].map(x=>a.getAttribute(x)&&`[${x}="${a.getAttribute(x)}"]`).find(Boolean):null;li.innerHTML=head+edHTML(it);if(sel){const n=li.querySelector(sel);if(n)n.focus()}}
- else li.querySelector('.rowH').outerHTML=head}
+ else li.querySelector('.rowH').outerHTML=head;
+ const sv=li.querySelector('[data-done]');if(sv)sv.disabled=!edDirty(it)}
 function openItem(id,jump){setView('mine');openId=id;renderItems();const li=$(`#items li[data-id="${CSS.escape(id)}"]`);if(li){li.scrollIntoView({block:'nearest'});const t=li.querySelector('#ed-t');if(t&&!t.value)t.focus()}if(jump)goItem(id)}
 function closeEd(rerender=true){const it=S.items.find(i=>i.id===openId);openId=null;
  if(it&&!it.title.trim()){S.items=S.items.filter(i=>i!==it);commit();return}if(rerender)renderItems()}
@@ -782,7 +791,8 @@ function edClick(e){const it=itOf(e.target);if(!it)return false;
  const kb=e.target.closest('[data-ic]');if(kb){setIcon(it,kb.dataset.ic);trk('lembrete_icone_'+kb.dataset.ic);patch(it,true);return true}
  const w=e.target.closest('[data-wd]');if(w){const k=+w.dataset.wd,cur=new Set(it.wds||[it.wd]);if(cur.has(k)){if(cur.size>1)cur.delete(k)}else cur.add(k);const ws=[...cur].sort((a,b)=>a-b);it.wd=ws[0];if(ws.length>1)it.wds=ws;else delete it.wds;patch(it,true);return true}
  if(isDraft(it))return false;
- if(e.target.closest('[data-done]')){closeEd();return true}
+ if(e.target.closest('[data-done]')){trk('lembrete_salvou');closeEd();return true}
+ if(e.target.closest('[data-undo]')){cancelEd();return true}
  if(e.target.closest('[data-del]')){trk('lembrete_remover');const idx=S.items.indexOf(it);S.items.splice(idx,1);openId=null;commit();
   if(it.title.trim())toast(`Removido: ${it.title}`,()=>{S.items.splice(idx,0,it);commit()});return true}
  return false}
@@ -795,7 +805,7 @@ box.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f||f==='title')
  if(f==='d'&&+v===0)notesOn(it);
  patch(it,f==='d')});
 box.addEventListener('keydown',e=>{if(!e.target.closest('.ed'))return;const dr=box.id==='sugs';
- if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(dr)cancelDraft();else closeEd()}else if(e.key==='Enter'&&e.target.dataset.f==='title'){e.preventDefault();if(dr)addDraft();else closeEd()}})}
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(dr)cancelDraft();else cancelEd()}else if(e.key==='Enter'&&e.target.dataset.f==='title'){e.preventDefault();if(dr)addDraft();else closeEd()}})}
 
 /* ---------- adicionar do zero ---------- */
 // palavras que puxam um ícone quando a pessoa escreve do zero ("IPVA dia 15" já sai com o carro)
