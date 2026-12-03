@@ -323,7 +323,8 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 .it span{overflow:hidden;text-overflow:ellipsis}
 .it svg{flex:none;width:9px;height:9px}
 .it.more{color:#666}
-.lines{flex:1;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;margin-top:2px}
+/* linhas presas embaixo e enchendo até o número/lembretes do dia (o que não cabe some por cima), com um respiro mínimo */
+.lines{flex:1;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;margin-top:7px}
 .lines i{flex:none;height:17px;border-bottom:1px dashed #c9c9c9}
 .c.out .n{color:#bdbdbd}
 .c.out{cursor:default}
@@ -587,7 +588,7 @@ function sheetHTML(y,m){
  const cls=['sheet','f-'+S.font,'g-'+o.grid,'hs-'+(S.hs||'m'),o.lines?'':'noLines',o.shHol?'shHol':'',o.shWk?'shWk':'',o.out?'':'noOut'].join(' ');
  const pm=m?m-1:11,py=m?y:y-1,nm=m<11?m+1:0,ny=m<11?y:y+1,pD=dim(py,pm);
  const nts=o.notes?S.items.filter(i=>noteIn(i,y,m)):[];
- const maxIt=R>5?3:4,lines='<div class="lines">'+'<i></i>'.repeat(6)+'</div>';
+ const maxIt=R>5?3:4,lines='<div class="lines">'+'<i></i>'.repeat(16)+'</div>';
  let g='';for(let i=0;i<7;i++)g+=`<div class="wd">${DS[(i+S.wk)%7]}</div>`;
  for(let i=0;i<R*7;i++){const di=i-f,wdi=(i+S.wk)%7,wk=wdi===0||wdi===6?' wk':'';
   if(di<0||di>=D){const n=di<0?pD+di+1:di-D+1;g+=`<div class="c out${wk}"><div class="n"><span>${n}</span></div></div>`;continue}
