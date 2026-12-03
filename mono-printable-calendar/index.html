@@ -46,9 +46,9 @@ a{color:inherit;text-decoration:none}
 .home:hover{color:var(--red)}
 .crumb{display:flex;align-items:center;gap:10px;flex:1}
 .crumb .sl{color:var(--rule);font:400 22px/1 var(--mono)}
-.crumb h1{font:400 24px/1 var(--pixel);margin:0;letter-spacing:-.01em}
+.crumb h1{flex:none;font:400 24px/1 var(--pixel);margin:0;letter-spacing:-.01em}
 .yearSel{display:inline-flex;align-items:center;font:500 15px/1 var(--mono)}
-.yearSel button{border:0;background:none;width:32px;height:32px;border-radius:var(--r);font:400 18px/1 var(--mono);color:var(--muted)}
+.yearSel button{flex:none;border:0;background:none;width:32px;height:32px;border-radius:var(--r);font:400 18px/1 var(--mono);color:var(--muted)}
 .yearSel button:hover{background:var(--soft);color:var(--ink)}
 .yearSel b{font-weight:500;min-width:44px;text-align:center}
 .acct{display:flex;align-items:center;gap:12px}
@@ -67,7 +67,23 @@ a{color:inherit;text-decoration:none}
 .main{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:0}
 .stage{display:flex;flex-direction:column;min-height:0;padding:16px clamp(16px,3vw,32px) 14px;gap:12px}
 .nav{display:flex;align-items:center;justify-content:center;gap:6px}
-.nav .lbl{font:400 22px/1 var(--pixel);letter-spacing:-.01em;width:170px;text-align:center}
+.nav{position:relative}
+.nav .lbl{font:400 22px/1 var(--pixel);letter-spacing:-.01em;width:170px;text-align:center;border:0;background:none;color:var(--ink);height:36px;border-radius:var(--r);padding:0 6px}
+.nav .lbl:hover,.nav .lbl[aria-expanded=true]{background:var(--soft)}
+.nav .lbl .ly{display:none;color:var(--muted)}
+.stage{position:relative}
+.mPick{position:absolute;z-index:6;left:50%;transform:translateX(-50%);width:min(320px,calc(100% - 32px));padding:10px;background:#fff;border:1px solid var(--rule);border-radius:calc(var(--r) + 3px);box-shadow:0 10px 30px rgba(22,22,22,.12)}
+.mPick[hidden]{display:none}
+.mPick .yRow{display:flex;align-items:center;justify-content:space-between;font:500 15px/1 var(--mono)}
+.mPick .yRow .iconBtn{border:0}
+.mPick .mpick{margin-top:8px}
+.mPick .mpick button{height:44px}
+.mPick .mpick button[aria-current=true]{border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+/* celular, gaveta fechada: o que tem no mês mostrado, logo abaixo da folha */
+.mList{display:none;flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -16px;padding:4px 16px 8px}
+.mList h3{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:6px 0 2px}
+.mList .todo li.nat .t{cursor:default}
+.mList .empty{padding:10px 0}
 .iconBtn{width:36px;height:36px;border-radius:var(--r);border:1px solid var(--rule);background:var(--card);font:400 18px/1 var(--mono);display:grid;place-items:center}
 .iconBtn:hover{border-color:var(--ink)}
 .nav .hint{margin-left:auto}
@@ -109,20 +125,59 @@ a{color:inherit;text-decoration:none}
   .app.dOpen .stage{flex:none;padding-top:10px;padding-bottom:12px;gap:8px}
   .app.dOpen .months{display:none}
   .app.dOpen .fit{flex:none;height:min(36dvh,calc((100vw - 32px)*794/1123))}
+  /* digitando no celular: o teclado ocupa metade da tela, então a folha sai e o formulário fica com o espaço todo */
+  .app.dOpen.typing .stage{display:none}
+  /* até 999px o cabeçalho não tem espaço para o ano: ele vai para junto do mês (‹ janeiro 2027 ›) */
+  .top .yearSel{display:none}
+  .nav .lbl .ly{display:inline}
+  .nav .lbl{width:auto;min-width:170px}
 }
 @media(max-width:700px){
-  .top{padding:12px 16px;gap:10px 12px}
-  .crumb h1{font-size:20px;white-space:nowrap}.home{font-size:20px}
+  /* header de uma linha: mica, ano e salvar */
+  .top{padding:8px 16px;gap:8px;flex-wrap:nowrap;min-height:51px}
+  .home{font-size:20px;flex:none}
+  .crumb{justify-content:flex-end;gap:0}
+  .crumb h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .crumb .sl{display:none}
-  .yearSel{margin-left:auto}
-  .stage{justify-content:center}
+  .yearSel{margin-right:auto;margin-left:8px}
+  .acct{min-width:0}
+  #shareBtn{max-width:44vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+  #shareBtn[hidden]{display:none}
+  #resetBtn{display:none}
   .fit{flex:0 0 auto;height:calc((100vw - 32px)*794/1123)}
   .acct .status,.who{display:none}
-  .tabs{order:5;flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* abas logo abaixo da folha; abertas, fazem o papel do título da gaveta */
+  .tabs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 16px calc(10px + env(safe-area-inset-bottom))}
   .tabs button{justify-content:center;padding:0 6px}
+  .tabs button i{display:none}
+  .app.dOpen .tabs{margin-bottom:10px}
+  .drawer{border-radius:0;box-shadow:none}
+  .dHead{display:none}
   .stage{padding:12px 16px}
+  .app.dOpen .stage{padding-top:8px;padding-bottom:10px}
+  .app.dOpen .nav .lbl{font-size:18px}
   .nav .hint{display:none}
-  .months{justify-content:flex-start}
+  /* mês e ano num controle só (‹ janeiro 2027 ›); o ano sai do cabeçalho e os chips de mês dão lugar à lista do mês */
+  .top .yearSel,.months{display:none}
+  .nav .lbl .ly{display:inline}
+  .nav .lbl{width:auto;min-width:0;flex:1}
+  .mList{display:block}
+  .app.dOpen .mList{display:none}
+  /* alvos de toque: 44px no mínimo (a área de toque cresce, o desenho não) */
+  .iconBtn{width:44px;height:44px}
+  .nav .lbl{height:44px}
+  #shareBtn{height:40px}
+  .tabs button{height:40px}
+  .pane .seg button{height:40px}
+  .rowH .add,.dlgH .x,.aIc{position:relative}
+  .rowH .add::after,.dlgH .x::after{content:"";position:absolute;inset:-7px}
+  /* fontes numa fileira que rola para o lado: Grade, Título e Semana cabem sem rolar a gaveta */
+  .pane .fonts{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px;scroll-padding:0 16px}
+  .pane .fonts::-webkit-scrollbar{display:none}
+  .pane .fo{flex:0 0 40%;scroll-snap-align:start}
+  /* adicionar: só o campo até a pessoa começar; o resto abre com o texto ou o dia tocado */
+  #addF:not(.open) .nwMore{display:none}
+  #addF:not(.open){margin-bottom:14px}
 }
 
 /* ---------- controls ---------- */
@@ -299,7 +354,23 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 .reset{display:block;margin:32px 0 4px;padding:4px 0;border:0;background:none;font:400 12.5px var(--mono);color:var(--muted);opacity:.7}
 .reset:hover{opacity:1;color:var(--red)}
 .reset[hidden]{display:none}
+@media(min-width:701px){#resetM{display:none}}.ro #resetM{display:none}
 @media(max-width:700px){#shareBtn .lg{display:none}#shareBtn .sh{display:inline}}
+.localWarn{border:1px solid var(--red);border-radius:var(--r);padding:12px 14px;margin:0 0 18px;font-size:14px;line-height:1.4}
+.localWarn[hidden]{display:none}
+.localWarn p{margin:0 0 10px;color:var(--muted)}.localWarn p b{color:var(--ink);font-weight:500}
+.localWarn .btns{align-items:center;gap:12px}
+/* celular: diálogos no topo e roláveis (o teclado não cobre os campos); ação principal larga, link embaixo */
+@media(max-width:700px){.ov{place-items:start center;overflow-y:auto;padding:12px}.dlg{padding:20px;margin-top:4px}
+ .dlgF{flex-direction:column-reverse;align-items:stretch;gap:10px}.dlgF .btn.pri{width:100%}.dlgF>span:empty{display:none}.dlgF .link,.dlgF .btns{align-self:center}}
+@media(max-width:350px){.top{gap:8px 6px;padding:8px 12px}#shareBtn{padding:0 10px}}
+/* prévia do que vai entrar */
+.nwPrev{display:flex;align-items:center;gap:8px;margin:14px 2px 0;font:400 13px/1.3 var(--mono);color:var(--muted)}
+.nwPrev[hidden]{display:none}
+.nwPrev b{font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.nwPrev svg{width:13px;height:13px;flex:none;color:var(--ink)}
+.nwPrev .no{width:12px;height:1.5px;background:currentColor;opacity:.55;flex:none}
+#items li{scroll-margin-top:68px}
 #printRoot{display:none}
 @media print{@page{size:A4 landscape;margin:0}html,body{background:#fff!important;height:auto!important;overflow:visible!important}body>*:not(#printRoot){display:none!important}#printRoot{display:block}#printRoot .sheet{width:297mm;height:209.5mm;overflow:hidden;break-after:page;page-break-after:always}#printRoot .sheet:last-child{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -373,7 +444,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
   <div class="acct">
     <span class="status label" hidden><span id="status"></span></span>
     <button class="btn ghost sm ico" id="resetBtn" aria-label="Recomeçar do zero" title="Recomeçar do zero"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2.4 1.8v3.4h3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="btn ghost sm" id="shareBtn" aria-label="Salvar online" hidden><span class="lg">Salvar online</span><span class="sh">Salvar</span></button>
+    <button class="btn ghost sm" id="shareBtn" aria-label="Salvar online" hidden><span class="lg">Salvar online</span><span class="sh">Salvar online</span></button>
   </div>
   <div class="tabs" role="tablist" aria-label="Ajustes">
     <button role="tab" data-t="vis" aria-selected="false" aria-controls="drawer"><i>01</i>Estilo</button>
@@ -385,11 +456,13 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
   <section class="stage" aria-label="Pré-visualização">
     <div class="nav">
       <button class="iconBtn" id="mPrev" aria-label="Mês anterior">‹</button>
-      <div class="lbl" id="mLbl">janeiro</div>
+      <button type="button" class="lbl" id="mLbl" aria-haspopup="dialog" aria-expanded="false" aria-controls="mPick"><span id="mLblM">janeiro</span><span class="ly"> <span id="mLblY">2027</span></span></button>
       <button class="iconBtn" id="mNext" aria-label="Próximo mês">›</button>
     </div>
     <div class="fit" id="fit" data-clarity-mask="True"><div class="strip" id="strip"></div></div>
+    <div class="mPick" id="mPick" role="dialog" aria-label="Escolher mês e ano" hidden><div class="yRow"><button type="button" class="iconBtn" id="pyPrev" aria-label="Ano anterior">‹</button><b id="pyLbl">2027</b><button type="button" class="iconBtn" id="pyNext" aria-label="Próximo ano">›</button></div><div class="mpick" id="mGrid"></div></div>
     <div class="months" id="months"></div>
+    <div class="mList" id="mList" aria-live="polite"></div>
   </section>
 
   <aside class="drawer" id="drawer" hidden aria-labelledby="dTitle">
@@ -411,20 +484,25 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
       <div class="seg" id="wkStart"><button data-v="0">Domingo</button><button data-v="1">Segunda</button></div>
       <h3>Detalhes</h3>
       <div id="opts"></div>
+      <button type="button" class="reset" id="resetM">Recomeçar do zero</button>
     </div>
 
     <div class="pane" id="p-lem">
       <div class="vsw"><div class="seg" id="lemView"><button data-v="mine">Meus lembretes<i id="cntMine"></i></button><button data-v="new">Sugestões</button></div></div>
 
       <div id="v-mine">
+        <div class="localWarn" id="localWarn" role="status" hidden><p><b>Seus lembretes estão só neste navegador.</b> Se ele limpar os dados, eles somem. Salve online para não perder.</p><div class="btns"><button type="button" class="btn sm pri" id="lwSave">Salvar online</button><button type="button" class="link sm" id="lwLater">Agora não</button></div></div>
         <form class="ed nw" id="addF" autocomplete="off">
           <label class="f" for="addIn">Lembrete</label>
           <div class="aRow"><button type="button" class="aIc" id="addIc" aria-expanded="false" aria-controls="addIcs"></button><input class="in" data-clarity-mask="True" id="addIn" maxlength="80" placeholder="Ex.: dentista 12/03" aria-describedby="addMsg"><div class="icMenu" id="addIcs" role="menu" aria-label="Ícone" hidden></div></div>
+          <div class="nwMore">
           <label class="f">Repete</label>
           <div class="seg" id="nwRep" role="group" aria-label="Repete"></div>
           <div id="nwWhen"></div>
+          <p class="nwPrev" id="nwPrev" aria-live="polite" hidden></p>
           <p class="msg err" id="addMsg" role="status" hidden></p>
           <button class="btn pri wide" id="addGo" type="submit">Adicionar</button>
+          </div>
         </form>
         <div id="dayBar" hidden></div>
         <label class="tg holTg"><span>Mostrar feriados</span><input type="checkbox" id="holTg"></label>
@@ -605,10 +683,34 @@ let rt;function render(){clearTimeout(rt);rt=setTimeout(renderNow,40)}
 function renderNow(){$$('.scaler').forEach((el,m)=>el.innerHTML=sheetHTML(S.year,m));$('#yLbl').textContent=S.year;setCur(cur,false)}
 function scale(){const f=$('#fit'),sc=Math.max(.05,Math.min(f.clientWidth/1123,f.clientHeight/794)),w=Math.floor(1123*sc);strip.style.width=w+'px';strip.style.height=Math.floor(794*sc)+'px';strip.style.setProperty('--s',w/1123)}
 const ro=new ResizeObserver(()=>{scale();goto(cur,'auto')});ro.observe($('#fit'));
-function setCur(m,scroll){cur=m;$('#mLbl').textContent=MES[m].toLowerCase();$$('#months button').forEach((b,i)=>b.setAttribute('aria-current',i===m));$('#prCur').textContent=MES[m];if(scroll)goto(m,'smooth')}
+function setCur(m,scroll){cur=m;$('#mLblM').textContent=MES[m].toLowerCase();$('#mLblY').textContent=S.year;renderMonthList();$$('#months button').forEach((b,i)=>b.setAttribute('aria-current',i===m));$('#prCur').textContent=MES[m];if(scroll)goto(m,'smooth')}
 function goto(m,b){strip.scrollTo({left:m*strip.clientWidth,behavior:b})}
 let st;strip.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const m=Math.round(strip.scrollLeft/strip.clientWidth);if(m!==cur)setCur(m,false)},60)});
-$('#mPrev').onclick=()=>setCur((cur+11)%12,true);$('#mNext').onclick=()=>setCur((cur+1)%12,true);
+// as setas passam de dezembro para janeiro do ano seguinte (e de volta), já que o ano aparece junto do mês
+function setYear(y){if(y===S.year)return;trk('trocou_ano');S.year=y;save();renderNow();renderItems();renderSugs()}
+$('#mPrev').onclick=()=>{if(cur===0){setYear(S.year-1);setCur(11,false);goto(11,'auto')}else setCur(cur-1,true)};
+$('#mNext').onclick=()=>{if(cur===11){setYear(S.year+1);setCur(0,false);goto(0,'auto')}else setCur(cur+1,true)};
+// seletor de mês e ano (toque no nome do mês)
+const mPick=$('#mPick');
+function pickRender(){$('#pyLbl').textContent=S.year;$('#mGrid').innerHTML=MES.map((n,m)=>`<button type="button" data-m="${m}" aria-current="${m===cur}">${n.slice(0,3)}</button>`).join('')}
+function pickOpen(o){mPick.hidden=!o;$('#mLbl').setAttribute('aria-expanded',o);if(o){pickRender();const n=$('.nav').getBoundingClientRect(),st=$('.stage').getBoundingClientRect();mPick.style.top=(n.bottom-st.top+6)+'px';($('#mGrid [aria-current=true]')||$('#mGrid button')).focus({preventScroll:true})}}
+$('#mLbl').onclick=()=>{trk('abriu_seletor_mes');pickOpen(mPick.hidden)};
+$('#pyPrev').onclick=()=>{setYear(S.year-1);pickRender()};$('#pyNext').onclick=()=>{setYear(S.year+1);pickRender()};
+$('#mGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;pickOpen(false);setCur(+b.dataset.m,true);$('#mLbl').focus({preventScroll:true})};
+document.addEventListener('mousedown',e=>{if(!mPick.hidden&&!e.target.closest('#mPick,#mLbl'))pickOpen(false)});
+mPick.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();pickOpen(false);$('#mLbl').focus()}});
+// celular, gaveta fechada: os lembretes do mês mostrado, sem repetir os semanais; tocar abre para editar
+function renderMonthList(){const box=$('#mList');if(!box)return;const y=S.year,m=cur,D=dim(y,m),seen=new Map(),ro=document.body.classList.contains('ro');
+ for(let d=1;d<=D;d++){const wd=new Date(y,m,d).getDay();for(const i of S.items)if(!seen.has(i.id)&&occurs(i,y,m,d,wd))seen.set(i.id,{i,d})}
+ for(const i of S.items)if(!seen.has(i.id)&&noteIn(i,y,m))seen.set(i.id,{i,d:0});
+ const rows=[...seen.values()];for(const [k,n] of Object.entries(holidays(y))){const [hm,hd]=k.split('-').map(Number);if(hm===m)rows.push({i:{id:'nat-'+k,title:n},d:hd,nat:true})}
+ rows.sort((a,b)=>(a.d||99)-(b.d||99)||a.i.title.localeCompare(b.i.title));
+ const dc=x=>x.d===0?'nota':x.i.r==='weekly'?'sem':ddmm(m,x.d);
+ const li=x=>{if(x.nat)return`<li class="nat"><div class="rowH"><span class="dc">${dc(x)}</span><span class="ic">${ICO.dt}</span><span class="t"><span class="tt">${esc(x.i.title)}</span></span></div></li>`;
+  const ic=icOf(x.i),sub=x.i.r==='weekly'?subOf(x.i):'',tt=`<span class="tt">${x.i.title?esc(x.i.title):'<em>Sem título</em>'}</span>${sub?`<small>${sub}</small>`:''}`;
+  return`<li><div class="rowH"><span class="dc">${dc(x)}</span><span class="ic">${ic==='none'?'':ic==='hol'?ICO.dt:icSvg(ic)}</span>${ro?`<span class="t">${tt}</span>`:`<button class="t" data-go="${x.i.id}">${tt}</button>`}</div></li>`};
+ box.innerHTML=`<h3>Em ${MES[m].toLowerCase()}</h3><ul class="todo">${rows.map(li).join('')||`<li class="empty">Nada ainda.${ro?'':' Toque num dia da folha para adicionar.'}</li>`}</ul>`}
+$('#mList').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;trk('lista_mes_abriu');tab('lem');openItem(b.dataset.go,false)};
 $('#months').onclick=e=>{const b=e.target.closest('button');if(b)setCur(+b.dataset.m,true)};
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft')$('#mPrev').click();if(e.key==='ArrowRight')$('#mNext').click()});
 $('#yPrev').onclick=()=>{trk('trocou_ano');S.year--;save();render();renderItems();renderSugs()};$('#yNext').onclick=()=>{trk('trocou_ano');S.year++;save();render();renderItems();renderSugs()};
@@ -631,8 +733,18 @@ function tab(t){const had=dayD;dayD=null;nwDay=null;if(had)renderItems();$$('.ta
 function closeDrawer(){drawer.hidden=true;$('.app').classList.remove('dOpen');$$('.tabs button').forEach(b=>b.setAttribute('aria-selected','false'))}
 $('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!drawer.hidden&&b.getAttribute('aria-selected')==='true')closeDrawer();else{tab(b.dataset.t);$('.dBody').scrollTop=0;trk('aba_'+b.dataset.t)}};
 $('#dClose').onclick=closeDrawer;
+// celular: campo de texto com foco esconde a folha (o teclado deixaria o formulário com uma fresta)
+const ehTexto=el=>el&&el.matches&&el.matches('.drawer input:not([type=checkbox]),.drawer textarea');let tyT;
+drawer.addEventListener('focusin',e=>{if(ehTexto(e.target)&&matchMedia('(max-width:999px)').matches){clearTimeout(tyT);$('.app').classList.add('typing')}});
+drawer.addEventListener('focusout',()=>{clearTimeout(tyT);tyT=setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches('.drawer input,.drawer select,.drawer textarea')))$('.app').classList.remove('typing')},150)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden&&$('#shareDlg').hidden&&$('#locDlg').hidden&&!e.target.closest('.drawer input,.drawer select,.drawer textarea'))closeDrawer()});
 if(matchMedia('(min-width:1000px)').matches)tab('vis');
+// no celular as abas saem do cabeçalho e ficam entre a folha e a gaveta
+const narrow=matchMedia('(max-width:700px)'),placeTabs=()=>{if(narrow.matches)$('.main').insertBefore($('.tabs'),$('#drawer'));else $('.top').appendChild($('.tabs'))};
+narrow.addEventListener('change',placeTabs);placeTabs();
+$('#resetM').onclick=()=>$('#resetBtn').click();
+// no celular, tocar na área cinza acima das abas fecha a gaveta (a folha e os botões seguem com a função deles)
+[$('.top'),$('.stage')].forEach(el=>el.addEventListener('click',e=>{if(narrow.matches&&!drawer.hidden&&!e.target.closest('button,a,.strip'))closeDrawer()}));
 
 /* ---------- visual ---------- */
 const OPTS=[['shHol','Sombrear feriados'],['shWk','Sombrear fins de semana'],['lines','Linhas para escrever'],['out','Mostrar dias de outros meses'],['notes','Coluna de notas']];
@@ -738,6 +850,7 @@ let edOrig=null;
 const edDirty=it=>!!edOrig&&edOrig.id===it.id&&canon(edOrig)!==canon(it);
 function cancelEd(){const i=S.items.findIndex(x=>x.id===openId);if(i>=0&&edOrig&&edOrig.id===openId&&edDirty(S.items[i])){S.items[i]=edOrig;trk('lembrete_cancelou')}openId=null;edOrig=null;commit()}
 function renderItems(){
+ renderMonthList();renderWarn();
  $('#holTg').checked=!!S.opts.hol;
  $('#cntMine').textContent=S.items.length||'';
  $('#addF').hidden=!!openId&&S.items.some(i=>i.id===openId);
@@ -763,7 +876,7 @@ function patch(it,full){const dr=isDraft(it);if(!dr){save();render()}const li=$(
  if(full){const a=document.activeElement,sel=a&&a.closest('.ed')?['data-ic','data-wd','data-rr','data-f'].map(x=>a.getAttribute(x)&&`[${x}="${a.getAttribute(x)}"]`).find(Boolean):null;li.innerHTML=head+edHTML(it);if(sel){const n=li.querySelector(sel);if(n)n.focus()}}
  else li.querySelector('.rowH').outerHTML=head;
  const sv=li.querySelector('[data-done]');if(sv)sv.disabled=!edDirty(it)}
-function openItem(id,jump){setView('mine');openId=id;renderItems();const li=$(`#items li[data-id="${CSS.escape(id)}"]`);if(li){li.scrollIntoView({block:'nearest'});const t=li.querySelector('#ed-t');if(t&&!t.value)t.focus()}if(jump)goItem(id)}
+function openItem(id,jump){setView('mine');openId=id;renderItems();const li=$(`#items li[data-id="${CSS.escape(id)}"]`);if(li){li.scrollIntoView({block:narrow.matches?'start':'nearest'});const t=li.querySelector('#ed-t');if(t&&!t.value)t.focus()}if(jump)goItem(id)}
 function closeEd(rerender=true){const it=S.items.find(i=>i.id===openId);openId=null;
  if(it&&!it.title.trim()){S.items=S.items.filter(i=>i!==it);commit();return}if(rerender)renderItems()}
 function goItem(id){const it=S.items.find(i=>i.id===id),fo=it&&firstOcc(it);if(!fo)return;
@@ -837,7 +950,7 @@ function nwRender(){const an=nwAniv();nwAn=an;if(an&&NW.r==='once'){NW.r='yearly
  $('#nwWhen').innerHTML=w;nwSync()}
 function nwSync(){const k=nwIc();$('#addIc').innerHTML=icSvg(k);$('#addIc').setAttribute('aria-label','Ícone: '+ICN[k]);$('#addIc').title='Ícone: '+ICN[k];
  $$('#addIcs button').forEach(b=>b.setAttribute('aria-checked',b.dataset.ic===k));
- $('#addGo').disabled=!(addIn.value.trim()&&nwOk());$('#addGo').textContent=NW.d===0&&NW.r!=='weekly'?'Adicionar nota':'Adicionar';if(nwAniv()!==nwAn)nwRender()}
+ $('#addGo').disabled=!(addIn.value.trim()&&nwOk());nwOpen();nwPreview();$('#addGo').textContent=NW.d===0&&NW.r!=='weekly'?'Adicionar nota':'Adicionar';if(nwAniv()!==nwAn)nwRender()}
 $('#addIcs').innerHTML=PICK.map(k=>`<button type="button" role="menuitemradio" data-ic="${k}" aria-label="${ICN[k]}" title="${ICN[k]}"><i>${icSvg(k)}</i><span>${ICN[k]}</span></button>`).join('');
 const icMenu=o=>{$('#addIcs').hidden=!o;$('#addIc').setAttribute('aria-expanded',o);if(o){const b=$('#addIcs [aria-checked=true]')||$('#addIcs button');b.focus({preventScroll:true})}};
 document.addEventListener('mousedown',e=>{if(!$('#addIcs').hidden&&!e.target.closest('#addIcs,#addIc'))icMenu(false);
@@ -852,9 +965,18 @@ function nwFromTitle(){const t=addIn.value;if(!t.trim())return;const r=parseLine
   if(it.r==='once'&&it.y<new Date().getFullYear()){NW.r='yearly';NW.y=null;if(!NW.ic)NW.ic='cake'}
   else if(it.r==='yearly'&&nwKind(it.title.replace(/^x(\s+|$)/,'')).kind!=='aniv'&&!(NW.ic==='cake')){NW.r='once';NW.y=S.year}}
  addIn.value=it.title.replace(/^x(\s+|$)/,'');addMsg.hidden=true;nwRender()}
+// celular: o formulário abre quando há texto, data ou foco no campo
+function nwOpen(){const f=$('#addF'),o=!!addIn.value.trim()||NW.d!=null||NW.wds.length>0||document.activeElement===addIn||f.contains(document.activeElement);f.classList.toggle('open',o)}
+// prévia: o título como vai ficar ("Aniversário Bia" vira "Bia" com o bolo) e quando
+function nwPreview(){const p=$('#nwPrev'),t=addIn.value.trim();if(!t||!nwOk()){p.hidden=true;return}
+ const k=nwKind(t);let ti=(k.kind==='aniv'&&k.title?k.title:t).slice(0,60);if(k.kind==='aniv')ti=ti.charAt(0).toUpperCase()+ti.slice(1);
+ const {r,m,d}=NW,w=d===0?(r==='monthly'?'nota, todo mês':`nota de ${MES[m].toLowerCase()}${r==='yearly'?', todo ano':''}`):r==='once'?ddmm(m,d):r==='yearly'?ddmm(m,d)+' · todo ano':r==='monthly'?'todo dia '+d:wdText(NW.wds).toLowerCase();
+ p.innerHTML=`${icSvg(nwIc())}<b>${esc(ti)}</b><span>· ${w}</span>`;p.hidden=false}
+addIn.addEventListener('focus',nwOpen);
+$('#addF').addEventListener('focusout',()=>setTimeout(nwOpen,200));
 function nwSetDay(y,m,d){Object.assign(NW,{r:nwAniv()?'yearly':'once',y,m,d});nwRender()}
 let nwT;
-addIn.addEventListener('input',()=>{addMsg.hidden=true;nwSync();clearTimeout(nwT);nwT=setTimeout(nwFromTitle,1000)});
+addIn.addEventListener('input',()=>{addMsg.hidden=true;nwSync();clearTimeout(nwT);nwT=setTimeout(nwFromTitle,500)});
 addIn.addEventListener('blur',()=>{clearTimeout(nwT);nwFromTitle()});
 addIn.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();addIn.blur()}
  if(e.key==='Enter'){e.preventDefault();clearTimeout(nwT);nwFromTitle();if(addIn.value.trim()&&nwOk())addOne();else if(addIn.value.trim()){const f=$('#nwWhen .in,#nwWhen button');if(f)f.focus()}}});
@@ -961,6 +1083,12 @@ function setStatus(t){$('#status').textContent=t||'';$('.status').hidden=!t}
 function save(){S.updatedAt=Date.now();tagState();if(L){L.S=S;storeL()}else try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sbPush();
  if(dref&&!L){clearTimeout(dbt);dbt=setTimeout(()=>{const body=JSON.stringify(S);if(body===lastSent)return;lastSent=body;writing=writing.then(()=>dref.set({state:body,updatedAt:S.updatedAt})).then(()=>setStatus('Salvo na sua conta'),()=>{dref=null;setStatus('Salvo neste aparelho')})},900)}}
 function commit(){save();renderItems();renderSugs();render()}
+/* aviso: sem salvar online, tudo fica só no localStorage, que o navegador pode limpar (Safari: 7 dias sem abrir o site) */
+const WKEY='meu-calendario-aviso-depois';
+const avisoAdiado=()=>{try{return Date.now()-(+localStorage.getItem(WKEY)||0)<14*864e5}catch(e){return false}};
+function renderWarn(){const w=$('#localWarn');if(w)try{w.hidden=!(!L&&sb&&S.items.length&&!avisoAdiado()&&!dayD)}catch(e){}}
+$('#lwSave').onclick=()=>{trk('aviso_local_salvar');abrirAcesso()};
+$('#lwLater').onclick=()=>{trk('aviso_local_depois');try{localStorage.setItem(WKEY,Date.now())}catch(e){}renderWarn()};
 (async()=>{try{const c=window.claude;if(!c||!c.use||L)return;const [d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u)return;const id=await u.id();if(!id)return;db=d;dref=db.collection('data/users/'+id).doc('calendario');
  const snap=await dref.get();if(snap.exists){const b=snap.data();const r=fix(JSON.parse(b.state));if((r.updatedAt||0)>(S.updatedAt||0)){S=r;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderAll();if(S.loc||S.locAsked)$('#locDlg').hidden=true}else save()}else if(S.items.length||S.updatedAt)save();
  setStatus('Salvo na sua conta')}catch(e){dref=null}})();
@@ -1012,7 +1140,7 @@ function falhou(e){const m=(e&&e.message)||'';
   abrirDlg('entrar',{nome:L.nome,msg:'A senha deste calendário foi trocada, ou este aparelho saiu dele. Digite a senha para continuar.'});return}
  setStatus('Sem conexão')}
 function statusLink(){setStatus(L&&L.erro?'Precisa da senha':'');const b=$('#shareBtn');b.classList.toggle('on',!!L&&!L.erro);
- b.querySelector('.lg').innerHTML=L?`<span class="dot" aria-hidden="true"></span>${esc(L.nome)}`:'Salvar online';b.querySelector('.sh').innerHTML=L?`<span class="dot" aria-hidden="true"></span>${esc(L.nome)}`:'Salvar';
+ b.querySelector('.lg').innerHTML=L?`<span class="dot" aria-hidden="true"></span>${esc(L.nome)}`:'Salvar online';b.querySelector('.sh').innerHTML=L?`<span class="dot" aria-hidden="true"></span>${esc(L.nome)}`:'Salvar online';
  b.setAttribute('aria-label',L?`Salvo online como ${L.nome}. Acesso`:'Salvar online');b.title=L?'Salvo online · acesso e senha':'Só neste aparelho'}
 function puxar(){if(!sb||!L||L.erro)return;const a=document.activeElement;
  if(openId||draft||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!$('#shareDlg').contains(a)))return;sync(true)}
@@ -1123,7 +1251,7 @@ $('#resetBtn').onclick=()=>{trk('recomecar_dialogo');abrirDlg('recomecar')};
  if(pede){trk('online_endereco');abrirDlg('entrar',{nome:pede})}else if(L&&L.erro)abrirDlg('entrar',{nome:L.nome});
  try{await loadJs('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js');sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}})}
  catch(e){sb=null;if(L)setStatus('Sem conexão');return}
- $('#shareBtn').hidden=false;
+ $('#shareBtn').hidden=false;renderWarn();
  if(L&&!L.erro){trk('online_abriu');await sync(true);iniciarPoll()}})();
 
 function loadJs(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
