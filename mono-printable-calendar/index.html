@@ -558,9 +558,9 @@ function sugPack(){return SUGS[(S.loc&&S.loc.country)||'BR']||SUGS.BR}
 
 /* ---------- month model ---------- */
 function monthDays(y,m){
- const H=S.opts.hol?holidays(y):{};const out=[];const D=dim(y,m);
+ const H=holidays(y);const out=[];const D=dim(y,m);
  for(let d=1;d<=D;d++){const wd=new Date(y,m,d).getDay();const its=S.items.filter(i=>occurs(i,y,m,d,wd));
-  const loc=S.opts.hol?its.filter(i=>i.kind==='feriado'):[];/* feriados nacionais e locais seguem o mesmo botão */const hol=H[m+'-'+d]||(loc[0]&&loc[0].title)||'';
+  const loc=its.filter(i=>i.kind==='feriado'),hol=H[m+'-'+d]||(loc[0]&&loc[0].title)||'';
   out.push({d,wd,hol,its:its.filter(i=>i.kind!=='feriado').sort((a,b)=>'aniv evento tarefa'.indexOf(a.kind)-'aniv evento tarefa'.indexOf(b.kind))})}
  return out}
 /* ícones: pixel 8×8, como o ponto do site; um path preto só, para sair limpo na impressão.
@@ -744,8 +744,9 @@ function renderItems(){
  if(openId&&!S.items.some(i=>i.id===openId))openId=null;
  if(!openId)edOrig=null;else if(!edOrig||edOrig.id!==openId)edOrig=structuredClone(S.items.find(i=>i.id===openId));
  const dd=dayD,ddWd=dd&&new Date(dd.y,dd.m,dd.d).getDay();
- const rows=S.items.filter(i=>S.opts.hol||i.kind!=='feriado').filter(i=>!dd||(dd.d!==0&&occurs(i,dd.y,dd.m,dd.d,ddWd))||noteIn(i,dd.y,dd.m)).map(i=>({i,fo:firstOcc(i)}));
- if(S.opts.hol)for(const [k,n] of Object.entries(holidays(dd?dd.y:S.year))){if(dd&&k!==dd.m+'-'+dd.d)continue;const [m,d]=k.split('-').map(Number);rows.push({i:{id:'nat-'+k,title:n,r:'nat'},fo:{y:dd?dd.y:S.year,m,d},nat:true})}
+ const showHol=S.opts.hol||!!dd;// "Mostrar feriados" vale só para a lista; a folha e o dia clicado mostram sempre
+ const rows=S.items.filter(i=>showHol||i.kind!=='feriado'||i.id===openId).filter(i=>!dd||(dd.d!==0&&occurs(i,dd.y,dd.m,dd.d,ddWd))||noteIn(i,dd.y,dd.m)).map(i=>({i,fo:firstOcc(i)}));
+ if(showHol)for(const [k,n] of Object.entries(holidays(dd?dd.y:S.year))){if(dd&&k!==dd.m+'-'+dd.d)continue;const [m,d]=k.split('-').map(Number);rows.push({i:{id:'nat-'+k,title:n,r:'nat'},fo:{y:dd?dd.y:S.year,m,d},nat:true})}
  $('#dayBar').hidden=!dd;$('.holTg').style.display=dd?'none':'';
  if(dd)$('#dayBar').innerHTML=`<h3>${dd.d===0?'Notas de '+MES[dd.m].toLowerCase():`${DL[ddWd]}, ${dd.d} de ${MES[dd.m].toLowerCase()}`}${dd.y!==S.year?' de '+dd.y:''}</h3><button type="button" class="link sm" data-dv="all">Ver todos</button>`;
  const grp=x=>x.i.r==='weekly'||x.i.r==='monthly'?-1:x.fo?(x.fo.y-S.year)*12+x.fo.m:9999;
