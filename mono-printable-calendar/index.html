@@ -172,9 +172,6 @@ a{color:inherit;text-decoration:none}
   .pane .fonts{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px;scroll-padding:0 16px}
   .pane .fonts::-webkit-scrollbar{display:none}
   .pane .fo{flex:0 0 40%;scroll-snap-align:start}
-  /* adicionar: só o campo até a pessoa começar; o resto abre com o texto ou o dia tocado */
-  #addF:not(.open) .nwMore{display:none}
-  #addF:not(.open){margin-bottom:14px}
 }
 
 /* ---------- controls ---------- */
@@ -351,7 +348,8 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 .reset{display:block;margin:32px 0 4px;padding:4px 0;border:0;background:none;font:400 12.5px var(--mono);color:var(--muted);opacity:.7}
 .reset:hover{opacity:1;color:var(--red)}
 .reset[hidden]{display:none}
-@media(min-width:701px){#resetM{display:none}}.ro #resetM{display:none}
+/* "Recomeçar do zero" apaga tudo: mora no fim de Estilo, longe do "Salvar online" */
+.top #resetBtn{display:none}.ro #resetM{display:none}
 @media(max-width:700px){#shareBtn .lg{display:none}#shareBtn .sh{display:inline}}
 .localWarn{border:1px solid var(--red);border-radius:var(--r);padding:12px 14px;margin:0 0 18px;font-size:14px;line-height:1.4}
 .localWarn[hidden]{display:none}
@@ -368,6 +366,15 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 .nwPrev svg{width:13px;height:13px;flex:none;color:var(--ink)}
 .nwPrev .no{width:12px;height:1.5px;background:currentColor;opacity:.55;flex:none}
 #items li{scroll-margin-top:68px}
+/* adicionar: só o campo até a pessoa começar; o resto abre com o texto ou o dia tocado */
+#addF:not(.open) .nwMore{display:none}
+#addF:not(.open){margin-bottom:14px}
+/* dia escolhido na folha fica marcado enquanto o formulário está nele; dia focado pelo teclado */
+.slot .c.sel{box-shadow:inset 0 0 0 4px var(--red)}
+.slot .c[data-d]:focus{outline:0}
+.slot .c[data-d]:focus-visible{outline:4px solid var(--blue);outline-offset:-4px}
+/* notebooks estreitos: gaveta mais fina, a folha ganha espaço */
+@media(min-width:1000px) and (max-width:1199px){.drawer{width:360px}.pane{padding:16px 16px 26px}.vsw{margin:-16px -16px 8px;padding:12px 16px 10px}}
 #printRoot{display:none}
 @media print{@page{size:A4 landscape;margin:0}html,body{background:#fff!important;height:auto!important;overflow:visible!important}body>*:not(#printRoot){display:none!important}#printRoot{display:block}#printRoot .sheet{width:297mm;height:209.5mm;overflow:hidden;break-after:page;page-break-after:always}#printRoot .sheet:last-child{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -680,7 +687,11 @@ let rt;function render(){clearTimeout(rt);rt=setTimeout(renderNow,40)}
 function renderNow(){$$('.scaler').forEach((el,m)=>el.innerHTML=sheetHTML(S.year,m));$('#yLbl').textContent=S.year;setCur(cur,false)}
 function scale(){const f=$('#fit'),sc=Math.max(.05,Math.min(f.clientWidth/1123,f.clientHeight/794)),w=Math.floor(1123*sc);strip.style.width=w+'px';strip.style.height=Math.floor(794*sc)+'px';strip.style.setProperty('--s',w/1123)}
 const ro=new ResizeObserver(()=>{scale();goto(cur,'auto')});ro.observe($('#fit'));
-function setCur(m,scroll){cur=m;$('#mLblM').textContent=MES[m].toLowerCase();$('#mLblY').textContent=S.year;renderMonthList();$$('#months button').forEach((b,i)=>b.setAttribute('aria-current',i===m));$('#prCur').textContent=MES[m];if(scroll)goto(m,'smooth')}
+// dias do mês mostrado: um entra no Tab (o escolhido, ou o dia 1); setas andam, Enter ou espaço abre
+function rove(){$$('.slot .c[data-d]').forEach(c=>{c.tabIndex=-1;if(!c.hasAttribute('role')){const [y,m,d]=c.dataset.d.split('-').map(Number);c.setAttribute('role','button');c.setAttribute('aria-label',`${d} de ${MES[m-1].toLowerCase()}`)}});
+ const sl=$(`.slot[data-m="${cur}"]`);if(!sl)return;const t=sl.querySelector('.c.sel')||sl.querySelector('.c[data-d]');if(t)t.tabIndex=0}
+function markSel(){$$('.slot .c.sel').forEach(c=>c.classList.remove('sel'));if(dayD&&dayD.d){const c=strip.querySelector(`.c[data-d="${dayD.y}-${pad(dayD.m+1)}-${pad(dayD.d)}"]`);if(c)c.classList.add('sel')}rove()}
+function setCur(m,scroll){cur=m;$('#mLblM').textContent=MES[m].toLowerCase();$('#mLblY').textContent=S.year;renderMonthList();if(typeof dayD!=='undefined')markSel();$$('#months button').forEach((b,i)=>b.setAttribute('aria-current',i===m));$('#prCur').textContent=MES[m];if(scroll)goto(m,'smooth')}
 function goto(m,b){strip.scrollTo({left:m*strip.clientWidth,behavior:b})}
 let st;strip.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const m=Math.round(strip.scrollLeft/strip.clientWidth);if(m!==cur)setCur(m,false)},60)});
 // as setas passam de dezembro para janeiro do ano seguinte (e de volta), já que o ano aparece junto do mês
@@ -709,7 +720,11 @@ function renderMonthList(){const box=$('#mList');if(!box)return;const y=S.year,m
  box.innerHTML=`<h3>Em ${MES[m].toLowerCase()}</h3><ul class="todo">${rows.map(li).join('')||`<li class="empty">Nada ainda.${ro?'':' Toque num dia da folha para adicionar.'}</li>`}</ul>`}
 $('#mList').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;trk('lista_mes_abriu');tab('lem');openItem(b.dataset.go,false)};
 $('#months').onclick=e=>{const b=e.target.closest('button');if(b)setCur(+b.dataset.m,true)};
-document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft')$('#mPrev').click();if(e.key==='ArrowRight')$('#mNext').click()});
+strip.addEventListener('keydown',e=>{const c=e.target.closest('.c[data-d]');if(!c)return;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();return}
+ const st={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!st)return;e.preventDefault();
+ const cs=[...c.closest('.slot').querySelectorAll('.c[data-d]')],n=cs[cs.indexOf(c)+st];if(n){c.tabIndex=-1;n.tabIndex=0;n.focus({preventScroll:true})}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,.c[data-d]'))return;if(e.key==='ArrowLeft')$('#mPrev').click();if(e.key==='ArrowRight')$('#mNext').click()});
 $('#yPrev').onclick=()=>{trk('trocou_ano');S.year--;save();render();renderItems();renderSugs()};$('#yNext').onclick=()=>{trk('trocou_ano');S.year++;save();render();renderItems();renderSugs()};
 var dayD=null,nwDay=null;// dayD: dia clicado na folha (a lista mostra só ele); nwDay: dia já marcado no formulário. Somem ao trocar de aba ou de vista
 const dayIts=(y,m,d)=>{const wd=new Date(y,m,d).getDay();return S.items.filter(i=>occurs(i,y,m,d,wd))};
@@ -735,7 +750,10 @@ const ehTexto=el=>el&&el.matches&&el.matches('.drawer input:not([type=checkbox])
 drawer.addEventListener('focusin',e=>{if(ehTexto(e.target)&&matchMedia('(max-width:999px)').matches){clearTimeout(tyT);$('.app').classList.add('typing')}});
 drawer.addEventListener('focusout',()=>{clearTimeout(tyT);tyT=setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches('.drawer input,.drawer select,.drawer textarea')))$('.app').classList.remove('typing')},150)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden&&$('#shareDlg').hidden&&$('#locDlg').hidden&&!e.target.closest('.drawer input,.drawer select,.drawer textarea'))closeDrawer()});
-if(matchMedia('(min-width:1000px)').matches)tab('vis');
+const AKEY='meu-calendario-aba',abaG=v=>{try{localStorage.setItem(AKEY,v)}catch(e){}};
+if(matchMedia('(min-width:1000px)').matches){let a=null;try{a=localStorage.getItem(AKEY)}catch(e){}if(!a)a=S.items.length?'lem':'vis';if(TT[a])tab(a)}
+$('.tabs').addEventListener('click',()=>abaG(drawer.hidden?'none':($('.tabs [aria-selected=true]')||{}).dataset?.t||'none'));
+$('#dClose').addEventListener('click',()=>abaG('none'));
 // no celular as abas saem do cabeçalho e ficam entre a folha e a gaveta
 const narrow=matchMedia('(max-width:700px)'),placeTabs=()=>{if(narrow.matches)$('.main').insertBefore($('.tabs'),$('#drawer'));else $('.top').appendChild($('.tabs'))};
 narrow.addEventListener('change',placeTabs);placeTabs();
@@ -847,7 +865,7 @@ let edOrig=null;
 const edDirty=it=>!!edOrig&&edOrig.id===it.id&&canon(edOrig)!==canon(it);
 function cancelEd(){const i=S.items.findIndex(x=>x.id===openId);if(i>=0&&edOrig&&edOrig.id===openId&&edDirty(S.items[i])){S.items[i]=edOrig;trk('lembrete_cancelou')}openId=null;edOrig=null;commit()}
 function renderItems(){
- renderMonthList();renderWarn();
+ renderMonthList();renderWarn();markSel();
  $('#holTg').checked=!!S.opts.hol;
  $('#cntMine').textContent=S.items.length||'';
  $('#addF').hidden=!!openId&&S.items.some(i=>i.id===openId);
@@ -1165,7 +1183,8 @@ const IC={
  ver:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>'};
 const icBtn=(a,ic,lbl)=>`<button type="button" class="btn ico" data-a="${a}" aria-label="${lbl}" title="${lbl}">${IC[ic]}</button>`;
 let dlgModo=null;
-function abrirDlg(modo,o={}){dlgModo=modo;const e=esc;let h='',t='';
+let dlgSujo=false;
+function abrirDlg(modo,o={}){dlgModo=modo;dlgSujo=false;const e=esc;let h='',t='';
  // senha nova (salvar, trocar): visível, com gerar e copiar; senha atual (abrir): escondida, com olho
  const senha=(nova,v,semCopia)=>`<label class="f" for="fSenha">${modo==='trocar'?'Nova senha':'Senha'}</label><div class="lnk">${nova?icBtn('sugerir','ger','Gerar uma senha'):''}<input class="in" id="fSenha" name="password" type="${nova?'text':'password'}" autocomplete="${nova?'new-password':'current-password'}" required minlength="8" maxlength="200" value="${e(v||'')}" data-clarity-mask="True" spellcheck="false" autocapitalize="off">${nova?(semCopia?'':icBtn('copiaSenha','cop','Copiar a senha')):icBtn('ver','ver','Mostrar a senha')}</div>`;
  const nome=(v,trava)=>`<label class="f" for="fNome">Nome do calendário</label><input class="in" id="fNome" name="username" autocomplete="username" required value="${e(v||'')}" placeholder="ex.: casa-silva" spellcheck="false" autocapitalize="off"${trava?' readonly':''}>`;
@@ -1200,8 +1219,9 @@ function mostraErro(k){const p=$('#fErro');if(!p)return;p.textContent=ERR[k]||k|
 const dlgPreso=()=>dlgModo==='entrar'&&!!L&&!!L.erro;
 function fecharDlg(){if(dlgPreso())return;$('#shareDlg').hidden=true;if(pede){pede=null;history.replaceState(null,'',L?urlDe(L.nome):location.pathname)}}
 $('#dlgX').onclick=fecharDlg;
-// telas com campos não fecham por fora nem com Esc (só pelo ✕ ou pela ação): assim nada digitado se perde
-const dlgFirme=()=>dlgPreso()||['salvar','entrar','trocar'].includes(dlgModo);
+// telas com campos: enquanto nada foi digitado, Esc e clique fora fecham; depois, só o ✕ ou a ação (nada digitado se perde)
+const dlgFirme=()=>dlgPreso()||(dlgSujo&&['salvar','entrar','trocar'].includes(dlgModo));
+$('#shareBody').addEventListener('input',()=>{dlgSujo=true});
 $('#shareDlg').addEventListener('mousedown',e=>{if(e.target===e.currentTarget&&!dlgFirme())fecharDlg()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#shareDlg').hidden){e.stopPropagation();if(!dlgFirme())fecharDlg()}},true);
 const abrirAcesso=()=>{trk('online_dialogo');abrirDlg(L&&!L.erro?'acesso':L?'entrar':'salvar',L?{nome:L.nome}:{})};
