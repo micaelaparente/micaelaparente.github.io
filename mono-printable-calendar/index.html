@@ -451,68 +451,68 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 <body>
 <div class="app">
 <header class="top">
-  <a class="home" href="https://micaelaparente.github.io/" aria-label="mica, voltar para o site">mica<span class="dot"></span></a>
+  <a class="home" href="https://micaelaparente.github.io/" aria-label="mica, voltar para o site" data-en-al="mica, back to the site">mica<span class="dot"></span></a>
   <div class="crumb">
-    <span class="sl" aria-hidden="true">/</span><a class="dotL" href="https://micaelaparente.github.io/" aria-label="mica, voltar para o site" title="mica"><span class="dot" aria-hidden="true"></span></a><h1>mono calendar</h1>
-    <div class="yearSel" aria-label="Ano"><button id="yPrev" aria-label="Ano anterior">‹</button><b id="yLbl">2027</b><button id="yNext" aria-label="Próximo ano">›</button></div>
+    <span class="sl" aria-hidden="true">/</span><a class="dotL" href="https://micaelaparente.github.io/" aria-label="mica, voltar para o site" data-en-al="mica, back to the site" title="mica"><span class="dot" aria-hidden="true"></span></a><h1>mono calendar</h1>
+    <div class="yearSel" aria-label="Ano" data-en-al="Year"><button id="yPrev" aria-label="Ano anterior" data-en-al="Previous year">‹</button><b id="yLbl">2027</b><button id="yNext" aria-label="Próximo ano" data-en-al="Next year">›</button></div>
   </div>
   <div class="acct">
     <span class="status label" hidden><span id="status"></span></span>
-    <button class="btn ghost sm ico" id="resetBtn" aria-label="Recomeçar do zero" title="Recomeçar do zero"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2.4 1.8v3.4h3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="btn ghost sm ico" id="resetBtn" aria-label="Recomeçar do zero" title="Recomeçar do zero" data-en-al="Start over" data-en-ti="Start over"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2.4 1.8v3.4h3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="btn ghost sm" id="shareBtn" aria-label="Salvar online" hidden><span class="lg">Salvar online</span><span class="sh">Salvar online</span></button>
   </div>
-  <div class="tabs" role="tablist" aria-label="Ajustes">
-    <button role="tab" data-t="vis" aria-selected="false" aria-controls="drawer"><i>01</i>Estilo</button>
-    <button role="tab" data-t="lem" aria-selected="false" aria-controls="drawer"><i>02</i>Lembretes</button>
-    <button role="tab" data-t="imp" aria-selected="false" aria-controls="drawer"><i>03</i>Imprimir</button>
+  <div class="tabs" role="tablist" aria-label="Ajustes" data-en-al="Settings">
+    <button role="tab" data-t="vis" aria-selected="false" aria-controls="drawer"><i>01</i><span data-en="Style">Estilo</span></button>
+    <button role="tab" data-t="lem" aria-selected="false" aria-controls="drawer"><i>02</i><span data-en="Reminders">Lembretes</span></button>
+    <button role="tab" data-t="imp" aria-selected="false" aria-controls="drawer"><i>03</i><span data-en="Print">Imprimir</span></button>
   </div>
 </header>
 <main class="main">
-  <section class="stage" aria-label="Pré-visualização">
+  <section class="stage" aria-label="Pré-visualização" data-en-al="Preview">
     <div class="nav">
-      <button class="iconBtn" id="mPrev" aria-label="Mês anterior">‹</button>
+      <button class="iconBtn" id="mPrev" aria-label="Mês anterior" data-en-al="Previous month">‹</button>
       <button type="button" class="lbl" id="mLbl" aria-haspopup="dialog" aria-expanded="false" aria-controls="mPick"><span id="mLblM">janeiro</span><span class="ly"> <span id="mLblY">2027</span></span></button>
-      <button class="iconBtn" id="mNext" aria-label="Próximo mês">›</button>
+      <button class="iconBtn" id="mNext" aria-label="Próximo mês" data-en-al="Next month">›</button>
     </div>
     <div class="fit" id="fit" data-clarity-mask="True"><div class="strip" id="strip"></div></div>
-    <div class="mPick" id="mPick" role="dialog" aria-label="Escolher mês e ano" hidden><div class="yRow"><button type="button" class="iconBtn" id="pyPrev" aria-label="Ano anterior">‹</button><b id="pyLbl">2027</b><button type="button" class="iconBtn" id="pyNext" aria-label="Próximo ano">›</button></div><div class="mpick" id="mGrid"></div></div>
+    <div class="mPick" id="mPick" role="dialog" aria-label="Escolher mês e ano" data-en-al="Choose month and year" hidden><div class="yRow"><button type="button" class="iconBtn" id="pyPrev" aria-label="Ano anterior" data-en-al="Previous year">‹</button><b id="pyLbl">2027</b><button type="button" class="iconBtn" id="pyNext" aria-label="Próximo ano" data-en-al="Next year">›</button></div><div class="mpick" id="mGrid"></div></div>
     <div class="months" id="months"></div>
     <div class="mList" id="mList" aria-live="polite"></div>
   </section>
 
   <aside class="drawer" id="drawer" hidden aria-labelledby="dTitle">
     <div class="grab" aria-hidden="true"></div>
-    <div class="dHead"><h2 id="dTitle">estilo</h2><button class="x" id="dClose" aria-label="Fechar ajustes">✕</button></div>
+    <div class="dHead"><h2 id="dTitle">estilo</h2><button class="x" id="dClose" aria-label="Fechar ajustes" data-en-al="Close settings">✕</button></div>
     <div class="dBody">
 
     <div class="pane" id="p-vis">
-      <h3 style="margin-top:2px">Fonte do mês</h3>
-      <div class="fonts" id="fonts" role="radiogroup" aria-label="Fonte do mês"></div>
-      <label class="f">Grade</label>
+      <h3 style="margin-top:2px" data-en="Month font">Fonte do mês</h3>
+      <div class="fonts" id="fonts" role="radiogroup" aria-label="Fonte do mês" data-en-al="Month font"></div>
+      <label class="f" data-en="Grid">Grade</label>
       <div class="seg grids" id="gridSel">
-        <button data-v="full"><svg viewBox="0 0 28 18" aria-hidden="true"><rect x=".5" y=".5" width="27" height="17"/><path d="M7.5 .5v17M14 .5v17M20.5 .5v17M.5 6.5h27M.5 12h27"/></svg>Completa</button>
-        <button data-v="rows"><svg viewBox="0 0 28 18" aria-hidden="true"><path d="M0 .5h28M0 6.5h28M0 12h28M0 17.5h28"/></svg>Só linhas</button>
+        <button data-v="full"><svg viewBox="0 0 28 18" aria-hidden="true"><rect x=".5" y=".5" width="27" height="17"/><path d="M7.5 .5v17M14 .5v17M20.5 .5v17M.5 6.5h27M.5 12h27"/></svg><span data-en="Full">Completa</span></button>
+        <button data-v="rows"><svg viewBox="0 0 28 18" aria-hidden="true"><path d="M0 .5h28M0 6.5h28M0 12h28M0 17.5h28"/></svg><span data-en="Rows only">Só linhas</span></button>
       </div>
-      <label class="f">Tamanho do título</label>
-      <div class="seg" id="hSize"><button data-v="s">Pequeno</button><button data-v="m">Médio</button><button data-v="l">Grande</button></div>
-      <label class="f">Semana começa em</label>
-      <div class="seg" id="wkStart"><button data-v="0">Domingo</button><button data-v="1">Segunda</button></div>
-      <h3>Detalhes</h3>
+      <label class="f" data-en="Title size">Tamanho do título</label>
+      <div class="seg" id="hSize"><button data-v="s" data-en="Small">Pequeno</button><button data-v="m" data-en="Medium">Médio</button><button data-v="l" data-en="Large">Grande</button></div>
+      <label class="f" data-en="Week starts on">Semana começa em</label>
+      <div class="seg" id="wkStart"><button data-v="0" data-en="Sunday">Domingo</button><button data-v="1" data-en="Monday">Segunda</button></div>
+      <h3 data-en="Details">Detalhes</h3>
       <div id="opts"></div>
-      <button type="button" class="reset" id="resetM">Recomeçar do zero</button>
+      <button type="button" class="reset" id="resetM" data-en="Start over">Recomeçar do zero</button>
     </div>
 
     <div class="pane" id="p-lem">
-      <div class="vsw"><div class="seg" id="lemView"><button data-v="mine">Meus lembretes<i id="cntMine"></i></button><button data-v="new">Sugestões</button></div></div>
+      <div class="vsw"><div class="seg" id="lemView"><button data-v="mine"><span data-en="My reminders">Meus lembretes</span><i id="cntMine"></i></button><button data-v="new" data-en="Suggestions">Sugestões</button></div></div>
 
       <div id="v-mine">
-        <div class="localWarn" id="localWarn" role="status" hidden><p><b>Seus lembretes estão só neste navegador.</b> Se ele limpar os dados, eles somem. Salve online para não perder.</p><div class="btns"><button type="button" class="btn sm pri" id="lwSave">Salvar online</button><button type="button" class="link sm" id="lwLater">Agora não</button></div></div>
+        <div class="localWarn" id="localWarn" role="status" hidden><p data-en="&lt;b&gt;Your reminders are only in this browser.&lt;/b&gt; If it clears its data, they&#39;re gone. Save online so you don&#39;t lose them."><b>Seus lembretes estão só neste navegador.</b> Se ele limpar os dados, eles somem. Salve online para não perder.</p><div class="btns"><button type="button" class="btn sm pri" id="lwSave" data-en="Save online">Salvar online</button><button type="button" class="link sm" id="lwLater" data-en="Not now">Agora não</button></div></div>
         <form class="ed nw" id="addF" autocomplete="off">
-          <label class="f" for="addIn">Lembrete</label>
-          <div class="aRow"><button type="button" class="aIc" id="addIc" aria-expanded="false" aria-controls="addIcs"></button><input class="in" data-clarity-mask="True" id="addIn" maxlength="80" placeholder="Ex.: dentista 12/03" aria-describedby="addMsg"><div class="icMenu" id="addIcs" role="menu" aria-label="Ícone" hidden></div></div>
+          <label class="f" for="addIn" data-en="Reminder">Lembrete</label>
+          <div class="aRow"><button type="button" class="aIc" id="addIc" aria-expanded="false" aria-controls="addIcs"></button><input class="in" data-clarity-mask="True" id="addIn" maxlength="80" placeholder="Ex.: dentista 12/03" aria-describedby="addMsg"><div class="icMenu" id="addIcs" role="menu" aria-label="Ícone" data-en-al="Icon" hidden></div></div>
           <div class="nwMore">
-          <label class="f">Repete</label>
-          <div class="seg" id="nwRep" role="group" aria-label="Repete"></div>
+          <label class="f" data-en="Repeats">Repete</label>
+          <div class="seg" id="nwRep" role="group" aria-label="Repete" data-en-al="Repeats"></div>
           <div id="nwWhen"></div>
           <p class="nwPrev" id="nwPrev" aria-live="polite" hidden></p>
           <p class="msg err" id="addMsg" role="status" hidden></p>
@@ -520,7 +520,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
           </div>
         </form>
         <div id="dayBar" hidden></div>
-        <label class="tg holTg"><span>Mostrar feriados</span><input type="checkbox" id="holTg"></label>
+        <label class="tg holTg"><span data-en="Show holidays">Mostrar feriados</span><input type="checkbox" id="holTg"></label>
         <ul class="todo" id="items" data-clarity-mask="True"></ul>
       </div>
 
@@ -531,20 +531,20 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
     </div>
 
     <div class="pane" id="p-imp">
-      <h3 style="margin-top:2px">Quais meses</h3>
-      <div class="seg" id="prWhich"><button data-v="cur" id="prCur">Janeiro</button><button data-v="all">Ano todo</button><button data-v="pick">Escolher</button></div>
+      <h3 style="margin-top:2px" data-en="Which months">Quais meses</h3>
+      <div class="seg" id="prWhich"><button data-v="cur" id="prCur">Janeiro</button><button data-v="all" data-en="Whole year">Ano todo</button><button data-v="pick" data-en="Pick">Escolher</button></div>
       <div class="mpick" id="prPick" hidden></div>
-      <button class="btn pri wide" id="prGo">Imprimir ou salvar PDF</button>
-      <p class="note" style="margin-top:12px">Na janela que abrir, escolha a impressora ou "Salvar como PDF". A4 paisagem, margens "nenhuma", escala 100%.</p>
+      <button class="btn pri wide" id="prGo" data-en="Print or save PDF">Imprimir ou salvar PDF</button>
+      <p class="note" style="margin-top:12px" data-en="In the window that opens, choose your printer or &quot;Save as PDF&quot;. A4 landscape, margins &quot;none&quot;, scale 100%.">Na janela que abrir, escolha a impressora ou "Salvar como PDF". A4 paisagem, margens "nenhuma", escala 100%.</p>
     </div>
     </div>
   </aside>
 </main>
 </div>
-<div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="toastBtn" hidden>Desfazer</button></div>
+<div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="toastBtn" hidden data-en="Undo">Desfazer</button></div>
 <div id="printRoot" aria-hidden="true" data-clarity-mask="True"></div>
 <div class="ov" id="shareDlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="shareH">
-  <div class="dlgH"><h2 id="shareH">compartilhar</h2><button class="x" id="dlgX" aria-label="Fechar">✕</button></div>
+  <div class="dlgH"><h2 id="shareH">compartilhar</h2><button class="x" id="dlgX" aria-label="Fechar" data-en-al="Close">✕</button></div>
   <div id="shareBody"></div>
 </div></div>
 <div class="ov" id="locDlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="locH">
@@ -559,13 +559,33 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-const DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-const DL=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+/* ---------- idioma: pt ou en, escolhido pelo navegador (sem seletor) ----------
+   Português se: algum idioma do navegador é português; ou o fuso é do Brasil (brasileiro com navegador em inglês);
+   ou este aparelho já tinha calendário (quem usava antes do inglês continua igual). O resto: inglês.
+   Texto novo: tx('em português','in English') no próprio lugar. No HTML: data-en (conteúdo) e data-en-al / data-en-ti (aria-label / title). */
+const LANG=(()=>{const ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'pt'];if(ls.some(l=>/^pt\b/i.test(l)))return'pt';
+ let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ if(/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Araguaina|Santarem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Eirunepe|Noronha)$/.test(tz)||/^Brazil\//.test(tz))return'pt';
+ try{if(localStorage.getItem('meu-calendario-v1')||localStorage.getItem('meu-calendario-link'))return'pt'}catch(e){}return'en'})();
+const EN=LANG==='en',tx=(pt,en)=>EN?en:pt;
+// em inglês, dia e mês na ordem do navegador: en-US escreve 03/12 para 12 de março; en-GB, en-CA e o resto, 12/03
+const MD=EN&&(()=>{try{return new Intl.DateTimeFormat(navigator.language,{month:'2-digit',day:'2-digit'}).formatToParts(new Date(2027,2,12))[0].type==='month'}catch(e){return false}})();
+const MES=tx(['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],['January','February','March','April','May','June','July','August','September','October','November','December']);
+const DS=tx(['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],['Sun','Mon','Tue','Wed','Thu','Fri','Sat']);
+const DL=tx(['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']);
+// no meio da frase: em português o mês vai em minúscula, em inglês não
+const mesL=m=>EN?MES[m]:MES[m].toLowerCase();
+// "Toda terça" vira "toda terça" no meio da frase; em inglês só "Every", o nome do dia fica com maiúscula
+const lc1=x=>EN&&!x.startsWith('Every')?x:x.charAt(0).toLowerCase()+x.slice(1);
+const ord=n=>n+(n%100>10&&n%100<14?'th':({1:'st',2:'nd',3:'rd'})[n%10]||'th');
 const KEY='meu-calendario-v1';
 const dim=(y,m)=>new Date(y,m+1,0).getDate();
 const uid=()=>Math.random().toString(36).slice(2,10);
 const pad=n=>String(n).padStart(2,'0');
+const ddmm=(m,d)=>MD?`${pad(m+1)}/${pad(d)}`:`${pad(d)}/${pad(m+1)}`;
+if(EN){document.documentElement.lang='en';$$('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);
+ [['al','aria-label'],['ti','title']].forEach(([k,a])=>$$(`[data-en-${k}]`).forEach(e=>e.setAttribute(a,e.getAttribute('data-en-'+k))));
+ const md=$('meta[name=description]');if(md)md.content='Yearly calendar to print in black and white: one A4 landscape sheet per month, with holidays and reminders.'}
 
 /* ---------- métricas (Microsoft Clarity) ----------
    trk(nome) = evento (funil, filtros); tags = retrato do estado atual da sessão (estilo, quantos lembretes…).
@@ -578,7 +598,7 @@ let tagT;function tagState(){clearTimeout(tagT);tagT=setTimeout(()=>{const it=S.
  ctag('opcoes',Object.keys(S.opts).filter(k=>k!=='grid'&&S.opts[k]));ctag('ano',S.year);
  ctag('lembretes',faixa(it.length));ctag('lembretes_n',it.length);ctag('aniversarios',faixa(c('aniv')));ctag('tarefas',faixa(c('tarefa')));ctag('eventos',faixa(c('evento')));ctag('feriados_locais',faixa(c('feriado')));
  ctag('repeticoes',[...new Set(it.map(i=>i.r))]);ctag('sugestoes_usadas',it.filter(i=>i.sk&&!i.sk.startsWith('loc:')).map(i=>i.sk));
- ctag('icones',[...new Set(it.map(icOf))]);ctag('local',S.loc?S.loc.uf:'nenhum');ctag('online',L?'sim':'nao')},800)}
+ ctag('icones',[...new Set(it.map(icOf))]);ctag('local',S.loc?S.loc.uf:'nenhum');ctag('online',L?'sim':'nao');ctag('idioma',LANG)},800)}
 
 // Fonte do cabeçalho e dos números e grade: ajustes independentes. Geist Pixel vem embutida (é a do site); as demais do Google Fonts.
 const FONTS={pixel:'Geist Pixel',geist:'Geist',mono:'Geist Mono',inter:'Inter',archivo:'Archivo',wide:'Archivo Expanded',grotesk:'Space Grotesk',iserif:'Instrument Serif'};
@@ -602,7 +622,9 @@ function fix(j){const o=structuredClone(DEF);Object.assign(o,j);o.opts=Object.as
 
 /* ---------- holidays ---------- */
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+// em inglês, sem país escolhido: só os feriados que quase todo lugar tem
 function holidays(y){const H={},add=(dt,n)=>{H[dt.getMonth()+'-'+dt.getDate()]=n},fx=(m,d,n)=>add(new Date(y,m,d),n),e=easter(y),rel=(o,n)=>{const d=new Date(e);d.setDate(d.getDate()+o);add(d,n)};
+if(EN){fx(0,1,"New Year's Day");rel(0,'Easter');fx(11,25,'Christmas');return H}
 fx(0,1,'Confraternização');rel(-48,'Carnaval');rel(-47,'Carnaval');rel(-2,'Sexta-feira Santa');rel(0,'Páscoa');fx(3,21,'Tiradentes');fx(4,1,'Dia do Trabalho');rel(60,'Corpus Christi');fx(8,7,'Independência');fx(9,12,'N. Sra. Aparecida');fx(10,2,'Finados');fx(10,15,'Proclamação da República');fx(10,20,'Consciência Negra');fx(11,25,'Natal');return H}
 function nthWd(y,m,wd,n){const f=new Date(y,m,1).getDay();return 1+((wd-f+7)%7)+7*(n-1)}
 
@@ -618,15 +640,15 @@ function occurs(it,y,m,d,wd){const D=dim(y,m);switch(it.r){
  case'nth':return it.m===m&&nthWd(y,m,it.wd,it.nth)===d;
  case'easter':{const e=easter(y);e.setDate(e.getDate()+it.o);return e.getMonth()===m&&e.getDate()===d}}return false}
 // "Toda terça e quinta", "Todo sábado"
-function wdText(ws){const n=ws.map(w=>DL[w].toLowerCase());if(ws.length===7)return'Todo dia';if(ws.length>2&&ws.at(-1)-ws[0]===ws.length-1)return`De ${n[0]} a ${n.at(-1)}`;return(ws[0]===0||ws[0]===6?'Todo ':'Toda ')+(n.length>1?n.slice(0,-1).join(', ')+' e '+n.at(-1):n[0])}
-function ruleText(it){if(it.d===0)return it.r==='once'?`Nota de ${MES[it.m].toLowerCase()} de ${it.y}`:it.r==='yearly'?`Nota de ${MES[it.m].toLowerCase()}, todo ano`:'Nota, todo mês';switch(it.r){
- case'once':return`${pad(it.d)}/${pad(it.m+1)}/${it.y}`;
- case'yearly':return`Todo ano em ${pad(it.d)}/${pad(it.m+1)}`+(it.age&&it.by?` · ${it.sk==='nosso'?'desde':'nasceu em'} ${it.by}`:'');
- case'monthly':return`Todo dia ${it.d}`;
+function wdText(ws){const n=ws.map(w=>EN?DL[w]:DL[w].toLowerCase()),and=tx(' e ',' and ');if(ws.length===7)return tx('Todo dia','Every day');if(ws.length>2&&ws.at(-1)-ws[0]===ws.length-1)return tx(`De ${n[0]} a ${n.at(-1)}`,`${n[0]} to ${n.at(-1)}`);return(EN?'Every ':ws[0]===0||ws[0]===6?'Todo ':'Toda ')+(n.length>1?n.slice(0,-1).join(', ')+and+n.at(-1):n[0])}
+function ruleText(it){if(it.d===0)return it.r==='once'?tx(`Nota de ${mesL(it.m)} de ${it.y}`,`Note for ${MES[it.m]} ${it.y}`):it.r==='yearly'?tx(`Nota de ${mesL(it.m)}, todo ano`,`Note for ${MES[it.m]}, yearly`):tx('Nota, todo mês','Note, monthly');switch(it.r){
+ case'once':return`${ddmm(it.m,it.d)}/${it.y}`;
+ case'yearly':return tx('Todo ano em ','Every year on ')+ddmm(it.m,it.d)+(it.age&&it.by?` · ${it.sk==='nosso'?tx('desde','since'):tx('nasceu em','born in')} ${it.by}`:'');
+ case'monthly':return tx(`Todo dia ${it.d}`,`Monthly on the ${ord(it.d)}`);
  case'weekly':return wdText(it.wds||[it.wd]);
- case'everyN':return`A cada ${it.n} meses, dia ${it.d}, a partir de ${MES[it.m].toLowerCase()}`;
- case'easter':return'Data móvel (ligada à Páscoa)';
- case'nth':return`${it.nth}º ${DL[it.wd].toLowerCase()} de ${MES[it.m].toLowerCase()}`;}return''}
+ case'everyN':return tx(`A cada ${it.n} meses, dia ${it.d}, a partir de ${mesL(it.m)}`,`Every ${it.n} months on the ${ord(it.d)}, starting ${MES[it.m]}`);
+ case'easter':return tx('Data móvel (ligada à Páscoa)','Moving date (tied to Easter)');
+ case'nth':return tx(`${it.nth}º ${DL[it.wd].toLowerCase()} de ${mesL(it.m)}`,`${ord(it.nth)} ${DL[it.wd]} of ${MES[it.m]}`);}return''}
 
 /* ---------- suggestions ----------
    Um pacote por região: uma lista curta e certeira (as datas da tabela de referência), mais os feriados locais.
@@ -646,8 +668,15 @@ const SUGS={
    {k:'ir',title:'Imposto de Renda',ic:'cb',kind:'tarefa',r:'yearly',m:3,d:0},
    {k:'carro',title:'Revisão do carro',ic:'car',kind:'tarefa',r:'yearly',m:5,d:0},
    {k:'lic',title:'Licenciamento',ic:'car',kind:'tarefa',r:'yearly',m:6,d:0},
-   {k:'segcarro',title:'Seguro do carro',ic:'car',kind:'tarefa',r:'yearly',m:7,d:0}]}]}};
-function sugPack(){return SUGS[(S.loc&&S.loc.country)||'BR']||SUGS.BR}
+   {k:'segcarro',title:'Seguro do carro',ic:'car',kind:'tarefa',r:'yearly',m:7,d:0}]}]},
+ // inglês, sem país: só o que vale em quase todo lugar. Mesmos k do Brasil, para a mesma sugestão não aparecer duas vezes
+ EN:{name:'',secs:[
+  {id:'notas',name:'Notes for the month',items:[
+   {k:'petvac',title:'Pet vaccine',ic:'pet',kind:'tarefa',r:'yearly',m:2,d:0},
+   {k:'ir',title:'Tax return',ic:'cb',kind:'tarefa',r:'yearly',m:3,d:0},
+   {k:'carro',title:'Car service',ic:'car',kind:'tarefa',r:'yearly',m:5,d:0},
+   {k:'segcarro',title:'Car insurance',ic:'car',kind:'tarefa',r:'yearly',m:7,d:0}]}]}};
+function sugPack(){return EN?SUGS.EN:SUGS[(S.loc&&S.loc.country)||'BR']||SUGS.BR}
 
 /* ---------- month model ---------- */
 function monthDays(y,m){
@@ -669,7 +698,7 @@ const ICO=Object.fromEntries(Object.entries(PX).map(([k,rows])=>{let d='';rows.f
  return[k,`<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`]}));
 // a celebração é a exceção: estrela cheia de pontas arredondadas (contorno da mesma cor com junção redonda), legível a 9px impressa
 ICO.cake='<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M4 1.2L4.97 3.02L7 3.38L5.57 4.86L5.85 6.9L4 6L2.15 6.9L2.43 4.86L1 3.38L3.03 3.02Z" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
-const ICN={cb:'Tarefa',dt:'Evento',cake:'Aniversário ou celebração',pet:'Pet',car:'Carro',home:'Casa',none:'Sem ícone',hol:'Feriado'};
+const ICN=tx({cb:'Tarefa',dt:'Evento',cake:'Aniversário ou celebração',pet:'Pet',car:'Carro',home:'Casa',none:'Sem ícone',hol:'Feriado'},{cb:'Task',dt:'Event',cake:'Birthday or celebration',pet:'Pet',car:'Car',home:'Home',none:'No icon',hol:'Holiday'});
 const PICK=['cb','dt','cake','pet','car','home','none'];// opções do seletor (feriado não tem ícone: vira rótulo no topo do dia)
 const KIC={tarefa:'cb',evento:'dt',aniv:'cake'};
 function icOf(it){if(it.kind==='feriado')return'hol';if(ICO[it.ic]||it.ic==='none')return it.ic;const s=it.sk&&sugByK(it.sk);return s&&ICO[s.ic]?s.ic:KIC[it.kind]||'cb'}
@@ -687,9 +716,9 @@ function sheetHTML(y,m){
   if(di<0||di>=D){const n=di<0?pD+di+1:di-D+1;g+=`<div class="c out${wk}"><div class="n"><span>${n}</span></div></div>`;continue}
   const x=days[di],its=x.its,show=its.slice(0,its.length>maxIt?maxIt-1:maxIt);
   g+=`<div class="c${wk}${x.hol?' hol':''}" data-d="${y}-${pad(m+1)}-${pad(x.d)}"><div class="n"><span>${x.d}</span>${x.hol?`<span class="hl">${esc(x.hol)}</span>`:''}</div>`+
-   (its.length?`<div class="its">${show.map(i=>itemHTML(i,y)).join('')}${its.length>show.length?`<div class="it more">+${its.length-show.length} mais</div>`:''}</div>`:'')+lines+'</div>'}
+   (its.length?`<div class="its">${show.map(i=>itemHTML(i,y)).join('')}${its.length>show.length?`<div class="it more">+${its.length-show.length} ${tx('mais','more')}</div>`:''}</div>`:'')+lines+'</div>'}
  return`<div class="${cls}"><header class="hd"><div class="nm">${MES[m]}</div><div class="yr">${y}</div></header>`+
-  `<div class="body${o.notes?' hasNotes':''}"><div class="cal" style="grid-template-rows:26px repeat(${R},minmax(0,1fr))">${g}</div>${o.notes?`<aside class="notes"><b>Notas</b><div class="lines">${nts.map(i=>{const k=icOf(i);return`<i class="nt">${k==='none'?'':ICO[k]||ICO.cb}<span>${esc(i.title)}</span></i>`}).join('')+'<i></i>'.repeat(Math.max(0,26-nts.length))}</div></aside>`:''}</div></div>`}
+  `<div class="body${o.notes?' hasNotes':''}"><div class="cal" style="grid-template-rows:26px repeat(${R},minmax(0,1fr))">${g}</div>${o.notes?`<aside class="notes"><b>${tx('Notas','Notes')}</b><div class="lines">${nts.map(i=>{const k=icOf(i);return`<i class="nt">${k==='none'?'':ICO[k]||ICO.cb}<span>${esc(i.title)}</span></i>`}).join('')+'<i></i>'.repeat(Math.max(0,26-nts.length))}</div></aside>`:''}</div></div>`}
 
 /* ---------- preview ---------- */
 const strip=$('#strip');let cur=Math.max(0,new Date().getFullYear()===S.year?new Date().getMonth():0);
@@ -699,10 +728,10 @@ function renderNow(){$$('.scaler').forEach((el,m)=>el.innerHTML=sheetHTML(S.year
 function scale(){const f=$('#fit'),sc=Math.max(.05,Math.min(f.clientWidth/1123,f.clientHeight/794)),w=Math.floor(1123*sc);strip.style.width=w+'px';strip.style.height=Math.floor(794*sc)+'px';strip.style.setProperty('--s',w/1123)}
 const ro=new ResizeObserver(()=>{scale();goto(cur,'auto')});ro.observe($('#fit'));
 // dias do mês mostrado: um entra no Tab (o escolhido, ou o dia 1); setas andam, Enter ou espaço abre
-function rove(){$$('.slot .c[data-d]').forEach(c=>{c.tabIndex=-1;if(!c.hasAttribute('role')){const [y,m,d]=c.dataset.d.split('-').map(Number);c.setAttribute('role','button');c.setAttribute('aria-label',`${d} de ${MES[m-1].toLowerCase()}`)}});
+function rove(){$$('.slot .c[data-d]').forEach(c=>{c.tabIndex=-1;if(!c.hasAttribute('role')){const [y,m,d]=c.dataset.d.split('-').map(Number);c.setAttribute('role','button');c.setAttribute('aria-label',tx(`${d} de ${mesL(m-1)}`,`${MES[m-1]} ${d}`))}});
  const sl=$(`.slot[data-m="${cur}"]`);if(!sl)return;const t=sl.querySelector('.c.sel')||sl.querySelector('.c[data-d]');if(t)t.tabIndex=0}
 function markSel(){$$('.slot .c.sel').forEach(c=>c.classList.remove('sel'));if(dayD&&dayD.d){const c=strip.querySelector(`.c[data-d="${dayD.y}-${pad(dayD.m+1)}-${pad(dayD.d)}"]`);if(c)c.classList.add('sel')}rove()}
-function setCur(m,scroll){cur=m;$('#mLblM').textContent=MES[m].toLowerCase();$('#mLblY').textContent=S.year;renderMonthList();if(typeof dayD!=='undefined')markSel();$$('#months button').forEach((b,i)=>b.setAttribute('aria-current',i===m));$('#prCur').textContent=MES[m];if(scroll)goto(m,'smooth')}
+function setCur(m,scroll){cur=m;$('#mLblM').textContent=mesL(m);$('#mLblY').textContent=S.year;renderMonthList();if(typeof dayD!=='undefined')markSel();$$('#months button').forEach((b,i)=>b.setAttribute('aria-current',i===m));$('#prCur').textContent=MES[m];if(scroll)goto(m,'smooth')}
 function goto(m,b){strip.scrollTo({left:m*strip.clientWidth,behavior:b})}
 let st;strip.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{if(!strip.clientWidth)return;/* folha escondida (teclado, tela baixa): sem largura não há mês */const m=Math.round(strip.scrollLeft/strip.clientWidth);if(m!==cur)setCur(m,false)},60)});
 // as setas passam de dezembro para janeiro do ano seguinte (e de volta), já que o ano aparece junto do mês
@@ -726,11 +755,11 @@ function renderMonthList(){const box=$('#mList');if(!box)return;const y=S.year,m
  for(const i of S.items)if(!seen.has(i.id)&&noteIn(i,y,m))seen.set(i.id,{i,d:0});
  const rows=[...seen.values()];for(const [k,n] of Object.entries(holidays(y))){const [hm,hd]=k.split('-').map(Number);if(hm===m)rows.push({i:{id:'nat-'+k,title:n},d:hd,nat:true})}
  rows.sort((a,b)=>(a.d||99)-(b.d||99)||a.i.title.localeCompare(b.i.title));
- const dc=x=>x.d===0?'nota':x.i.r==='weekly'?'sem':ddmm(m,x.d);
+ const dc=x=>x.d===0?tx('nota','note'):x.i.r==='weekly'?tx('sem','wk'):ddmm(m,x.d);
  const li=x=>{if(x.nat)return`<li class="nat"><div class="rowH"><span class="dc">${dc(x)}</span><span class="ic">${ICO.dt}</span><span class="t"><span class="tt">${esc(x.i.title)}</span></span></div></li>`;
-  const ic=icOf(x.i),sub=x.i.r==='weekly'?subOf(x.i):'',tt=`<span class="tt">${x.i.title?esc(x.i.title):'<em>Sem título</em>'}</span>${sub?`<small>${sub}</small>`:''}`;
+  const ic=icOf(x.i),sub=x.i.r==='weekly'?subOf(x.i):'',tt=`<span class="tt">${x.i.title?esc(x.i.title):`<em>${tx('Sem título','Untitled')}</em>`}</span>${sub?`<small>${sub}</small>`:''}`;
   return`<li><div class="rowH"><span class="dc">${dc(x)}</span><span class="ic">${ic==='none'?'':ic==='hol'?ICO.dt:icSvg(ic)}</span>${ro?`<span class="t">${tt}</span>`:`<button class="t" data-go="${x.i.id}">${tt}</button>`}</div></li>`};
- box.innerHTML=`<h3>Em ${MES[m].toLowerCase()}</h3><ul class="todo">${rows.map(li).join('')||`<li class="empty">Nada ainda.${ro?'':' Toque num dia da folha para adicionar.'}</li>`}</ul>`}
+ box.innerHTML=`<h3>${tx('Em '+mesL(m),'In '+MES[m])}</h3><ul class="todo">${rows.map(li).join('')||`<li class="empty">${tx('Nada ainda.','Nothing yet.')}${ro?'':tx(' Toque num dia da folha para adicionar.',' Tap a day on the sheet to add one.')}</li>`}</ul>`}
 $('#mList').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;trk('lista_mes_abriu');tab('lem');openItem(b.dataset.go,false)};
 $('#months').onclick=e=>{const b=e.target.closest('button');if(b)setCur(+b.dataset.m,true)};
 strip.addEventListener('keydown',e=>{const c=e.target.closest('.c[data-d]');if(!c)return;
@@ -753,7 +782,7 @@ strip.addEventListener('click',e=>{if(document.body.classList.contains('ro'))ret
 $('#dayBar').onclick=e=>{if(e.target.closest('[data-dv=all]')){closeEd(false);setView('mine');nwReset();addMsg.hidden=true;nwRender();renderItems();$('.dBody').scrollTop=0}};
 
 /* ---------- tabs ---------- */
-const TT={vis:'estilo',lem:'lembretes',imp:'imprimir'};const drawer=$('#drawer');
+const TT=tx({vis:'estilo',lem:'lembretes',imp:'imprimir'},{vis:'style',lem:'reminders',imp:'print'});const drawer=$('#drawer');
 function tab(t){$('#addF').classList.remove('open');const had=dayD;dayD=null;nwDay=null;if(had)renderItems();$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));$('#dTitle').textContent=TT[t];drawer.hidden=false;$('.app').classList.add('dOpen')}
 function closeDrawer(){drawer.hidden=true;$('.app').classList.remove('dOpen');$$('.tabs button').forEach(b=>b.setAttribute('aria-selected','false'))}
 $('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!drawer.hidden&&b.getAttribute('aria-selected')==='true')closeDrawer();else{tab(b.dataset.t);$('.dBody').scrollTop=0;trk('aba_'+b.dataset.t)}};
@@ -775,10 +804,10 @@ $('#resetM').onclick=()=>$('#resetBtn').click();
 [$('.top'),$('.stage')].forEach(el=>el.addEventListener('click',e=>{if(narrow.matches&&!drawer.hidden&&!e.target.closest('button,a,.strip'))closeDrawer()}));
 
 /* ---------- visual ---------- */
-const OPTS=[['shHol','Sombrear feriados'],['shWk','Sombrear fins de semana'],['lines','Linhas para escrever'],['out','Mostrar dias de outros meses'],['notes','Coluna de notas']];
+const OPTS=[['shHol',tx('Sombrear feriados','Shade holidays')],['shWk',tx('Sombrear fins de semana','Shade weekends')],['lines',tx('Linhas para escrever','Writing lines')],['out',tx('Mostrar dias de outros meses','Show days from other months')],['notes',tx('Coluna de notas','Notes column')]];
 function renderVis(){$$('#fonts .fo').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.font));$$('#wkStart button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.wk));$$('#hSize button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.hs||'m')));$$('#gridSel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.opts.grid||'full')));
  $('#opts').innerHTML=OPTS.map(([k,l])=>`<label class="tg"><span>${l}</span><input type="checkbox" data-o="${k}" ${S.opts[k]?'checked':''}></label>`).join('')}
-$('#fonts').innerHTML=Object.entries(FONTS).map(([k,n])=>`<button class="fo f-${k}" data-f="${k}" role="radio"><span class="smp">Janeiro</span><small>${n}</small></button>`).join('');
+$('#fonts').innerHTML=Object.entries(FONTS).map(([k,n])=>`<button class="fo f-${k}" data-f="${k}" role="radio"><span class="smp">${MES[0]}</span><small>${n}</small></button>`).join('');
 $('#fonts').onclick=e=>{const b=e.target.closest('.fo');if(!b)return;S.font=b.dataset.f;trk('estilo_fonte');trk('fonte_'+S.font);save();renderVis();render()};
 $('#wkStart').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.wk=+b.dataset.v;trk('estilo_semana_'+(S.wk?'segunda':'domingo'));save();renderVis();render()};
 $('#hSize').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.hs=b.dataset.v;trk('estilo_titulo_'+S.hs);save();renderVis();render()};
@@ -815,7 +844,7 @@ SC:['Santa Catarina',[],{'Florianópolis':['23/03 Aniversário de Florianópolis
 SP:['São Paulo',['09/07 Revolução de 1932'],{'São Paulo':['25/01 Aniversário de São Paulo'],'Campinas':['08/12 N. Sra. da Conceição'],'Guarulhos':['08/12 Aniversário de Guarulhos'],'São Bernardo do Campo':['20/08 Aniversário de SBC'],'Santo André':['08/04 Aniversário de Santo André'],'Osasco':['19/02 Emancipação de Osasco','13/06 Santo Antônio'],'Sorocaba':['15/08 Aniversário de Sorocaba'],'Ribeirão Preto':['20/01 São Sebastião','19/06 Aniversário de Ribeirão'],'São José dos Campos':['19/03 São José','27/07 Aniversário de SJC'],'São José do Rio Preto':['19/03 São José','08/12 N. Sra. da Conceição']}],
 SE:['Sergipe',['08/07 Independência de Sergipe'],{'Aracaju':['17/03 Aniversário de Aracaju','24/06 São João','08/12 N. Sra. da Conceição']}],
 TO:['Tocantins',['05/10 Criação do Tocantins','08/09 N. Sra. da Natividade'],{'Palmas':['19/03 São José','20/05 Aniversário de Palmas']}]};
-function locSugs(){const l=S.loc;if(!l||!LOC[l.uf])return[];const [un,st,cs]=LOC[l.uf];const out=[];
+function locSugs(){const l=S.loc;if(EN||!l||!LOC[l.uf])return[];const [un,st,cs]=LOC[l.uf];const out=[];
  const mk=(str,scope)=>{const m=str.match(/^(?:(\d\d)\/(\d\d)|E([+-]\d+)) (.+)$/);if(!m)return;const it={k:`loc:${l.uf}:${scope}:${m[4]}`,g:'loc',title:m[4],kind:'feriado',fixed:1};if(m[3]!=null)Object.assign(it,{r:'easter',o:+m[3]});else Object.assign(it,{r:'yearly',d:+m[1],m:+m[2]-1});out.push(it)};
  st.forEach(x=>mk(x,'uf'));(cs[l.city]||[]).forEach(x=>mk(x,'c'));return out}
 function locName(){const l=S.loc;if(!l||!LOC[l.uf])return'';return(l.city&&l.city!=='—'?l.city+' · ':'')+l.uf}
@@ -830,7 +859,7 @@ $('#locOk').onclick=()=>{const uf=$('#ufSel').value;if(!uf){$('#ufSel').focus();
  if(n)requestAnimationFrame(()=>{const h=$('#sugs h4[data-sec="loc"]');if(h)h.scrollIntoView({block:'start',behavior:'smooth'})});
  toast(n?`${n} feriados da cidade nas sugestões`:'Essa cidade não tem feriados além dos nacionais')};
 $('#locBtn').onclick=openLoc;
-function renderLoc(){const p=sugPack(),l=locName();$('#locTxt').textContent=p.name+(l?' · '+l:'');$('#locBtn').textContent=S.loc?'trocar':'escolher cidade (opcional)'}
+function renderLoc(){$('.locLine').style.display=EN?'none':'';if(EN)return;const p=sugPack(),l=locName();$('#locTxt').textContent=p.name+(l?' · '+l:'');$('#locBtn').textContent=S.loc?'trocar':'escolher cidade (opcional)'}
 
 /* ---------- to-do list ---------- */
 /* ---------- meus lembretes: lista + editor na própria linha ---------- */
@@ -840,39 +869,40 @@ function firstOcc(it){if(it.r==='once')return it.y!=null?{y:it.y,m:it.m,d:it.d}:
  const y=S.year;for(let m=0;m<12;m++){const D=dim(y,m);for(let d=1;d<=D;d++)if(occurs(it,y,m,d,new Date(y,m,d).getDay()))return{y,m,d}}
  if(it.r==='everyN'&&it.y>y)return{y:it.y,m:it.m,d:Math.min(it.d,dim(it.y,it.m))};return null}
 // Repete, numa linha só (adicionar e editor)
-const NWR={once:'Nenhuma',yearly:'Todo ano',monthly:'Todo mês',weekly:'Toda semana'};
-const RN={once:'Uma vez',yearly:'Todo ano',monthly:'Todo mês',weekly:'Toda semana',everyN:'A cada alguns meses'};
+const NWR=tx({once:'Nenhuma',yearly:'Todo ano',monthly:'Todo mês',weekly:'Toda semana'},{once:'Never',yearly:'Yearly',monthly:'Monthly',weekly:'Weekly'});
 const OPT=(n,v,l)=>`<option value="${v}"${n===v?' selected':''}>${l}</option>`;
 const DAYS=n=>Array.from({length:31},(_,k)=>OPT(n,k+1,k+1)).join('');
-const DAYS0=n=>OPT(n,0,'Sem dia (nota)')+DAYS(n);// nota do mês
+const DAYS0=n=>OPT(n,0,tx('Sem dia (nota)','No day (note)'))+DAYS(n);// nota do mês
 const MOS=n=>MES.map((x,k)=>OPT(n,k,x)).join('');
-const ddmm=(m,d)=>`${pad(d)}/${pad(m+1)}`;
 // coluna da data, igual para lembretes, feriados e sugestões: dd/mm, ou "sem" / "mês" para o que repete toda semana ou todo mês
-function dcOf(x){if(x.d===0)return x.r==='monthly'?'mês':MES[x.m].slice(0,3).toLowerCase();if(x.r==='weekly')return'sem';if(x.r==='monthly')return'mês';const fo=firstOcc(x);return fo?ddmm(fo.m,fo.d):'—'}
+function dcOf(x){const mo=tx('mês','mo');if(x.d===0)return x.r==='monthly'?mo:mesL(x.m).slice(0,3);if(x.r==='weekly')return tx('sem','wk');if(x.r==='monthly')return mo;const fo=firstOcc(x);return fo?ddmm(fo.m,fo.d):'—'}
 // detalhe curto ao lado do título, só quando a data sozinha não diz tudo
-function subOf(x){if(x.kind==='feriado')return'';if(x.d===0)return x.r==='yearly'?'nota · todo ano':x.r==='monthly'?'nota · todo mês':x.y!==S.year?`nota · só em ${x.y}`:'nota';switch(x.r){case'weekly':return wdText(x.wds||[x.wd]).toLowerCase();case'monthly':return`todo dia ${x.d}`;case'everyN':return`a cada ${x.n} meses`;
- case'once':return x.y!==S.year?`só em ${x.y}`:'uma vez';case'nth':case'easter':return'data móvel'}return x.kind==='aniv'&&x.age&&x.by&&S.year>x.by?`faz ${S.year-x.by}`:''}
+function subOf(x){if(x.kind==='feriado')return'';if(x.d===0)return x.r==='yearly'?tx('nota · todo ano','note · yearly'):x.r==='monthly'?tx('nota · todo mês','note · monthly'):x.y!==S.year?tx(`nota · só em ${x.y}`,`note · ${x.y} only`):tx('nota','note');switch(x.r){case'weekly':return lc1(wdText(x.wds||[x.wd]));case'monthly':return tx(`todo dia ${x.d}`,`monthly, the ${ord(x.d)}`);case'everyN':return tx(`a cada ${x.n} meses`,`every ${x.n} months`);
+ case'once':return x.y!==S.year?tx(`só em ${x.y}`,`${x.y} only`):tx('uma vez','once');case'nth':case'easter':return tx('data móvel','moving date')}return x.kind==='aniv'&&x.age&&x.by&&S.year>x.by?tx(`faz ${S.year-x.by}`,`turns ${S.year-x.by}`):''}
 function rowHead(i){const ic=icOf(i),sub=subOf(i);
- return`<div class="rowH"><span class="dc">${dcOf(i)}</span><span class="ic" title="${ICN[ic]||''}">${ic==='none'?'':ic==='hol'?ICO.dt:icSvg(ic)}</span><button class="t" data-ed="${i.id}" aria-expanded="${openId===i.id}"><span class="tt">${i.title?esc(i.title):'<em>Sem título</em>'}</span>${sub?`<small>${sub}</small>`:''}</button></div>`}
+ return`<div class="rowH"><span class="dc">${dcOf(i)}</span><span class="ic" title="${ICN[ic]||''}">${ic==='none'?'':ic==='hol'?ICO.dt:icSvg(ic)}</span><button class="t" data-ed="${i.id}" aria-expanded="${openId===i.id}"><span class="tt">${i.title?esc(i.title):`<em>${tx('Sem título','Untitled')}</em>`}</span>${sub?`<small>${sub}</small>`:''}</button></div>`}
+const L_DIA=tx('Dia','Day'),L_MES=tx('Mês','Month'),L_DMES=tx('Dia do mês','Day of the month'),L_DSEM=tx('Dias da semana <em>toque em quantos quiser</em>','Days of the week <em>tap as many as you like</em>');
+// dia e mês lado a lado, na ordem de escrever a data
+const dmRow=(dia,mes)=>`<div class="row">${MD?`<div><label class="f">${L_MES}</label>${mes}</div><div><label class="f">${L_DIA}</label>${dia}</div>`:`<div><label class="f">${L_DIA}</label>${dia}</div><div><label class="f">${L_MES}</label>${mes}</div>`}</div>`;
 function whenHTML(it){switch(it.r){
- case'once':return`<div class="row"><div><label class="f">Dia</label><select class="in" data-f="d">${DAYS0(it.d)}</select></div><div><label class="f">Mês</label><select class="in" data-f="m">${MOS(it.m)}</select></div></div>`;
- case'yearly':return`<div class="row"><div><label class="f">Dia</label><select class="in" data-f="d">${DAYS0(it.d)}</select></div><div><label class="f">Mês</label><select class="in" data-f="m">${MOS(it.m)}</select></div></div>`;
- case'monthly':return`<label class="f">Dia do mês</label><select class="in" data-f="d">${DAYS0(it.d)}</select>`;
- case'weekly':return`<label class="f">Dias da semana <em>toque em quantos quiser</em></label><div class="seg wds">${DS.map((n,k)=>`<button type="button" data-wd="${k}" aria-pressed="${(it.wds||[it.wd]).includes(k)}">${n}</button>`).join('')}</div>`;
- case'everyN':{const ns=[...new Set([2,3,4,6,it.n])].sort((a,b)=>a-b);return`<label class="f">Repetir a cada</label><select class="in" data-f="n">${ns.map(n=>OPT(it.n,n,n+' meses')).join('')}</select>`+
-  `<div class="row"><div><label class="f">Primeira vez: dia</label><select class="in" data-f="d">${DAYS(it.d)}</select></div><div><label class="f">Mês</label><select class="in" data-f="m">${MOS(it.m)}</select></div></div>`}
- default:{const fo=firstOcc(it);return`<p class="note" style="margin-top:12px">${ruleText(it)}${fo&&it.r==='nth'?'':fo?` · ${pad(fo.d)}/${pad(fo.m+1)} em ${fo.y}`:''}. A data muda a cada ano; para fixar um dia, escolha outra repetição.</p>`}}}
+ case'once':case'yearly':return dmRow(`<select class="in" data-f="d">${DAYS0(it.d)}</select>`,`<select class="in" data-f="m">${MOS(it.m)}</select>`);
+ case'monthly':return`<label class="f">${L_DMES}</label><select class="in" data-f="d">${DAYS0(it.d)}</select>`;
+ case'weekly':return`<label class="f">${L_DSEM}</label><div class="seg wds">${DS.map((n,k)=>`<button type="button" data-wd="${k}" aria-pressed="${(it.wds||[it.wd]).includes(k)}">${n}</button>`).join('')}</div>`;
+ case'everyN':{const ns=[...new Set([2,3,4,6,it.n])].sort((a,b)=>a-b);return`<label class="f">${tx('Repetir a cada','Repeat every')}</label><select class="in" data-f="n">${ns.map(n=>OPT(it.n,n,n+tx(' meses',' months'))).join('')}</select>`+
+  `<div class="row"><div><label class="f">${tx('Primeira vez: dia','First time: day')}</label><select class="in" data-f="d">${DAYS(it.d)}</select></div><div><label class="f">${L_MES}</label><select class="in" data-f="m">${MOS(it.m)}</select></div></div>`}
+ default:{const fo=firstOcc(it);return`<p class="note" style="margin-top:12px">${ruleText(it)}${fo&&it.r==='nth'?'':fo?` · ${ddmm(fo.m,fo.d)} ${tx('em','in')} ${fo.y}`:''}. ${tx('A data muda a cada ano; para fixar um dia, escolha outra repetição.','The date changes every year; to fix a day, pick another repeat.')}</p>`}}}
 function edHTML(it){const dr=isDraft(it),ic=icOf(it);
  const reps=Object.entries(NWR).filter(([k])=>!(it.kind==='aniv'&&k==='once')&&!(it.d===0&&k==='weekly'));
- return`<div class="ed"><label class="f" for="ed-t">Lembrete</label>`+
- `<div class="aRow"><button type="button" class="aIc" data-icbtn aria-expanded="false" aria-label="Ícone: ${ICN[ic]}" title="Ícone: ${ICN[ic]}">${icSvg(ic==='hol'?'dt':ic)}</button><input class="in" id="ed-t" data-f="title" maxlength="60" value="${esc(it.title)}" placeholder="${dr&&draft.s.edit?'Nome':'O que lembrar'}">`+
- `<div class="icMenu" data-icmenu role="menu" aria-label="Ícone" hidden>${PICK.map(k=>`<button type="button" role="menuitemradio" data-ic="${k}" aria-checked="${k===ic}" aria-label="${ICN[k]}" title="${ICN[k]}"><i>${icSvg(k)}</i><span>${ICN[k]}</span></button>`).join('')}</div></div>`+
+ const IcL=tx('Ícone','Icon');
+ return`<div class="ed"><label class="f" for="ed-t">${tx('Lembrete','Reminder')}</label>`+
+ `<div class="aRow"><button type="button" class="aIc" data-icbtn aria-expanded="false" aria-label="${IcL}: ${ICN[ic]}" title="${IcL}: ${ICN[ic]}">${icSvg(ic==='hol'?'dt':ic)}</button><input class="in" id="ed-t" data-f="title" maxlength="60" value="${esc(it.title)}" placeholder="${dr&&draft.s.edit?tx('Nome','Name'):tx('O que lembrar','What to remember')}">`+
+ `<div class="icMenu" data-icmenu role="menu" aria-label="${IcL}" hidden>${PICK.map(k=>`<button type="button" role="menuitemradio" data-ic="${k}" aria-checked="${k===ic}" aria-label="${ICN[k]}" title="${ICN[k]}"><i>${icSvg(k)}</i><span>${ICN[k]}</span></button>`).join('')}</div></div>`+
  // mesmas opções do adicionar; regras que só vêm de sugestão (a cada x meses, data móvel) aparecem sem botão marcado
- `<label class="f">Repete</label><div class="seg rep">${reps.map(([k,l])=>`<button type="button" data-rr="${k}" aria-pressed="${it.r===k}">${l}</button>`).join('')}</div>`+
+ `<label class="f">${tx('Repete','Repeats')}</label><div class="seg rep">${reps.map(([k,l])=>`<button type="button" data-rr="${k}" aria-pressed="${it.r===k}">${l}</button>`).join('')}</div>`+
  `<div class="when">${whenHTML(it)}</div>`+
- (dr?`<div class="edFoot wideF"><button type="button" class="btn pri" data-addraft>Adicionar</button><button type="button" class="link sm" data-cancel>Cancelar</button></div></div>`
- :`<div class="edFoot edAct"><button type="button" class="btn ghost" data-undo>Cancelar</button><button type="button" class="btn pri" data-done${edDirty(it)?'':' disabled'}>Salvar</button></div>`+
-  `<button type="button" class="edDel" data-del="${it.id}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Remover lembrete</button></div>`)}
+ (dr?`<div class="edFoot wideF"><button type="button" class="btn pri" data-addraft>${tx('Adicionar','Add')}</button><button type="button" class="link sm" data-cancel>${tx('Cancelar','Cancel')}</button></div></div>`
+ :`<div class="edFoot edAct"><button type="button" class="btn ghost" data-undo>${tx('Cancelar','Cancel')}</button><button type="button" class="btn pri" data-done${edDirty(it)?'':' disabled'}>${tx('Salvar','Save')}</button></div>`+
+  `<button type="button" class="edDel" data-del="${it.id}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${tx('Remover lembrete','Remove reminder')}</button></div>`)}
 // o editor grava na hora (a folha acompanha); edOrig guarda como estava ao abrir, para o Cancelar voltar
 let edOrig=null;
 const edDirty=it=>!!edOrig&&edOrig.id===it.id&&canon(edOrig)!==canon(it);
@@ -889,16 +919,16 @@ function renderItems(){
  const rows=S.items.filter(i=>showHol||i.kind!=='feriado'||i.id===openId).filter(i=>!dd||(dd.d!==0&&occurs(i,dd.y,dd.m,dd.d,ddWd))||noteIn(i,dd.y,dd.m)).map(i=>({i,fo:firstOcc(i)}));
  if(showHol)for(const [k,n] of Object.entries(holidays(dd?dd.y:S.year))){if(dd&&k!==dd.m+'-'+dd.d)continue;const [m,d]=k.split('-').map(Number);rows.push({i:{id:'nat-'+k,title:n,r:'nat'},fo:{y:dd?dd.y:S.year,m,d},nat:true})}
  $('#dayBar').hidden=!dd;$('.holTg').style.display=dd?'none':'';
- if(dd)$('#dayBar').innerHTML=`<h3>${dd.d===0?'Notas de '+MES[dd.m].toLowerCase():`${DL[ddWd]}, ${dd.d} de ${MES[dd.m].toLowerCase()}`}${dd.y!==S.year?' de '+dd.y:''}</h3><button type="button" class="link sm" data-dv="all">Ver todos</button>`;
+ if(dd)$('#dayBar').innerHTML=`<h3>${dd.d===0?tx('Notas de '+mesL(dd.m),'Notes for '+MES[dd.m]):tx(`${DL[ddWd]}, ${dd.d} de ${mesL(dd.m)}`,`${DL[ddWd]}, ${MES[dd.m]} ${dd.d}`)}${dd.y!==S.year?tx(' de ',', ')+dd.y:''}</h3><button type="button" class="link sm" data-dv="all">${tx('Ver todos','See all')}</button>`;
  const grp=x=>x.i.r==='weekly'||x.i.r==='monthly'?-1:x.fo?(x.fo.y-S.year)*12+x.fo.m:9999;
  const key=x=>x.i.r==='weekly'?x.i.wd:x.i.r==='monthly'?10+x.i.d:x.fo?x.fo.d:0;
  const isN=x=>!!dd&&x.i.d===0;// no dia: as notas do mês vêm por último, com título próprio
  rows.sort((a,b)=>isN(a)-isN(b)||grp(a)-grp(b)||key(a)-key(b)||a.i.title.localeCompare(b.i.title));
- const lab=x=>{const g=grp(x);return g===-1?'Toda semana e todo mês':g===9999?'Sem data':x.fo.y===S.year?MES[x.fo.m]:`${MES[x.fo.m]} de ${x.fo.y}`};
- let h='',g=null,nh=false;for(const x of rows){if(isN(x)&&!nh&&dd.d!==0){nh=true;h+=`<h4>Notas de ${MES[dd.m].toLowerCase()}</h4>`}if(!dd&&grp(x)!==g){g=grp(x);h+=`<h4>${lab(x)}</h4>`}
+ const lab=x=>{const g=grp(x);return g===-1?tx('Toda semana e todo mês','Weekly and monthly'):g===9999?tx('Sem data','No date'):x.fo.y===S.year?MES[x.fo.m]:MES[x.fo.m]+tx(' de ',' ')+x.fo.y};
+ let h='',g=null,nh=false;for(const x of rows){if(isN(x)&&!nh&&dd.d!==0){nh=true;h+=`<h4>${tx('Notas de '+mesL(dd.m),'Notes for '+MES[dd.m])}</h4>`}if(!dd&&grp(x)!==g){g=grp(x);h+=`<h4>${lab(x)}</h4>`}
   h+=x.nat?`<li class="nat"><div class="rowH"><span class="dc">${ddmm(x.fo.m,x.fo.d)}</span><span class="ic">${ICO.dt}</span><span class="t"><span class="tt">${esc(x.i.title)}</span></span></div></li>`
    :`<li data-id="${x.i.id}"${openId===x.i.id?' class="open"':''}>${rowHead(x.i)}${openId===x.i.id?edHTML(x.i):''}</li>`}
- $('#items').innerHTML=h||`<li class="empty">${dd?dd.d===0?'Nenhuma nota neste mês.':'Nada neste dia.':'Nada ainda.'}</li>`;if(dd&&dd.d!==0&&rows.length&&!rows.some(x=>!isN(x)))$('#items').insertAdjacentHTML('afterbegin','<li class="empty">Nada neste dia.</li>')}
+ const nada=tx('Nada neste dia.','Nothing on this day.');$('#items').innerHTML=h||`<li class="empty">${dd?dd.d===0?tx('Nenhuma nota neste mês.','No notes this month.'):nada:tx('Nada ainda.','Nothing yet.')}</li>`;if(dd&&dd.d!==0&&rows.length&&!rows.some(x=>!isN(x)))$('#items').insertAdjacentHTML('afterbegin',`<li class="empty">${nada}</li>`)}
 // mexe só na linha aberta, para não perder o foco enquanto a pessoa digita
 function patch(it,full){const dr=isDraft(it);if(!dr){save();render()}const li=$(`li[data-id="${CSS.escape(it.id)}"]`);if(!li)return;const head=dr?sugHead(draft.s,it):rowHead(it);
  if(full){const a=document.activeElement,sel=a&&a.closest('.ed')?['data-ic','data-wd','data-rr','data-f'].map(x=>a.getAttribute(x)&&`[${x}="${a.getAttribute(x)}"]`).find(Boolean):null;li.innerHTML=head+edHTML(it);if(sel){const n=li.querySelector(sel);if(n)n.focus()}}
@@ -937,7 +967,7 @@ function edClick(e){const it=itOf(e.target);if(!it)return false;
  if(e.target.closest('[data-done]')){trk('lembrete_salvou');closeEd();return true}
  if(e.target.closest('[data-undo]')){cancelEd();return true}
  if(e.target.closest('[data-del]')){trk('lembrete_remover');const idx=S.items.indexOf(it);S.items.splice(idx,1);openId=null;commit();
-  if(it.title.trim())toast(`Removido: ${it.title}`,()=>{S.items.splice(idx,0,it);commit()});return true}
+  if(it.title.trim())toast(tx('Removido: ','Removed: ')+it.title,()=>{S.items.splice(idx,0,it);commit()});return true}
  return false}
 for(const box of [$('#items'),$('#sugs')]){
 box.addEventListener('input',e=>{const f=e.target.dataset.f;if(f!=='title')return;const it=itOf(e.target);if(!it)return;it.title=e.target.value.slice(0,60);patch(it,false)});
@@ -952,12 +982,12 @@ box.addEventListener('keydown',e=>{if(!e.target.closest('.ed'))return;const dr=b
 
 /* ---------- adicionar do zero ---------- */
 // palavras que puxam um ícone quando a pessoa escreve do zero ("IPVA dia 15" já sai com o carro)
-const GUESS=[['car',/(?<!\p{L})(ipva|carro|cnh|detran|licenciamento|pneus?|troca de [óo]leo)(?!\p{L})/iu],['home',/(?<!\p{L})(iptu|aluguel|condom[íi]nio|caixa d|diarista|faxina)(?!\p{L})/iu],
- ['pet',/(?<!\p{L})(pet|vet|veterin[áa]rio|cachorr[oa]|c[ãa]o|gat[oa]|ra[çc][ãa]o|antipulgas?|verm[íi]fugo|banho e tosa)(?!\p{L})/iu]];
+const GUESS=[['car',/(?<!\p{L})(ipva|carro|cnh|detran|licenciamento|pneus?|troca de [óo]leo|car|mot|tyres?|tires?|oil change|registration)(?!\p{L})/iu],['home',/(?<!\p{L})(iptu|aluguel|condom[íi]nio|caixa d|diarista|faxina|rent|mortgage|hoa|cleaner|cleaning)(?!\p{L})/iu],
+ ['pet',/(?<!\p{L})(pet|vet|veterin[áa]rio|cachorr[oa]|c[ãa]o|gat[oa]|ra[çc][ãa]o|antipulgas?|verm[íi]fugo|banho e tosa|dog|cat|puppy|kitten|flea|deworming|grooming)(?!\p{L})/iu]];
 const guessIc=t=>(GUESS.find(([,re])=>re.test(t))||[])[0];
 /* ---------- adicionar: ícone + texto, depois quando. Sem data não entra.
    A data digitada no texto ("dentista 12/03") desce para os campos de data. ---------- */
-const addIn=$('#addIn'),addMsg=$('#addMsg');
+const addIn=$('#addIn'),addMsg=$('#addMsg');addIn.placeholder=tx('Ex.: dentista 12/03','e.g. dentist '+ddmm(2,12));
 let NW;const nwReset=()=>{NW={ic:null,r:'once',y:null,m:null,d:null,wds:[],n:3}};nwReset();
 // tipo (aniversário, feriado) e título limpo, pelo mesmo parser do texto livre
 const nwKind=t=>{const r=t&&parseLine(t+' 1/1');return r&&r.it?r.it:{kind:'tarefa',title:t}};
@@ -970,15 +1000,15 @@ let nwAn=null;
 
 function nwRender(){const an=nwAniv();nwAn=an;if(an&&NW.r==='once'){NW.r='yearly';NW.y=null}
  $('#nwRep').innerHTML=Object.entries(NWR).filter(([k])=>!(an&&k==='once')).map(([k,l])=>`<button type="button" data-r="${k}" aria-pressed="${NW.r===k}">${l}</button>`).join('');
- const dia=nwSel('d','Dia',DAYS0(NW.d),NW.d),mes=nwSel('m','Mês',MOS(NW.m),NW.m);let w='';
+ const dia=nwSel('d',L_DIA,DAYS0(NW.d),NW.d),mes=nwSel('m',L_MES,MOS(NW.m),NW.m);let w='';
  switch(NW.r){
-  case'once':case'yearly':w=`<div class="row"><div><label class="f">Dia</label>${dia}</div><div><label class="f">Mês</label>${mes}</div></div>`;break;
-  case'monthly':w=`<label class="f">Dia do mês</label>${dia}`;break;
-  case'weekly':w=`<label class="f">Dias da semana <em>toque em quantos quiser</em></label><div class="seg wds">${DS.map((n,k)=>`<button type="button" data-wd="${k}" aria-pressed="${NW.wds.includes(k)}">${n}</button>`).join('')}</div>`}
+  case'once':case'yearly':w=dmRow(dia,mes);break;
+  case'monthly':w=`<label class="f">${L_DMES}</label>${dia}`;break;
+  case'weekly':w=`<label class="f">${L_DSEM}</label><div class="seg wds">${DS.map((n,k)=>`<button type="button" data-wd="${k}" aria-pressed="${NW.wds.includes(k)}">${n}</button>`).join('')}</div>`}
  $('#nwWhen').innerHTML=w;nwSync()}
-function nwSync(){const k=nwIc();$('#addIc').innerHTML=icSvg(k);$('#addIc').setAttribute('aria-label','Ícone: '+ICN[k]);$('#addIc').title='Ícone: '+ICN[k];
+function nwSync(){const k=nwIc(),l=tx('Ícone: ','Icon: ')+ICN[k];$('#addIc').innerHTML=icSvg(k);$('#addIc').setAttribute('aria-label',l);$('#addIc').title=l;
  $$('#addIcs button').forEach(b=>b.setAttribute('aria-checked',b.dataset.ic===k));
- $('#addGo').disabled=!(addIn.value.trim()&&nwOk());nwOpen();nwPreview();$('#addGo').textContent=NW.d===0&&NW.r!=='weekly'?'Adicionar nota':'Adicionar';if(nwAniv()!==nwAn)nwRender()}
+ $('#addGo').disabled=!(addIn.value.trim()&&nwOk());nwOpen();nwPreview();$('#addGo').textContent=NW.d===0&&NW.r!=='weekly'?tx('Adicionar nota','Add note'):tx('Adicionar','Add');if(nwAniv()!==nwAn)nwRender()}
 $('#addIcs').innerHTML=PICK.map(k=>`<button type="button" role="menuitemradio" data-ic="${k}" aria-label="${ICN[k]}" title="${ICN[k]}"><i>${icSvg(k)}</i><span>${ICN[k]}</span></button>`).join('');
 const icMenu=o=>{$('#addIcs').hidden=!o;$('#addIc').setAttribute('aria-expanded',o);if(o){const b=$('#addIcs [aria-checked=true]')||$('#addIcs button');b.focus({preventScroll:true})}};
 document.addEventListener('mousedown',e=>{if(!$('#addIcs').hidden&&!e.target.closest('#addIcs,#addIc'))icMenu(false);
@@ -998,7 +1028,7 @@ function nwOpen(){const f=$('#addF'),o=!!addIn.value.trim()||NW.d!=null||NW.wds.
 // prévia: o título como vai ficar ("Aniversário Bia" vira "Bia" com o bolo) e quando
 function nwPreview(){const p=$('#nwPrev'),t=addIn.value.trim();if(!t||!nwOk()){p.hidden=true;return}
  const k=nwKind(t);let ti=(k.kind==='aniv'&&k.title?k.title:t).slice(0,60);if(k.kind==='aniv')ti=ti.charAt(0).toUpperCase()+ti.slice(1);
- const {r,m,d}=NW,w=d===0?(r==='monthly'?'nota, todo mês':`nota de ${MES[m].toLowerCase()}${r==='yearly'?', todo ano':''}`):r==='once'?ddmm(m,d):r==='yearly'?ddmm(m,d)+' · todo ano':r==='monthly'?'todo dia '+d:wdText(NW.wds).toLowerCase();
+ const {r,m,d}=NW,w=d===0?(r==='monthly'?tx('nota, todo mês','note, monthly'):tx(`nota de ${mesL(m)}`,`note for ${MES[m]}`)+(r==='yearly'?tx(', todo ano',', yearly'):'')):r==='once'?ddmm(m,d):r==='yearly'?ddmm(m,d)+tx(' · todo ano',' · yearly'):r==='monthly'?tx('todo dia '+d,'monthly, the '+ord(d)):lc1(wdText(NW.wds));
  p.innerHTML=`${icSvg(nwIc())}<b>${esc(ti)}</b><span>· ${w}</span>`;p.hidden=false}
 addIn.addEventListener('focus',()=>$('#addF').classList.add('open'));
 function nwSetDay(y,m,d){Object.assign(NW,{r:nwAniv()?'yearly':'once',y,m,d});nwRender()}
@@ -1015,8 +1045,8 @@ $('#addF').addEventListener('click',e=>{
 $('#addF').addEventListener('change',e=>{const f=e.target.dataset.n;if(!f)return;const v=e.target.value;
  if(f==='date'){const m=v.match(/^(\d{4})-(\d\d)-(\d\d)$/);Object.assign(NW,m?{y:+m[1],m:+m[2]-1,d:+m[3]}:{y:null,m:null,d:null})}else NW[f]=v===''?null:+v;addMsg.hidden=true;nwSync()});
 function addOne(){nwFromTitle();const t=addIn.value.trim();
- if(!t){addMsg.hidden=false;addMsg.textContent='Escreva o que lembrar.';addIn.focus();return}
- if(!nwOk()){addMsg.hidden=false;addMsg.textContent=NW.r==='weekly'?'Escolha os dias da semana.':'Escolha a data.';const f=$('#nwWhen .in,#nwWhen button');if(f)f.focus();return}
+ if(!t){addMsg.hidden=false;addMsg.textContent=tx('Escreva o que lembrar.','Write what to remember.');addIn.focus();return}
+ if(!nwOk()){addMsg.hidden=false;addMsg.textContent=NW.r==='weekly'?tx('Escolha os dias da semana.','Pick the days of the week.'):tx('Escolha a data.','Pick the date.');const f=$('#nwWhen .in,#nwWhen button');if(f)f.focus();return}
  const k=nwKind(t),it={id:uid(),kind:k.kind==='aniv'||k.kind==='feriado'?k.kind:'tarefa',title:(k.kind==='aniv'&&k.title?k.title:t).slice(0,60),r:NW.r};
  if(NW.r==='once')Object.assign(it,{y:NW.y??S.year,m:NW.m,d:NW.d});else if(NW.r==='yearly')Object.assign(it,{m:NW.m,d:NW.d});else if(NW.r==='monthly')it.d=NW.d;
  else Object.assign(it,{wd:NW.wds[0]},NW.wds.length>1?{wds:[...NW.wds]}:{});
@@ -1024,7 +1054,7 @@ function addOne(){nwFromTitle();const t=addIn.value.trim();
  S.items.push(it);commit();trk('lembrete_add');trk('lembrete_add_form');
  addIn.value='';addMsg.hidden=true;nwReset();if(nwDay)Object.assign(NW,{r:nwAniv()?'yearly':'once'},nwDay);nwRender();
  const li=$(`#items li[data-id="${CSS.escape(it.id)}"]`);if(li)li.classList.add('new');goItem(it.id);
- toast(`Adicionado: ${it.title}`,()=>openItem(it.id,true),'Editar');addIn.focus()}
+ toast(tx('Adicionado: ','Added: ')+it.title,()=>openItem(it.id,true),tx('Editar','Edit'));addIn.focus()}
 $('#addF').onsubmit=e=>{e.preventDefault();addOne()};
 nwRender();
 let lemV='mine';
@@ -1032,33 +1062,61 @@ function setView(v){$('#addF').classList.remove('open');const had=dayD;dayD=null
 $('#lemView').onclick=e=>{const b=e.target.closest('button');if(!b)return;setView(b.dataset.v);trk('lembretes_'+(b.dataset.v==='mine'?'meus':'sugestoes'));$('.dBody').scrollTop=0};
 
 /* ---------- parser ---------- */
-const MN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-// dias por extenso ou abreviados (seg, ter, qua, qui, sex, sáb, dom); WDG aceita um intervalo: "seg a sex"
-const WDN='domingo|dom|segunda|seg|ter[çc]a|ter|quarta|qua|quinta|qui|sexta|sex|s[áa]bado|s[áa]b',WDP='(?:'+WDN+')s?(?:-feiras?)?\\.?(?!\\p{L})',WDG=WDP+'(?:\\s+(?:a|à|até)\\s+'+WDP+')?';
-const wdOf=x=>({dom:0,seg:1,ter:2,qua:3,qui:4,sex:5,sab:6})[x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').slice(0,3)];
-function wdList(str){const out=new Set();for(const part of str.split(/\s*,\s*(?:e\s+)?|\s+e\s+/)){const ds=[...part.matchAll(new RegExp(WDN,'giu'))].map(x=>wdOf(x[0]));if(!ds.length)continue;
- if(ds.length>1&&/\s(?:a|à|até)\s/iu.test(part)){for(let d=ds[0],i=0;i<7;i++,d=(d+1)%7){out.add(d);if(d===ds[1])break}}else ds.forEach(d=>out.add(d))}return[...out].sort((a,b)=>a-b)}
-const PRE='(?:(?<!\\p{L})(?:tod[oa]s?|n[oa]s?|em|aos?|às)\\s+(?:(?:os|as|o|a)\\s+)?)*';
+/* As mesmas regras nos dois idiomas; muda só o vocabulário (V). Grupos: data por extenso = (dia)(mês)|(mês)(dia); dia do mês = (n)|(n). */
+const V=EN?{
+ MN:'january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec',
+ mi:x=>['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(x.toLowerCase().slice(0,3)),
+ WDN:'sunday|sun|monday|mon|tuesday|tues|tue|wednesday|wed|thursday|thurs|thur|thu|friday|fri|saturday|sat',WDS:'s?\\.?',
+ wd3:{sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6},RANGE:'(?:\\s*[-–]\\s*|\\s+(?:to|through|thru|till|until)\\s+)',RANGEtest:/[-–]|\s(?:to|through|thru|till|until)\s/iu,
+ SPLIT:/\s*,\s*(?:and\s+)?|\s+and\s+|\s*&\s*/,JOIN:'\\s*,\\s*(?:and\\s+)?|\\s+and\\s+|\\s*&\\s*|\\s+',ART:'on\\s+',LEAD:'(?:on\\s+)?',
+ PRE:'(?:(?<!\\p{L})(?:every|each|on|monthly|month|the)\\s+)*',
+ tail:/(?:['’]s|(?:^|\s)(?:on|at|in|the|of|every|each|for|-))$/iu,head:/^(?:on|the|of|for)\s+/iu,
+ aniv:s=>{const m=s.match(/(?<!\p{L})(birthday|bday|b-day|anniversary)(?!\p{L})/iu);return m&&{m,cut:!/^anniversary$/i.test(m[1])}},
+ hol:/(?<!\p{L})holiday(?!\p{L})/iu,
+ everyN:'(?<!\\p{L})every\\s+(\\d{1,2})\\s+months?(?!\\p{L})|(?<!\\p{L})(quarterly|semi-?annually|semi-?annual|biannually|biannual|bimonthly|every\\s+other\\s+month)(?!\\p{L})',
+ nOf:w=>w.startsWith('q')?3:/^(semi|bian)/.test(w)?6:2,
+ dayN:'(?<!\\p{L})(?:day\\s+(\\d{1,2})(?!\\d)|(?<=(?:on|the|every|each|monthly)\\s+)(\\d{1,2})(?:st|nd|rd|th)(?!\\p{L}))',
+ named:M=>'(?:(?:every\\s+year|yearly|annually)\\s+)?(?:on\\s+)?(?:(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?('+M+')|('+M+')\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?!\\d))(?!\\p{L})'
+}:{
+ MN:'janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro',
+ mi:x=>['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'].indexOf(x.toLowerCase()),
+ // dias por extenso ou abreviados (seg, ter, qua, qui, sex, sáb, dom); aceita um intervalo: "seg a sex"
+ WDN:'domingo|dom|segunda|seg|ter[çc]a|ter|quarta|qua|quinta|qui|sexta|sex|s[áa]bado|s[áa]b',WDS:'s?(?:-feiras?)?\\.?',
+ wd3:{dom:0,seg:1,ter:2,qua:3,qui:4,sex:5,sab:6},RANGE:'\\s+(?:a|à|até)\\s+',RANGEtest:/\s(?:a|à|até)\s/iu,
+ SPLIT:/\s*,\s*(?:e\s+)?|\s+e\s+/,JOIN:'\\s*,\\s*(?:e\\s+)?|\\s+e\\s+|\\s+',ART:'(?:às|as|a|nas?|nos?)\\s+',LEAD:'(?:de\\s+)?',
+ PRE:'(?:(?<!\\p{L})(?:tod[oa]s?|n[oa]s?|em|aos?|às)\\s+(?:(?:os|as|o|a)\\s+)?)*',
+ tail:/(?:^|\s)(?:em|no|na|de|do|da|tod[oa]s?|-)$/iu,head:/^(?:de|do|da|dos|das)\s+/iu,
+ aniv:s=>{const m=s.match(/(?<!\p{L})([Aa]nivers[áa]rio|[Aa]niv\.?|[Nn]iver)(?!\p{L})(\s+(?:d[aoe]s?\s+)?(?=\p{Lu}))?/u)||s.match(/(?<!\p{L})(anivers[áa]rio|aniv\.?|niver)(?!\p{L})/iu);return m&&{m,cut:!!m[2]||/^(aniv\.?|niver)$/i.test(m[1])}},
+ hol:/(?<!\p{L})feriado(?!\p{L})/iu,
+ everyN:'(?:a\\s+)?cada\\s+(\\d{1,2})\\s+m[eê]s(?:es)?|(?<!\\p{L})(semestral(?:mente)?|trimestral(?:mente)?|bimestral(?:mente)?|quadrimestral(?:mente)?)(?!\\p{L})',
+ nOf:w=>w.startsWith('sem')?6:w.startsWith('tri')?3:w.startsWith('bim')?2:4,
+ dayN:'dia\\s+(\\d{1,2})(?!\\d)',
+ named:M=>'(?:(?:todo\\s+)?(?:dia\\s+)|em\\s+)?(\\d{1,2})\\s+de\\s+('+M+')(?!\\p{L})'};
+const WDP='(?:'+V.WDN+')'+V.WDS+'(?!\\p{L})',WDG=WDP+'(?:'+V.RANGE+WDP+')?';
+const wdOf=x=>V.wd3[x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').slice(0,3)];
+function wdList(str){const out=new Set();for(const part of str.split(V.SPLIT)){const ds=[...part.matchAll(new RegExp(V.WDN,'giu'))].map(x=>wdOf(x[0]));if(!ds.length)continue;
+ if(ds.length>1&&V.RANGEtest.test(part)){for(let d=ds[0],i=0;i<7;i++,d=(d+1)%7){out.add(d);if(d===ds[1])break}}else ds.forEach(d=>out.add(d))}return[...out].sort((a,b)=>a-b)}
+const PRE=V.PRE;
 const SEP=/^[\s\-–—:,;|()]+|[\s\-–—:,;|()]+$/g;
-function clean(s){let t=s.replace(/\s{2,}/g,' ').replace(SEP,'');for(let i=0;i<3;i++)t=t.replace(/(?:^|\s)(?:em|no|na|de|do|da|tod[oa]s?|-)$/iu,'').replace(/^(?:de|do|da|dos|das)\s+/iu,'').replace(SEP,'');return t.replace(/\s{2,}/g,' ').trim()}
+function clean(s){let t=s.replace(/\s{2,}/g,' ').replace(SEP,'');for(let i=0;i<3;i++)t=t.replace(V.tail,'').replace(V.head,'').replace(SEP,'');return t.replace(/\s{2,}/g,' ').trim()}
 function cut(s,m){return s.slice(0,m.index)+' '+s.slice(m.index+m[0].length)}
 function parseLine(line,kind){let s=line.trim();if(!s)return null;let m;const cy=new Date().getFullYear();const auto=!kind;
- if(auto){kind='tarefa';const km=s.match(/(?<!\p{L})([Aa]nivers[áa]rio|[Aa]niv\.?|[Nn]iver)(?!\p{L})(\s+(?:d[aoe]s?\s+)?(?=\p{Lu}))?/u)||s.match(/(?<!\p{L})(anivers[áa]rio|aniv\.?|niver)(?!\p{L})/iu);
-  if(km){kind='aniv';if(km[2]||/^(aniv\.?|niver)$/i.test(km[1]))s=cut(s,km)}else{const fm=s.match(/(?<!\p{L})feriado(?!\p{L})/iu);if(fm){kind='feriado';s=cut(s,fm)}}}
+ if(auto){kind='tarefa';const ka=V.aniv(s);
+  if(ka){kind='aniv';if(ka.cut)s=cut(s,ka.m)}else{const fm=s.match(V.hol);if(fm){kind='feriado';s=cut(s,fm)}}}
  let it={id:uid(),kind,title:''};
  const U='iu';
- if((m=s.match(new RegExp('(?:a\\s+)?cada\\s+(\\d{1,2})\\s+m[eê]s(?:es)?|(?<!\\p{L})(semestral(?:mente)?|trimestral(?:mente)?|bimestral(?:mente)?|quadrimestral(?:mente)?)(?!\\p{L})',U)))){
-  const w=(m[2]||'').toLowerCase(),n=m[1]?+m[1]:w.startsWith('sem')?6:w.startsWith('tri')?3:w.startsWith('bim')?2:4;s=cut(s,m);
+ if((m=s.match(new RegExp(V.everyN,U)))){
+  const w=(m[2]||'').toLowerCase(),n=m[1]?+m[1]:V.nOf(w);s=cut(s,m);
   let d=1,mo=0,y=S.year;const dm=s.match(/(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?/);
-  if(dm){d=+dm[1];mo=+dm[2]-1;if(dm[3])y=+dm[3]<100?2000+ +dm[3]:+dm[3];s=cut(s,dm)}else{const dd=s.match(new RegExp(PRE+'dia\\s+(\\d{1,2})(?!\\d)',U));if(dd){d=+dd[1];s=cut(s,dd)}}
+  if(dm){d=+dm[MD?2:1];mo=+dm[MD?1:2]-1;if(dm[3])y=+dm[3]<100?2000+ +dm[3]:+dm[3];s=cut(s,dm)}else{const dd=s.match(new RegExp(PRE+V.dayN,U));if(dd){d=+(dd[1]||dd[2]);s=cut(s,dd)}}
   if(n<2||n>12||d<1||d>31||mo<0||mo>11)return{bad:line};Object.assign(it,{r:'everyN',n,m:mo,d,y});if(kind==='aniv')it.kind='tarefa'}
- else if((m=s.match(/(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?/))){let d=+m[1],mo=+m[2]-1,y=m[3]?+m[3]:null;if(y!=null&&y<100)y+=y>(cy%100)+1?1900:2000;
+ else if((m=s.match(/(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?/))){let d=+m[MD?2:1],mo=+m[MD?1:2]-1,y=m[3]?+m[3]:null;if(y!=null&&y<100)y+=y>(cy%100)+1?1900:2000;
   if(d<1||d>31||mo<0||mo>11)return{bad:line};s=cut(s,m);
   if(auto&&kind==='tarefa'&&y&&y<cy)kind=it.kind='aniv';
   if(kind==='aniv')Object.assign(it,{r:'yearly',m:mo,d});else if(y)Object.assign(it,{r:'once',y,m:mo,d});else Object.assign(it,{r:'yearly',m:mo,d})}
- else if((m=s.match(new RegExp('(?:(?:todo\\s+)?(?:dia\\s+)|em\\s+)?(\\d{1,2})\\s+de\\s+('+MN.join('|')+')(?!\\p{L})',U)))){s=cut(s,m);Object.assign(it,{r:'yearly',m:MN.indexOf(m[2].toLowerCase()),d:+m[1]})}
- else if(kind!=='aniv'&&(m=s.match(new RegExp(PRE+'dia\\s+(\\d{1,2})(?!\\d)',U)))){const d=+m[1];if(d<1||d>31)return{bad:line};s=cut(s,m);Object.assign(it,{r:'monthly',d})}
- else if(kind!=='aniv'&&(m=s.match(new RegExp(PRE+'(?<!\\p{L})(?:de\\s+)?('+WDG+'(?:(?:\\s*,\\s*(?:e\\s+)?|\\s+e\\s+|\\s+)(?:(?:às|as|a|nas?|nos?)\\s+)?'+WDG+')*)',U)))){
+ else if((m=s.match(new RegExp(V.named(V.MN),U)))){const d=+(m[1]||m[4]);if(d<1||d>31)return{bad:line};s=cut(s,m);Object.assign(it,{r:'yearly',m:V.mi(m[2]||m[3]),d})}
+ else if(kind!=='aniv'&&(m=s.match(new RegExp(PRE+V.dayN,U)))){const d=+(m[1]||m[2]);if(d<1||d>31)return{bad:line};s=cut(s,m);Object.assign(it,{r:'monthly',d})}
+ else if(kind!=='aniv'&&(m=s.match(new RegExp(PRE+'(?<!\\p{L})'+V.LEAD+'('+WDG+'(?:(?:'+V.JOIN+')(?:'+V.ART+')?'+WDG+')*)',U)))){
   const ws=wdList(m[1]);s=cut(s,m);Object.assign(it,{r:'weekly',wd:ws[0]},ws.length>1?{wds:ws}:{})}
  else return{bad:line};
  it.title=clean(s);
@@ -1071,18 +1129,18 @@ const hasSug=k=>S.items.some(i=>i.sk===k);
 function sugSecs(){const secs=[...sugPack().secs],ls=locSugs();if(ls.length)secs.unshift({id:'loc',name:'Feriados de '+(S.loc.city&&S.loc.city!=='—'?S.loc.city:LOC[S.loc.uf][0]),items:ls});return secs}
 function sugByK(k){for(const c of sugSecs())for(const s of c.items)if(s.k===k)return s;return null}
 function sugWhen(s){
- if(s.r==='nth')return`${ruleText(s)} · ${pad(nthWd(S.year,s.m,s.wd,s.nth))}/${pad(s.m+1)} em ${S.year}`;
- if(s.r==='easter'){const d=new Date(easter(S.year));d.setDate(d.getDate()+s.o);return`Data móvel · ${pad(d.getDate())}/${pad(d.getMonth()+1)} em ${S.year}`}return ruleText(s)}
+ const em=tx(' em ',' in ');if(s.r==='nth')return`${ruleText(s)} · ${ddmm(s.m,nthWd(S.year,s.m,s.wd,s.nth))}${em}${S.year}`;
+ if(s.r==='easter'){const d=new Date(easter(S.year));d.setDate(d.getDate()+s.o);return`${tx('Data móvel','Moving date')} · ${ddmm(d.getMonth(),d.getDate())}${em}${S.year}`}return ruleText(s)}
 function sugHead(s,it){const x=it||s,on=!it&&!s.rep&&hasSug(s.k),sub=subOf(x),ic=it?icOf(it):s.kind==='feriado'?'hol':s.ic;
  return`<div class="rowH"><span class="dc">${!it&&s.edit?'—':dcOf(x)}</span><span class="ic">${ic==='hol'?ICO.dt:ic&&ic!=='none'?icSvg(ic):''}</span><button class="t" data-sug="${esc(s.k)}" aria-expanded="${!!it}"><span class="tt">${it?(it.title?esc(it.title):`<em>${esc(s.title)}</em>`):esc(s.title)}</span>${sub?`<small>${sub}</small>`:''}</button>`+
-  (it?'':`<button class="add" data-sk="${esc(s.k)}" aria-pressed="${on}" aria-label="${on?'Tirar da lista':'Adicionar'}: ${esc(s.title)}">${on?'✓':'+'}</button>`)+'</div>'}
+  (it?'':`<button class="add" data-sk="${esc(s.k)}" aria-pressed="${on}" aria-label="${on?tx('Tirar da lista','Remove from list'):tx('Adicionar','Add')}: ${esc(s.title)}">${on?'✓':'+'}</button>`)+'</div>'}
 function renderSugs(){const secs=sugSecs(),off=[];let h='';
  if(draft&&!secs.some(c=>c.items.some(s=>s.k===draft.s.k)))draft=null;
  for(const c of secs){
   const vis=c.items.filter(s=>s.rep||!hasSug(s.k)||(draft&&draft.s.k===s.k));if(!vis.length)continue;
   if(c.name)h+=`<h4 data-sec="${c.id}"><span>${esc(c.name)}</span></h4>`;
   for(const s of vis){const d=draft&&draft.s.k===s.k?draft.it:null;h+=d?`<li data-id="${d.id}" class="open">${sugHead(s,d)}${edHTML(d)}</li>`:`<li>${sugHead(s)}</li>`}}
- $('#sugs').innerHTML=h||'<li class="empty">Todas as sugestões já estão na sua lista.</li>'}
+ $('#sugs').innerHTML=h||`<li class="empty">${tx('Todas as sugestões já estão na sua lista.','All suggestions are already on your list.')}</li>`}
 function sugItem(s){const it={id:uid(),sk:s.k,title:s.title,kind:s.kind,r:s.r};if(s.ic)it.ic=s.ic;['m','d','n','wd','nth','o'].forEach(p=>{if(s[p]!=null)it[p]=s[p]});
  if(s.r==='everyN')it.y=S.year;if(s.r==='yearly'||s.r==='once'){if(it.m==null)it.m=cur;if(it.d==null)it.d=1}if(s.r==='once')it.y=S.year;return it}
 function acceptSug(s){const it=sugItem(s);S.items.push(it);notesOn(it);return it}
@@ -1092,7 +1150,7 @@ function openDraft(s){draft={s,it:sugItem(s)};if(s.edit)draft.it.title='';render
 function cancelDraft(){draft=null;renderSugs()}
 function addDraft(){if(!draft)return;const {s,it}=draft;if(!it.title.trim()){const t=$('#sugs #ed-t');if(t)t.focus();return}
  draft=null;S.items.push(it);notesOn(it);commit();goItem(it.id);trk('lembrete_add');trk('sugestao_add');trk('sugestao_add_ajustada');if(!s.k.startsWith('loc:'))trk('sugestao_'+s.k);
- toast(`Na lista: ${it.title}`,()=>{S.items=S.items.filter(i=>i!==it);commit()})}
+ toast(tx('Na lista: ','On your list: ')+it.title,()=>{S.items=S.items.filter(i=>i!==it);commit()})}
 $('#sugs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='locAll'){trk('feriados_locais_todos');const ls=locSugs().filter(s=>!hasSug(s.k));const ids=new Set(ls.map(s=>acceptSug(s).id));commit();toast(`${ls.length} feriados adicionados`,()=>{S.items=S.items.filter(i=>!ids.has(i.id));commit()});return}
  if(b.matches('[data-cancel]')){cancelDraft();return}
@@ -1100,15 +1158,15 @@ $('#sugs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(edClick(e))return;
  const k=b.dataset.sug||b.dataset.sk,s=k&&sugByK(k);if(!s)return;
  if(b.dataset.sug){if(draft&&draft.s.k===k){cancelDraft();return}const have=!s.rep&&S.items.find(i=>i.sk===k);if(have){openItem(have.id,true);return}openDraft(s);return}
- if(!s.rep&&hasSug(k)){trk('sugestao_remover');const old=S.items.filter(i=>i.sk===k);S.items=S.items.filter(i=>i.sk!==k);commit();toast(`Tirado da lista: ${s.title}`,()=>{S.items.push(...old);commit()});return}
+ if(!s.rep&&hasSug(k)){trk('sugestao_remover');const old=S.items.filter(i=>i.sk===k);S.items=S.items.filter(i=>i.sk!==k);commit();toast(tx('Tirado da lista: ','Removed from list: ')+s.title,()=>{S.items.push(...old);commit()});return}
  if(s.edit){openDraft(s);return}
- const it=acceptSug(s);commit();goItem(it.id);trk('lembrete_add');trk('sugestao_add');if(!k.startsWith('loc:'))trk('sugestao_'+k);toast(`Na lista: ${s.title}`,()=>openItem(it.id,true),'Ajustar')};
+ const it=acceptSug(s);commit();goItem(it.id);trk('lembrete_add');trk('sugestao_add');if(!k.startsWith('loc:'))trk('sugestao_'+k);toast(tx('Na lista: ','On your list: ')+s.title,()=>openItem(it.id,true),tx('Ajustar','Adjust'))};
 
 /* ---------- save / sync ---------- */
 let db=null,dref=null,dbt,writing=Promise.resolve(),lastSent='';
 function setStatus(t){$('#status').textContent=t||'';$('.status').hidden=!t}
 function save(){S.updatedAt=Date.now();tagState();if(L){L.S=S;storeL()}else try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sbPush();
- if(dref&&!L){clearTimeout(dbt);dbt=setTimeout(()=>{const body=JSON.stringify(S);if(body===lastSent)return;lastSent=body;writing=writing.then(()=>dref.set({state:body,updatedAt:S.updatedAt})).then(()=>setStatus('Salvo na sua conta'),()=>{dref=null;setStatus('Salvo neste aparelho')})},900)}}
+ if(dref&&!L){clearTimeout(dbt);dbt=setTimeout(()=>{const body=JSON.stringify(S);if(body===lastSent)return;lastSent=body;writing=writing.then(()=>dref.set({state:body,updatedAt:S.updatedAt})).then(()=>setStatus(tx('Salvo na sua conta','Saved to your account')),()=>{dref=null;setStatus(tx('Salvo neste aparelho','Saved on this device'))})},900)}}
 function commit(){save();renderItems();renderSugs();render()}
 /* aviso: sem salvar online, tudo fica só no localStorage, que o navegador pode limpar (Safari: 7 dias sem abrir o site) */
 const WKEY='meu-calendario-aviso-depois';
@@ -1118,7 +1176,7 @@ $('#lwSave').onclick=()=>{trk('aviso_local_salvar');abrirAcesso()};
 $('#lwLater').onclick=()=>{trk('aviso_local_depois');try{localStorage.setItem(WKEY,Date.now())}catch(e){}renderWarn()};
 (async()=>{try{const c=window.claude;if(!c||!c.use||L)return;const [d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u)return;const id=await u.id();if(!id)return;db=d;dref=db.collection('data/users/'+id).doc('calendario');
  const snap=await dref.get();if(snap.exists){const b=snap.data();const r=fix(JSON.parse(b.state));if((r.updatedAt||0)>(S.updatedAt||0)){S=r;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderAll();if(S.loc||S.locAsked)$('#locDlg').hidden=true}else save()}else if(S.items.length||S.updatedAt)save();
- setStatus('Salvo na sua conta')}catch(e){dref=null}})();
+ setStatus(tx('Salvo na sua conta','Saved to your account'))}catch(e){dref=null}})();
 
 /* ---------- calendário salvo online: nome + senha (Supabase) ----------
    Funções em supabase/compartilhar.sql. A chave publishable pode ficar no HTML: as tabelas são fechadas
@@ -1140,7 +1198,7 @@ function diff(){const b=L.base,fc=flatCfg(S),cfg={},sc={},si={},up=[],seen=new S
  const del=Object.keys(b.i).filter(id=>!seen.has(id));del.forEach(id=>si[id]=null);
  return Object.keys(sc).length||up.length||del.length?{cfg,up,del,sc,si}:null}
 function sbPush(){if(!sb||!L||!L.base||L.erro)return;clearTimeout(sbT);sbT=setTimeout(()=>sync(false),900)}
-function sync(pull){return sbQ=sbQ.then(()=>syncNow(pull)).catch(e=>{console.warn(e);setStatus('Sem conexão')})}
+function sync(pull){return sbQ=sbQ.then(()=>syncNow(pull)).catch(e=>{console.warn(e);setStatus(tx('Sem conexão','Offline'))})}
 async function syncNow(pull){if(!sb||!L||L.erro)return;
  if(L.base){const d=diff();if(d){
   const {error}=await sb.rpc('cal_salvar',{p_sessao:L.s,p_config:d.cfg,p_itens:d.up,p_apagar:d.del});if(error)return falhou(error);
@@ -1163,12 +1221,12 @@ function aplicar(r){const novo=!L.base;
  if(mudou){renderAll();tagState()}
  if(!novo)sbPush()}
 function falhou(e){const m=(e&&e.message)||'';
- if(m.includes('sessao_invalida')){L.erro=true;storeL();clearInterval(pollT);trk('online_sessao_caiu');setStatus('Precisa da senha');
-  abrirDlg('entrar',{nome:L.nome,msg:'A senha deste calendário foi trocada, ou este aparelho saiu dele. Digite a senha para continuar.'});return}
- setStatus('Sem conexão')}
-function statusLink(){setStatus(L&&L.erro?'Precisa da senha':'');const b=$('#shareBtn');b.classList.toggle('on',!!L&&!L.erro);
- b.querySelector('.lg').innerHTML=L?`<span class="dot" aria-hidden="true"></span>${esc(L.nome)}`:'Salvar online';b.querySelector('.sh').innerHTML=L?`<span class="dot" aria-hidden="true"></span>${esc(L.nome)}`:'Salvar online';
- b.setAttribute('aria-label',L?`Salvo online como ${L.nome}. Acesso`:'Salvar online');b.title=L?'Salvo online · acesso e senha':'Só neste aparelho'}
+ if(m.includes('sessao_invalida')){L.erro=true;storeL();clearInterval(pollT);trk('online_sessao_caiu');setStatus(tx('Precisa da senha','Password needed'));
+  abrirDlg('entrar',{nome:L.nome,msg:tx('A senha deste calendário foi trocada, ou este aparelho saiu dele. Digite a senha para continuar.','This calendar\'s password was changed, or this device signed out of it. Enter the password to continue.')});return}
+ setStatus(tx('Sem conexão','Offline'))}
+function statusLink(){setStatus(L&&L.erro?tx('Precisa da senha','Password needed'):'');const SO=tx('Salvar online','Save online');const b=$('#shareBtn');b.classList.toggle('on',!!L&&!L.erro);
+ b.querySelector('.lg').innerHTML=L?`<span class="dot" aria-hidden="true"></span>${esc(L.nome)}`:SO;b.querySelector('.sh').innerHTML=L?`<span class="dot" aria-hidden="true"></span>${esc(L.nome)}`:SO;
+ b.setAttribute('aria-label',L?tx(`Salvo online como ${L.nome}. Acesso`,`Saved online as ${L.nome}. Access`):SO);b.title=L?tx('Salvo online · acesso e senha','Saved online · access and password'):tx('Só neste aparelho','Only on this device')}
 function puxar(){if(!sb||!L||L.erro)return;const a=document.activeElement;
  if(openId||draft||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!$('#shareDlg').contains(a)))return;sync(true)}
 function iniciarPoll(){clearInterval(pollT);pollT=setInterval(()=>{if(document.visibilityState==='visible')puxar()},30000)}
@@ -1180,14 +1238,16 @@ async function entrouEm(nome,sessao,s,base){L={nome,s:sessao,S:s||S};if(s)L.base
  history.replaceState(null,'',urlDe(nome));statusLink();tagState();if(!s||base)await sync(true);iniciarPoll()}
 
 /* diálogo: salvar online, entrar, acesso, trocar senha */
-const PAL='abacate abelha agulha alface amora anzol areia arroz baleia banana barco bigode bolacha bota cabide cacto caderno caju caneca canoa carimbo cebola cenoura chapeu chinelo coco coruja estrela farol feijao figo foguete garfo gaveta girafa goiaba janela jarra lagoa lanterna lapis limao lontra manga mapa martelo melancia mochila nuvem ovelha panela pato pera peteca pipoca pirata planeta polvo quiabo rabanete sapo tapete tatu tijolo tomate uva vassoura vela xicara'.split(' ');
+const PAL=EN?'apple badger banjo basket beetle biscuit button cactus camel candle carrot cello cherry cloud comet cookie crayon dolphin feather fern fiddle garden ginger goose hammock harbor helmet honey igloo jelly kettle kiwi ladder lantern lemon llama mango maple meadow mitten muffin nutmeg oak orbit otter paddle panda peach pebble pepper pickle pillow pirate plum pocket puffin quilt radish rocket saddle sock spoon squid teapot tiger tulip turnip velvet violin walnut wagon whistle yogurt zebra'.split(' '):'abacate abelha agulha alface amora anzol areia arroz baleia banana barco bigode bolacha bota cabide cacto caderno caju caneca canoa carimbo cebola cenoura chapeu chinelo coco coruja estrela farol feijao figo foguete garfo gaveta girafa goiaba janela jarra lagoa lanterna lapis limao lontra manga mapa martelo melancia mochila nuvem ovelha panela pato pera peteca pipoca pirata planeta polvo quiabo rabanete sapo tapete tatu tijolo tomate uva vassoura vela xicara'.split(' ');
 const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 const sugSenha=()=>[0,0,0].map(()=>PAL[rnd(PAL.length)]).join('-')+'-'+(10+rnd(90));
-const sugNome=()=>'calendario-'+PAL[rnd(PAL.length)]+'-'+(10+rnd(90));
+const sugNome=()=>tx('calendario-','calendar-')+PAL[rnd(PAL.length)]+'-'+(10+rnd(90));
 const limpaNome=v=>v.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+/,'').slice(0,40);
 const nomeOk=n=>/^[a-z0-9]+(-[a-z0-9]+)*$/.test(n)&&n.length>=3&&n.length<=40;
-const ERR={nome_invalido:'Use de 3 a 40 letras sem acento, números e hífen.',nome_em_uso:'Esse nome já está em uso. Escolha outro.',senha_curta:'A senha precisa ter pelo menos 8 caracteres.',
- senha_errada:'Senha errada.',nao_existe:'Não existe calendário com esse nome. Confira o nome.',muitas_tentativas:'Muitas tentativas erradas. Espere uma hora e tente de novo.',sem_rede:'Sem conexão agora. Tente de novo.'};
+const ERR=tx({nome_invalido:'Use de 3 a 40 letras sem acento, números e hífen.',nome_em_uso:'Esse nome já está em uso. Escolha outro.',senha_curta:'A senha precisa ter pelo menos 8 caracteres.',
+ senha_errada:'Senha errada.',nao_existe:'Não existe calendário com esse nome. Confira o nome.',muitas_tentativas:'Muitas tentativas erradas. Espere uma hora e tente de novo.',sem_rede:'Sem conexão agora. Tente de novo.'},
+ {nome_invalido:'Use 3 to 40 plain letters, numbers and hyphens.',nome_em_uso:'That name is taken. Pick another.',senha_curta:'The password needs at least 8 characters.',
+ senha_errada:'Wrong password.',nao_existe:'No calendar with that name. Check the name.',muitas_tentativas:'Too many wrong tries. Wait an hour and try again.',sem_rede:'No connection right now. Try again.'});
 // janela de acesso: todo estado segue o mesmo esqueleto (título, uma frase, campos com ações em ícone, link à esquerda, ação principal à direita)
 const IC={
  ger:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M13.6 1.8v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -1196,33 +1256,33 @@ const IC={
 const icBtn=(a,ic,lbl)=>`<button type="button" class="btn ico" data-a="${a}" aria-label="${lbl}" title="${lbl}">${IC[ic]}</button>`;
 let dlgModo=null;
 let dlgSujo=false;
-function abrirDlg(modo,o={}){dlgModo=modo;dlgSujo=false;const e=esc;let h='',t='';
+function abrirDlg(modo,o={}){dlgModo=modo;dlgSujo=false;const e=esc;let h='',ti='';
  // senha nova (salvar, trocar): visível, com gerar e copiar; senha atual (abrir): escondida, com olho
- const senha=(nova,v,semCopia)=>`<label class="f" for="fSenha">${modo==='trocar'?'Nova senha':'Senha'}</label><div class="lnk">${nova?icBtn('sugerir','ger','Gerar uma senha'):''}<input class="in" id="fSenha" name="password" type="${nova?'text':'password'}" autocomplete="${nova?'new-password':'current-password'}" required minlength="8" maxlength="200" value="${e(v||'')}" data-clarity-mask="True" spellcheck="false" autocapitalize="off">${nova?(semCopia?'':icBtn('copiaSenha','cop','Copiar a senha')):icBtn('ver','ver','Mostrar a senha')}</div>`;
- const nome=(v,trava)=>`<label class="f" for="fNome">Nome do calendário</label><input class="in" id="fNome" name="username" autocomplete="username" required value="${e(v||'')}" placeholder="ex.: casa-silva" spellcheck="false" autocapitalize="off"${trava?' readonly':''}>`;
+ const senha=(nova,v,semCopia)=>`<label class="f" for="fSenha">${modo==='trocar'?tx('Nova senha','New password'):tx('Senha','Password')}</label><div class="lnk">${nova?icBtn('sugerir','ger',tx('Gerar uma senha','Generate a password')):''}<input class="in" id="fSenha" name="password" type="${nova?'text':'password'}" autocomplete="${nova?'new-password':'current-password'}" required minlength="8" maxlength="200" value="${e(v||'')}" data-clarity-mask="True" spellcheck="false" autocapitalize="off">${nova?(semCopia?'':icBtn('copiaSenha','cop',tx('Copiar a senha','Copy the password'))):icBtn('ver','ver',tx('Mostrar a senha','Show the password'))}</div>`;
+ const nome=(v,trava)=>`<label class="f" for="fNome">${tx('Nome do calendário','Calendar name')}</label><input class="in" id="fNome" name="username" autocomplete="username" required value="${e(v||'')}" placeholder="${tx('ex.: casa-silva','e.g. smith-home')}" spellcheck="false" autocapitalize="off"${trava?' readonly':''}>`;
  const erro='<p class="note err" id="fErro" role="alert" hidden></p>';
  const pe=(esq,dir)=>`<div class="dlgF">${esq||'<span></span>'}${dir||''}</div>`;
- if(modo==='salvar'){t='salvar online';
-  h=`<form id="fDlg" autocomplete="on"><p>Para abrir em outros aparelhos e editar junto.</p>${nome(o.nome)}<p class="note" id="fNomeDica">Endereço: ${e(location.host+location.pathname)}#<b id="fNomeEco"></b></p>
-   ${senha(1,sugSenha(),1)}<div class="dlgCopy"><button type="button" class="btn sm ghost" data-a="copiaTudo">${IC.cop}Copiar endereço e senha</button><span>Guarde os dois: não usamos e-mail.</span></div>${erro}
-   ${pe('<button type="button" class="link sm" data-a="entrar">Abrir um calendário salvo</button>','<button class="btn pri">Salvar online</button>')}</form>`}
- else if(modo==='entrar'){const preso=!!L&&!!L.erro;t='abrir calendário';
-  h=`<form id="fDlg" autocomplete="on">${preso?'<p>A senha mudou. Digite a nova para continuar.</p>':o.msg?`<p>${e(o.msg)}</p>`:''}${nome(o.nome,preso)}${senha(0)}${erro}
-   ${pe(preso?'<button type="button" class="link sm" data-a="sairJa">Usar só este aparelho</button>':'','<button class="btn pri">Abrir</button>')}</form>`}
- else if(modo==='acesso'){t=L.nome;
-  h=`<p>Em outro aparelho, abra o endereço e use a senha.</p><div class="lnk"><input class="in" readonly value="${e(urlDe(L.nome))}" aria-label="Endereço do calendário">${icBtn('copiar','cop','Copiar o endereço')}</div>
-   ${pe('<span class="btns"><button class="link sm" data-a="trocar">Trocar senha</button><button class="link sm" data-a="sair">Sair</button><button class="link sm" data-a="recomecar">Recomeçar do zero</button></span>')}`}
- else if(modo==='trocar'){t='trocar senha';
-  h=`<form id="fDlg" autocomplete="on"><p>Quem usa a senha antiga perde o acesso.</p><input type="text" name="username" autocomplete="username" value="${e(L.nome)}" hidden>
-   ${senha(1,'')}${erro}${pe('','<button class="btn pri">Trocar senha</button>')}</form>`}
- else if(modo==='recomecar'){t='recomeçar do zero';
-  h=`<p>Apagar todos os lembretes e notas e voltar o estilo ao padrão?${L?' Isso vale para todo mundo que usa este calendário.':''}</p>${pe(L&&!L.erro?'<button class="link sm" data-a="acesso">Voltar</button>':'','<button class="btn pri" data-a="recomecarJa">Apagar tudo</button>')}`}
- else if(modo==='sair'){t='sair';
-  h=`<p>Sair deste aparelho? O calendário continua online, e aqui começa um em branco.</p>${pe('','<button class="btn pri" data-a="sairJa">Sair</button>')}`}
- $('#shareH').textContent=t;$('#shareBody').innerHTML=h;$('#dlgX').hidden=dlgPreso();
+ if(modo==='salvar'){ti=tx('salvar online','save online');
+  h=`<form id="fDlg" autocomplete="on"><p>${tx('Para abrir em outros aparelhos e editar junto.','To open it on other devices and edit together.')}</p>${nome(o.nome)}<p class="note" id="fNomeDica">${tx('Endereço','Address')}: ${e(location.host+location.pathname)}#<b id="fNomeEco"></b></p>
+   ${senha(1,sugSenha(),1)}<div class="dlgCopy"><button type="button" class="btn sm ghost" data-a="copiaTudo">${IC.cop}${tx('Copiar endereço e senha','Copy address and password')}</button><span>${tx('Guarde os dois: não usamos e-mail.','Keep both: there is no email.')}</span></div>${erro}
+   ${pe(`<button type="button" class="link sm" data-a="entrar">${tx('Abrir um calendário salvo','Open a saved calendar')}</button>`,`<button class="btn pri">${tx('Salvar online','Save online')}</button>`)}</form>`}
+ else if(modo==='entrar'){const preso=!!L&&!!L.erro;ti=tx('abrir calendário','open calendar');
+  h=`<form id="fDlg" autocomplete="on">${preso?`<p>${tx('A senha mudou. Digite a nova para continuar.','The password changed. Enter the new one to continue.')}</p>`:o.msg?`<p>${e(o.msg)}</p>`:''}${nome(o.nome,preso)}${senha(0)}${erro}
+   ${pe(preso?`<button type="button" class="link sm" data-a="sairJa">${tx('Usar só este aparelho','Use this device only')}</button>`:'',`<button class="btn pri">${tx('Abrir','Open')}</button>`)}</form>`}
+ else if(modo==='acesso'){ti=L.nome;
+  h=`<p>${tx('Em outro aparelho, abra o endereço e use a senha.','On another device, open the address and use the password.')}</p><div class="lnk"><input class="in" readonly value="${e(urlDe(L.nome))}" aria-label="${tx('Endereço do calendário','Calendar address')}">${icBtn('copiar','cop',tx('Copiar o endereço','Copy the address'))}</div>
+   ${pe(`<span class="btns"><button class="link sm" data-a="trocar">${tx('Trocar senha','Change password')}</button><button class="link sm" data-a="sair">${tx('Sair','Sign out')}</button><button class="link sm" data-a="recomecar">${tx('Recomeçar do zero','Start over')}</button></span>`)}`}
+ else if(modo==='trocar'){ti=tx('trocar senha','change password');
+  h=`<form id="fDlg" autocomplete="on"><p>${tx('Quem usa a senha antiga perde o acesso.','Anyone using the old password loses access.')}</p><input type="text" name="username" autocomplete="username" value="${e(L.nome)}" hidden>
+   ${senha(1,'')}${erro}${pe('',`<button class="btn pri">${tx('Trocar senha','Change password')}</button>`)}</form>`}
+ else if(modo==='recomecar'){ti=tx('recomeçar do zero','start over');
+  h=`<p>${tx('Apagar todos os lembretes e notas e voltar o estilo ao padrão?','Delete all reminders and notes and reset the style?')}${L?tx(' Isso vale para todo mundo que usa este calendário.',' This applies to everyone who uses this calendar.'):''}</p>${pe(L&&!L.erro?`<button class="link sm" data-a="acesso">${tx('Voltar','Back')}</button>`:'',`<button class="btn pri" data-a="recomecarJa">${tx('Apagar tudo','Delete everything')}</button>`)}`}
+ else if(modo==='sair'){ti=tx('sair','sign out');
+  h=`<p>${tx('Sair deste aparelho? O calendário continua online, e aqui começa um em branco.','Sign out on this device? The calendar stays online, and a blank one starts here.')}</p>${pe('',`<button class="btn pri" data-a="sairJa">${tx('Sair','Sign out')}</button>`)}`}
+ $('#shareH').textContent=ti;$('#shareBody').innerHTML=h;$('#dlgX').hidden=dlgPreso();
  // entrando por um endereço (ou senha caiu): fundo escuro, sem mostrar calendário nenhum por trás
  $('#shareDlg').classList.toggle('solid',modo==='entrar'&&(!!pede||dlgPreso()));$('#shareDlg').hidden=false;
- const n=$('#fNome');if(n&&!n.readOnly){const eco=()=>{const x=$('#fNomeEco');if(x)x.textContent=limpaNome(n.value)||'nome'};eco();n.oninput=()=>{const c=n.selectionStart,v=limpaNome(n.value);if(v!==n.value){n.value=v;n.setSelectionRange(c,c)}eco();if(modo==='salvar')checaNome()}}
+ const n=$('#fNome');if(n&&!n.readOnly){const eco=()=>{const x=$('#fNomeEco');if(x)x.textContent=limpaNome(n.value)||tx('nome','name')};eco();n.oninput=()=>{const c=n.selectionStart,v=limpaNome(n.value);if(v!==n.value){n.value=v;n.setSelectionRange(c,c)}eco();if(modo==='salvar')checaNome()}}
  setTimeout(()=>{const f=modo==='salvar'?$('#fNome'):modo==='entrar'?(o.nome?$('#fSenha'):$('#fNome')):modo==='trocar'?$('#fSenha'):null;if(f)f.focus()},50)}
 let nomeT;function checaNome(){clearTimeout(nomeT);nomeT=setTimeout(async()=>{const n=$('#fNome');if(!n||!sb)return;const v=n.value.replace(/-+$/,'');
  if(!nomeOk(v)){mostraErro(v?'nome_invalido':'');return}const {data}=await sb.rpc('cal_nome_livre',{p_nome:v});if($('#fNome')===n&&n.value.replace(/-+$/,'')===v)mostraErro(data===false?'nome_em_uso':'')},400)}
@@ -1240,15 +1300,15 @@ const abrirAcesso=()=>{trk('online_dialogo');abrirDlg(L&&!L.erro?'acesso':L?'ent
 $('#shareBtn').onclick=abrirAcesso;
 $('#shareBody').onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
  if(k==='fechar')fecharDlg();
- else if(k==='copiaSenha'){const i=$('#fSenha');if(!i.value)return;try{await navigator.clipboard.writeText(i.value);toast('Senha copiada')}catch(_){i.focus();i.select();toast('Senha selecionada: copie com Ctrl+C')}}
+ else if(k==='copiaSenha'){const i=$('#fSenha');if(!i.value)return;try{await navigator.clipboard.writeText(i.value);toast(tx('Senha copiada','Password copied'))}catch(_){i.focus();i.select();toast(tx('Senha selecionada: copie com Ctrl+C','Password selected: copy with Ctrl+C'))}}
  else if(k==='copiaTudo'){const nm=limpaNome($('#fNome').value).replace(/-+$/,''),sv=$('#fSenha').value;if(!nomeOk(nm)){mostraErro('nome_invalido');$('#fNome').focus();return}if(sv.length<8){mostraErro('senha_curta');return}
-  const txt=`Calendário: ${urlDe(nm)}\nSenha: ${sv}`;trk('online_copiou_tudo');try{await navigator.clipboard.writeText(txt);toast('Endereço e senha copiados')}catch(_){toast('Não deu para copiar. Anote o endereço e a senha.')}}
+  const txt=tx(`Calendário: ${urlDe(nm)}\nSenha: ${sv}`,`Calendar: ${urlDe(nm)}\nPassword: ${sv}`);trk('online_copiou_tudo');try{await navigator.clipboard.writeText(txt);toast(tx('Endereço e senha copiados','Address and password copied'))}catch(_){toast(tx('Não deu para copiar. Anote o endereço e a senha.','Couldn\'t copy. Write down the address and password.'))}}
  else if(k==='sugerir'){const i=$('#fSenha');i.value=sugSenha();i.focus()}
- else if(k==='ver'){const i=$('#fSenha');const v=i.type==='password';i.type=v?'text':'password';a.setAttribute('aria-pressed',v);a.setAttribute('aria-label',v?'Esconder a senha':'Mostrar a senha')}
+ else if(k==='ver'){const i=$('#fSenha');const v=i.type==='password';i.type=v?'text':'password';a.setAttribute('aria-pressed',v);a.setAttribute('aria-label',v?tx('Esconder a senha','Hide the password'):tx('Mostrar a senha','Show the password'))}
  else if(k==='entrar')abrirDlg('entrar');
  else if(k==='acesso')abrirDlg('acesso');
  else if(k==='trocar')abrirDlg('trocar');
- else if(k==='copiar'){const u=urlDe(L.nome);trk('online_copiou');try{await navigator.clipboard.writeText(u);toast('Endereço copiado')}catch(_){const i=a.previousElementSibling;i.focus();i.select();toast('Endereço selecionado: copie com Ctrl+C')}}
+ else if(k==='copiar'){const u=urlDe(L.nome);trk('online_copiou');try{await navigator.clipboard.writeText(u);toast(tx('Endereço copiado','Address copied'))}catch(_){const i=a.previousElementSibling;i.focus();i.select();toast(tx('Endereço selecionado: copie com Ctrl+C','Address selected: copy with Ctrl+C'))}}
  else if(k==='sair')abrirDlg('sair');
  else if(k==='recomecar')abrirDlg('recomecar');
  else if(k==='recomecarJa'){fecharDlg();recomecar()}
@@ -1260,26 +1320,26 @@ $('#shareBody').onsubmit=async e=>{e.preventDefault();const f=e.target,btn=f.que
  sn.type='password';btn.disabled=true;mostraErro('');let r;
  try{
   if(dlgModo==='salvar'){trk('online_criou');r=await sb.rpc('cal_criar',{p_nome:nome,p_senha:senhaV,p_config:cfgOf(S),p_itens:S.items});
-   if(r.error)throw r.error;await entrouEm(nome,r.data.sessao,structuredClone(S));abrirDlg('acesso');toast('Salvo online')}
+   if(r.error)throw r.error;await entrouEm(nome,r.data.sessao,structuredClone(S));abrirDlg('acesso');toast(tx('Salvo online','Saved online'))}
   else if(dlgModo==='entrar'){r=await sb.rpc('cal_entrar',{p_nome:nome,p_senha:senhaV});if(r.error)throw r.error;if(r.data.erro){trk('online_entrar_'+r.data.erro);mostraErro(r.data.erro);btn.disabled=false;return}
    trk('online_entrou');const mesmo=L&&L.nome===r.data.nome&&L.base;// mesmo calendário (a senha mudou): o que não subiu daqui ainda sobe
    if(!mesmo)S=Object.assign(structuredClone(DEF),{year:S.year,locAsked:true});
-   await entrouEm(r.data.nome,r.data.sessao,mesmo?S:null,mesmo?L.base:null);$('#shareDlg').hidden=true;renderAll();toast('Calendário aberto: '+r.data.nome)}
-  else if(dlgModo==='trocar'){r=await sb.rpc('cal_trocar_senha',{p_sessao:L.s,p_nova:senhaV});if(r.error)throw r.error;trk('online_trocou_senha');L.s=r.data.sessao;storeL();$('#shareDlg').hidden=true;toast('Senha trocada')}
+   await entrouEm(r.data.nome,r.data.sessao,mesmo?S:null,mesmo?L.base:null);$('#shareDlg').hidden=true;renderAll();toast(tx('Calendário aberto: ','Calendar opened: ')+r.data.nome)}
+  else if(dlgModo==='trocar'){r=await sb.rpc('cal_trocar_senha',{p_sessao:L.s,p_nova:senhaV});if(r.error)throw r.error;trk('online_trocou_senha');L.s=r.data.sessao;storeL();$('#shareDlg').hidden=true;toast(tx('Senha trocada','Password changed'))}
  }catch(err){const m=(err&&err.message)||'';const k=Object.keys(ERR).find(x=>m.includes(x));if(m.includes('sessao_invalida')){falhou(err);return}mostraErro(k||'sem_rede');btn.disabled=false}};
 
 /* recomeçar do zero: lembretes e estilo voltam ao padrão (num calendário online, para todo mundo que usa) */
 function recomecar(){
  trk('recomecou');const old=structuredClone(S),apply=s=>{closeEd(false);S=s;save();renderAll()};
  apply(Object.assign(structuredClone(DEF),{year:S.year,locAsked:!!L}));
- toast('Tudo apagado',()=>apply(old))}
+ toast(tx('Tudo apagado','Everything deleted'),()=>apply(old))}
 $('#resetBtn').onclick=()=>{trk('recomecar_dialogo');abrirDlg('recomecar')};
 
 (async()=>{statusLink();if(L&&!pede&&!hashNome())history.replaceState(null,'',urlDe(L.nome));
  // pedir a senha já, antes de carregar a conexão, para não aparecer calendário nenhum por trás
  if(pede){trk('online_endereco');abrirDlg('entrar',{nome:pede})}else if(L&&L.erro)abrirDlg('entrar',{nome:L.nome});
  try{await loadJs('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js');sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}})}
- catch(e){sb=null;if(L)setStatus('Sem conexão');return}
+ catch(e){sb=null;if(L)setStatus(tx('Sem conexão','Offline'));return}
  $('#shareBtn').hidden=false;renderWarn();
  if(L&&!L.erro){trk('online_abriu');await sync(true);iniciarPoll()}})();
 
@@ -1287,8 +1347,8 @@ function loadJs(src){return new Promise((ok,no)=>{const s=document.createElement
 
 
 /* ---------- toast ---------- */
-let tt,undo=null;function toast(t,u,lbl){$('#toastTxt').textContent=t;undo=u||null;$('#toastBtn').hidden=!u;$('#toastBtn').textContent=lbl||'Desfazer';$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),u?5000:2200)}
-$('#toastBtn').onclick=()=>{trk('aviso_'+($('#toastBtn').textContent==='Desfazer'?'desfazer':$('#toastBtn').textContent==='Ajustar'?'ajustar':'aniversarios'));if(undo)undo();undo=null;$('#toast').classList.remove('on')};
+let tt,undo=null;function toast(t,u,lbl){$('#toastTxt').textContent=t;undo=u||null;$('#toastBtn').hidden=!u;$('#toastBtn').textContent=lbl||tx('Desfazer','Undo');$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),u?5000:2200)}
+$('#toastBtn').onclick=()=>{{const x=$('#toastBtn').textContent;trk('aviso_'+(x===tx('Desfazer','Undo')?'desfazer':x===tx('Ajustar','Adjust')?'ajustar':'aniversarios'))};if(undo)undo();undo=null;$('#toast').classList.remove('on')};
 
 function renderAll(){renderVis();renderLoc();renderItems();renderSugs();render()}
 /* ---------- imprimir ou salvar PDF: uma ação só, a escolha fica no diálogo do navegador ---------- */
@@ -1303,7 +1363,7 @@ window.addEventListener('afterprint',()=>{$('#printRoot').innerHTML=''});
 $('#prGo').onclick=()=>{const ms=prMode==='all'?[...Array(12).keys()]:prMode==='cur'?[cur]:[...prSel].sort((x,y)=>x-y);if(!ms.length)return;trk('imprimir');trk('imprimir_'+(prMode==='cur'?'mes_atual':prMode==='all'?'ano_todo':'escolhidos'));ctag('imprimiu','sim');ctag('imprimiu_meses',ms.length);try{window.clarity&&clarity('upgrade','imprimir')}catch(e){}printMonths(ms)};
 renderPrint();
 
-{let x=null;try{x=sessionStorage.getItem('saiu');sessionStorage.removeItem('saiu')}catch(_){}if(x)setTimeout(()=>toast(`Você saiu de ${x}. Este é um calendário novo.`),300)}
+{let x=null;try{x=sessionStorage.getItem('saiu');sessionStorage.removeItem('saiu')}catch(_){}if(x)setTimeout(()=>toast(tx(`Você saiu de ${x}. Este é um calendário novo.`,`You signed out of ${x}. This is a new calendar.`)),300)}
 buildStrip();setView('mine');ctag('visita',S.updatedAt?'volta':'primeira');tagState();renderAll();scale();requestAnimationFrame(()=>goto(cur,'auto'));
 }
 </script>
