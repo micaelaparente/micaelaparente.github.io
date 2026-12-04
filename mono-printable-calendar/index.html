@@ -47,6 +47,7 @@ a{color:inherit;text-decoration:none}
 .crumb{display:flex;align-items:center;gap:10px;flex:1}
 .crumb .sl{color:var(--rule);font:400 22px/1 var(--mono)}
 .crumb h1{flex:none;font:400 24px/1 var(--pixel);margin:0;letter-spacing:-.01em}
+.crumb h1 .dot{display:none;width:.42em;height:.42em;margin-left:.08em}
 .yearSel{display:inline-flex;align-items:center;font:500 15px/1 var(--mono)}
 .yearSel button{flex:none;border:0;background:none;width:32px;height:32px;border-radius:var(--r);font:400 18px/1 var(--mono);color:var(--muted)}
 .yearSel button:hover{background:var(--soft);color:var(--ink)}
@@ -134,8 +135,11 @@ a{color:inherit;text-decoration:none}
   /* header de uma linha: mica, ano e salvar */
   .top{padding:8px 16px;gap:8px;flex-wrap:nowrap;min-height:51px}
   .home{font-size:20px;flex:none}
-  .crumb{justify-content:flex-end;gap:0}
-  .crumb h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .crumb{justify-content:flex-start;gap:0}
+  /* no celular o título é "calendário" com o ponto vermelho, no lugar de "mica" */
+  .top .home{display:none}
+  .crumb h1{font-size:20px;white-space:nowrap;display:inline-flex;align-items:center}
+  .crumb h1 .dot{display:inline-block}
   .crumb .sl{display:none}
   .yearSel{margin-right:auto;margin-left:8px}
   .acct{min-width:0}
@@ -145,7 +149,7 @@ a{color:inherit;text-decoration:none}
   .fit{flex:0 0 auto;height:calc((100vw - 32px)*794/1123)}
   .acct .status,.who{display:none}
   /* abas logo abaixo da folha; abertas, fazem o papel do título da gaveta */
-  .tabs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 16px calc(10px + env(safe-area-inset-bottom))}
+  .tabs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 16px 10px}
   .tabs button{justify-content:center;padding:0 6px}
   .tabs button i{display:none}
   .app.dOpen .tabs{margin-bottom:10px}
@@ -158,7 +162,9 @@ a{color:inherit;text-decoration:none}
   /* mês e ano num controle só (‹ janeiro 2027 ›); o ano sai do cabeçalho e os chips de mês dão lugar à lista do mês */
   .months{display:none}
   .nav .lbl{width:auto;min-width:0;flex:1}
-  .mList{display:block}
+  /* abas logo abaixo da folha (não no pé da tela); a lista do mês vem depois e rola sozinha */
+  .stage{flex:none}
+  .mList{display:block;margin:0;padding:2px 16px calc(10px + env(safe-area-inset-bottom))}
   .app.dOpen .mList{display:none}
   /* alvos de toque: 44px no mínimo (a área de toque cresce, o desenho não) */
   .iconBtn{width:44px;height:44px}
@@ -375,6 +381,8 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 .slot .c[data-d]:focus-visible{outline:4px solid var(--blue);outline-offset:-4px}
 /* notebooks estreitos: gaveta mais fina, a folha ganha espaço */
 @media(min-width:1000px) and (max-width:1199px){.drawer{width:360px}.pane{padding:16px 16px 26px}.vsw{margin:-16px -16px 8px;padding:12px 16px 10px}}
+/* tela baixa (teclado aberto, celular pequeno, celular deitado) com a gaveta aberta: a folha sai, a gaveta fica com a altura toda */
+@media(max-width:999px) and (max-height:560px){.app.dOpen .stage{display:none}}
 #printRoot{display:none}
 @media print{@page{size:A4 landscape;margin:0}html,body{background:#fff!important;height:auto!important;overflow:visible!important}body>*:not(#printRoot){display:none!important}#printRoot{display:block}#printRoot .sheet{width:297mm;height:209.5mm;overflow:hidden;break-after:page;page-break-after:always}#printRoot .sheet:last-child{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -442,7 +450,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 <header class="top">
   <a class="home" href="https://micaelaparente.github.io/" aria-label="mica, voltar para o site">mica<span class="dot"></span></a>
   <div class="crumb">
-    <span class="sl" aria-hidden="true">/</span><h1>calendário</h1>
+    <span class="sl" aria-hidden="true">/</span><h1>calendário<span class="dot" aria-hidden="true"></span></h1>
     <div class="yearSel" aria-label="Ano"><button id="yPrev" aria-label="Ano anterior">‹</button><b id="yLbl">2027</b><button id="yNext" aria-label="Próximo ano">›</button></div>
   </div>
   <div class="acct">
@@ -693,7 +701,7 @@ function rove(){$$('.slot .c[data-d]').forEach(c=>{c.tabIndex=-1;if(!c.hasAttrib
 function markSel(){$$('.slot .c.sel').forEach(c=>c.classList.remove('sel'));if(dayD&&dayD.d){const c=strip.querySelector(`.c[data-d="${dayD.y}-${pad(dayD.m+1)}-${pad(dayD.d)}"]`);if(c)c.classList.add('sel')}rove()}
 function setCur(m,scroll){cur=m;$('#mLblM').textContent=MES[m].toLowerCase();$('#mLblY').textContent=S.year;renderMonthList();if(typeof dayD!=='undefined')markSel();$$('#months button').forEach((b,i)=>b.setAttribute('aria-current',i===m));$('#prCur').textContent=MES[m];if(scroll)goto(m,'smooth')}
 function goto(m,b){strip.scrollTo({left:m*strip.clientWidth,behavior:b})}
-let st;strip.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const m=Math.round(strip.scrollLeft/strip.clientWidth);if(m!==cur)setCur(m,false)},60)});
+let st;strip.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{if(!strip.clientWidth)return;/* folha escondida (teclado, tela baixa): sem largura não há mês */const m=Math.round(strip.scrollLeft/strip.clientWidth);if(m!==cur)setCur(m,false)},60)});
 // as setas passam de dezembro para janeiro do ano seguinte (e de volta), já que o ano aparece junto do mês
 function setYear(y){if(y===S.year)return;trk('trocou_ano');S.year=y;save();renderNow();renderItems();renderSugs()}
 $('#mPrev').onclick=()=>{if(cur===0){setYear(S.year-1);setCur(11,false);goto(11,'auto')}else setCur(cur-1,true)};
@@ -705,7 +713,9 @@ function pickOpen(o){mPick.hidden=!o;$('#mLbl').setAttribute('aria-expanded',o);
 $('#mLbl').onclick=()=>{trk('abriu_seletor_mes');pickOpen(mPick.hidden)};
 $('#pyPrev').onclick=()=>{setYear(S.year-1);pickRender()};$('#pyNext').onclick=()=>{setYear(S.year+1);pickRender()};
 $('#mGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;pickOpen(false);setCur(+b.dataset.m,true);$('#mLbl').focus({preventScroll:true})};
-document.addEventListener('mousedown',e=>{if(!mPick.hidden&&!e.target.closest('#mPick,#mLbl'))pickOpen(false)});
+// fecha ao tocar fora (dedo ou mouse) e ao rolar qualquer coisa, para não ficar boiando sobre a folha
+document.addEventListener('pointerdown',e=>{if(!mPick.hidden&&!e.target.closest('#mPick,#mLbl'))pickOpen(false)});
+document.addEventListener('scroll',e=>{if(!mPick.hidden&&!(e.target.closest&&e.target.closest('#mPick')))pickOpen(false)},true);
 mPick.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();pickOpen(false);$('#mLbl').focus()}});
 // celular, gaveta fechada: os lembretes do mês mostrado, sem repetir os semanais; tocar abre para editar
 function renderMonthList(){const box=$('#mList');if(!box)return;const y=S.year,m=cur,D=dim(y,m),seen=new Map(),ro=document.body.classList.contains('ro');
@@ -741,7 +751,7 @@ $('#dayBar').onclick=e=>{if(e.target.closest('[data-dv=all]')){closeEd(false);se
 
 /* ---------- tabs ---------- */
 const TT={vis:'estilo',lem:'lembretes',imp:'imprimir'};const drawer=$('#drawer');
-function tab(t){const had=dayD;dayD=null;nwDay=null;if(had)renderItems();$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));$('#dTitle').textContent=TT[t];drawer.hidden=false;$('.app').classList.add('dOpen')}
+function tab(t){$('#addF').classList.remove('open');const had=dayD;dayD=null;nwDay=null;if(had)renderItems();$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));$('#dTitle').textContent=TT[t];drawer.hidden=false;$('.app').classList.add('dOpen')}
 function closeDrawer(){drawer.hidden=true;$('.app').classList.remove('dOpen');$$('.tabs button').forEach(b=>b.setAttribute('aria-selected','false'))}
 $('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!drawer.hidden&&b.getAttribute('aria-selected')==='true')closeDrawer();else{tab(b.dataset.t);$('.dBody').scrollTop=0;trk('aba_'+b.dataset.t)}};
 $('#dClose').onclick=closeDrawer;
@@ -755,7 +765,7 @@ if(matchMedia('(min-width:1000px)').matches){let a=null;try{a=localStorage.getIt
 $('.tabs').addEventListener('click',()=>abaG(drawer.hidden?'none':($('.tabs [aria-selected=true]')||{}).dataset?.t||'none'));
 $('#dClose').addEventListener('click',()=>abaG('none'));
 // no celular as abas saem do cabeçalho e ficam entre a folha e a gaveta
-const narrow=matchMedia('(max-width:700px)'),placeTabs=()=>{if(narrow.matches)$('.main').insertBefore($('.tabs'),$('#drawer'));else $('.top').appendChild($('.tabs'))};
+const narrow=matchMedia('(max-width:700px)'),placeTabs=()=>{if(narrow.matches){$('.main').insertBefore($('.tabs'),$('#drawer'));$('.main').insertBefore($('#mList'),$('#drawer'))}else{$('.top').appendChild($('.tabs'));$('.stage').appendChild($('#mList'))}};
 narrow.addEventListener('change',placeTabs);placeTabs();
 $('#resetM').onclick=()=>$('#resetBtn').click();
 // no celular, tocar na área cinza acima das abas fecha a gaveta (a folha e os botões seguem com a função deles)
@@ -980,15 +990,14 @@ function nwFromTitle(){const t=addIn.value;if(!t.trim())return;const r=parseLine
   if(it.r==='once'&&it.y<new Date().getFullYear()){NW.r='yearly';NW.y=null;if(!NW.ic)NW.ic='cake'}
   else if(it.r==='yearly'&&nwKind(it.title.replace(/^x(\s+|$)/,'')).kind!=='aniv'&&!(NW.ic==='cake')){NW.r='once';NW.y=S.year}}
  addIn.value=it.title.replace(/^x(\s+|$)/,'');addMsg.hidden=true;nwRender()}
-// celular: o formulário abre quando há texto, data ou foco no campo
-function nwOpen(){const f=$('#addF'),o=!!addIn.value.trim()||NW.d!=null||NW.wds.length>0||document.activeElement===addIn||f.contains(document.activeElement);f.classList.toggle('open',o)}
+// o formulário abre com texto, data ou foco no campo, e fica aberto até trocar de aba ou de vista
+function nwOpen(){const f=$('#addF'),o=!!addIn.value.trim()||NW.d!=null||NW.wds.length>0||document.activeElement===addIn||f.contains(document.activeElement);if(o)f.classList.add('open')}
 // prévia: o título como vai ficar ("Aniversário Bia" vira "Bia" com o bolo) e quando
 function nwPreview(){const p=$('#nwPrev'),t=addIn.value.trim();if(!t||!nwOk()){p.hidden=true;return}
  const k=nwKind(t);let ti=(k.kind==='aniv'&&k.title?k.title:t).slice(0,60);if(k.kind==='aniv')ti=ti.charAt(0).toUpperCase()+ti.slice(1);
  const {r,m,d}=NW,w=d===0?(r==='monthly'?'nota, todo mês':`nota de ${MES[m].toLowerCase()}${r==='yearly'?', todo ano':''}`):r==='once'?ddmm(m,d):r==='yearly'?ddmm(m,d)+' · todo ano':r==='monthly'?'todo dia '+d:wdText(NW.wds).toLowerCase();
  p.innerHTML=`${icSvg(nwIc())}<b>${esc(ti)}</b><span>· ${w}</span>`;p.hidden=false}
-addIn.addEventListener('focus',nwOpen);
-$('#addF').addEventListener('focusout',()=>setTimeout(nwOpen,200));
+addIn.addEventListener('focus',()=>$('#addF').classList.add('open'));
 function nwSetDay(y,m,d){Object.assign(NW,{r:nwAniv()?'yearly':'once',y,m,d});nwRender()}
 let nwT;
 addIn.addEventListener('input',()=>{addMsg.hidden=true;nwSync();clearTimeout(nwT);nwT=setTimeout(nwFromTitle,500)});
@@ -1016,7 +1025,7 @@ function addOne(){nwFromTitle();const t=addIn.value.trim();
 $('#addF').onsubmit=e=>{e.preventDefault();addOne()};
 nwRender();
 let lemV='mine';
-function setView(v){const had=dayD;dayD=null;nwDay=null;if(had)renderItems();if(v!=='new'&&draft){draft=null;renderSugs()}if(v!=='mine')closeEd(false);lemV=v;$$('#lemView button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#v-mine').hidden=v!=='mine';$('#v-new').hidden=v!=='new'}
+function setView(v){$('#addF').classList.remove('open');const had=dayD;dayD=null;nwDay=null;if(had)renderItems();if(v!=='new'&&draft){draft=null;renderSugs()}if(v!=='mine')closeEd(false);lemV=v;$$('#lemView button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#v-mine').hidden=v!=='mine';$('#v-new').hidden=v!=='new'}
 $('#lemView').onclick=e=>{const b=e.target.closest('button');if(!b)return;setView(b.dataset.v);trk('lembretes_'+(b.dataset.v==='mine'?'meus':'sugestoes'));$('.dBody').scrollTop=0};
 
 /* ---------- parser ---------- */
