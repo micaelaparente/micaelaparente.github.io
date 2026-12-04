@@ -397,6 +397,16 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:24px;flex:none}
 .hd .nm,.hd .yr{font-family:var(--hf);font-weight:var(--hw);font-stretch:var(--hx,100%);font-size:calc(var(--k)*var(--hz)*88px);line-height:.92;letter-spacing:var(--hl);text-transform:var(--ht);white-space:nowrap}
 .hd .yr{color:#a3a3a3}
+/* notas no cabeçalho: o ano vem logo depois do mês e o canto direito vira um bloco de notas discreto */
+.tNotes .hd{grid-template-columns:max-content minmax(150px,280px);justify-content:space-between;align-items:end}
+.tNotes .hd .nm .yr{margin-left:.26em}
+.hn{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;padding-bottom:2px}
+.hn b{font:500 8px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a3a3a3;margin-bottom:2px}
+.hn i{flex:none;display:flex;align-items:flex-end;gap:4px;height:17px;padding-bottom:3px;border-bottom:1px dashed #d4d4d4;font:500 8px/1.25 var(--mono);letter-spacing:.04em;text-transform:uppercase;font-style:normal;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hn i span{overflow:hidden;text-overflow:ellipsis}
+.hn i svg{flex:none;width:9px;height:9px}
+.hn i.more{color:#888}
+.stage .hn{cursor:pointer}
 .body{flex:1;display:flex;gap:16px;min-height:0}
 .cal{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-height:0}
 .wd{display:flex;align-items:center;padding:0 7px;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#555}
@@ -497,6 +507,8 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
       <div class="seg" id="hSize"><button data-v="s" data-en="Small">Pequeno</button><button data-v="m" data-en="Medium">Médio</button><button data-v="l" data-en="Large">Grande</button></div>
       <label class="f" data-en="Week starts on">Semana começa em</label>
       <div class="seg" id="wkStart"><button data-v="0" data-en="Sunday">Domingo</button><button data-v="1" data-en="Monday">Segunda</button></div>
+      <label class="f" data-en="Notes">Notas</label>
+      <div class="seg" id="notesSel"><button data-v="off" data-en="Off">Desligado</button><button data-v="top" data-en="Header">Cabeçalho</button><button data-v="col" data-en="Column">Coluna</button></div>
       <h3 data-en="Details">Detalhes</h3>
       <div id="opts"></div>
       <button type="button" class="reset" id="resetM" data-en="Start over">Recomeçar do zero</button>
@@ -603,6 +615,8 @@ let tagT;function tagState(){clearTimeout(tagT);tagT=setTimeout(()=>{const it=S.
 // Fonte do cabeçalho e dos números e grade: ajustes independentes. Geist Pixel vem embutida (é a do site); as demais do Google Fonts.
 const FONTS={pixel:'Geist Pixel',geist:'Geist',mono:'Geist Mono',inter:'Inter',archivo:'Archivo',wide:'Archivo Expanded',grotesk:'Space Grotesk',iserif:'Instrument Serif'};
 const GRIDS=['full','rows'];
+// notas: opts.notes = false (desligado), true (coluna, como sempre foi) ou 'top' (cabeçalho); só uma por vez
+const nMode=o=>o.notes==='top'?'top':o.notes?'col':'off';
 const DEF={year:2027,font:'pixel',wk:0,sub:'',hs:'m',loc:null,locAsked:false,opts:{lines:true,hol:true,shHol:true,shWk:false,out:true,notes:false,grid:'full'},items:[],sug:{},updatedAt:0,owner:null};
 /* Calendário salvo online: nome + senha (supabase/compartilhar.sql). L = {nome, s: sessão, S: cópia, base} fica no aparelho;
    o calendário próprio do aparelho (KEY) não é tocado enquanto um calendário online está aberto. */
@@ -707,9 +721,9 @@ function itemHTML(it,y){let t=esc(it.title);if(it.kind==='aniv'&&it.age&&it.by&&
  const k=icOf(it);return`<div class="it">${k==='none'?'':ICO[k]||ICO.cb}<span>${t}</span></div>`}
 function sheetHTML(y,m){
  const o=S.opts,days=monthDays(y,m),f=(new Date(y,m,1).getDay()-S.wk+7)%7,D=days.length,R=Math.ceil((f+D)/7);
- const cls=['sheet','f-'+S.font,'g-'+o.grid,'hs-'+(S.hs||'m'),o.lines?'':'noLines',o.shHol?'shHol':'',o.shWk?'shWk':'',o.out?'':'noOut'].join(' ');
+ const cls=['sheet','f-'+S.font,'g-'+o.grid,'hs-'+(S.hs||'m'),o.lines?'':'noLines',o.shHol?'shHol':'',o.shWk?'shWk':'',o.out?'':'noOut',nMode(o)==='top'?'tNotes':''].join(' ');
  const pm=m?m-1:11,py=m?y:y-1,nm=m<11?m+1:0,ny=m<11?y:y+1,pD=dim(py,pm);
- const nts=o.notes?S.items.filter(i=>noteIn(i,y,m)):[];
+ const nmo=nMode(o),nts=nmo!=='off'?S.items.filter(i=>noteIn(i,y,m)):[];
  const maxIt=R>5?3:4,lines='<div class="lines">'+'<i></i>'.repeat(16)+'</div>';
  let g='';for(let i=0;i<7;i++)g+=`<div class="wd">${DS[(i+S.wk)%7]}</div>`;
  for(let i=0;i<R*7;i++){const di=i-f,wdi=(i+S.wk)%7,wk=wdi===0||wdi===6?' wk':'';
@@ -717,8 +731,10 @@ function sheetHTML(y,m){
   const x=days[di],its=x.its,show=its.slice(0,its.length>maxIt?maxIt-1:maxIt);
   g+=`<div class="c${wk}${x.hol?' hol':''}" data-d="${y}-${pad(m+1)}-${pad(x.d)}"><div class="n"><span>${x.d}</span>${x.hol?`<span class="hl">${esc(x.hol)}</span>`:''}</div>`+
    (its.length?`<div class="its">${show.map(i=>itemHTML(i,y)).join('')}${its.length>show.length?`<div class="it more">+${its.length-show.length} ${tx('mais','more')}</div>`:''}</div>`:'')+lines+'</div>'}
- return`<div class="${cls}"><header class="hd"><div class="nm">${MES[m]}</div><div class="yr">${y}</div></header>`+
-  `<div class="body${o.notes?' hasNotes':''}"><div class="cal" style="grid-template-rows:26px repeat(${R},minmax(0,1fr))">${g}</div>${o.notes?`<aside class="notes"><b>${tx('Notas','Notes')}</b><div class="lines">${nts.map(i=>{const k=icOf(i);return`<i class="nt">${k==='none'?'':ICO[k]||ICO.cb}<span>${esc(i.title)}</span></i>`}).join('')+'<i></i>'.repeat(Math.max(0,26-nts.length))}</div></aside>`:''}</div></div>`}
+ const hn=nts.length>3?nts.slice(0,2):nts,hnI=i=>{const k=icOf(i);return`<i>${k==='none'?'':ICO[k]||ICO.cb}<span>${esc(i.title)}</span></i>`};
+ const hd=nmo==='top'?`<header class="hd"><div class="nm">${MES[m]}<span class="yr">${y}</span></div><div class="hn"><b>${tx('Notas','Notes')}</b>${hn.map(hnI).join('')}${nts.length>3?`<i class="more">+${nts.length-2} ${tx('mais','more')}</i>`:''}${'<i></i>'.repeat(Math.max(0,3-Math.min(3,nts.length)))}</div></header>`:`<header class="hd"><div class="nm">${MES[m]}</div><div class="yr">${y}</div></header>`;
+ return`<div class="${cls}">${hd}`+
+  `<div class="body${nmo==='col'?' hasNotes':''}"><div class="cal" style="grid-template-rows:26px repeat(${R},minmax(0,1fr))">${g}</div>${nmo==='col'?`<aside class="notes"><b>${tx('Notas','Notes')}</b><div class="lines">${nts.map(i=>{const k=icOf(i);return`<i class="nt">${k==='none'?'':ICO[k]||ICO.cb}<span>${esc(i.title)}</span></i>`}).join('')+'<i></i>'.repeat(Math.max(0,26-nts.length))}</div></aside>`:''}</div></div>`}
 
 /* ---------- preview ---------- */
 const strip=$('#strip');let cur=Math.max(0,new Date().getFullYear()===S.year?new Date().getMonth():0);
@@ -771,7 +787,7 @@ $('#yPrev').onclick=()=>{trk('trocou_ano');S.year--;save();render();renderItems(
 var dayD=null,nwDay=null;// dayD: dia clicado na folha (a lista mostra só ele); nwDay: dia já marcado no formulário. Somem ao trocar de aba ou de vista
 const dayIts=(y,m,d)=>{const wd=new Date(y,m,d).getDay();return S.items.filter(i=>occurs(i,y,m,d,wd))};
 // dia com lembretes: a lista daquele dia (um só já abre para editar); dia vazio: direto para adicionar nele
-strip.addEventListener('click',e=>{if(document.body.classList.contains('ro'))return;const nb=e.target.closest('.notes'),sl=e.target.closest('.slot');
+strip.addEventListener('click',e=>{if(document.body.classList.contains('ro'))return;const nb=e.target.closest('.notes,.hn'),sl=e.target.closest('.slot');
  if(nb&&sl){const y=S.year,m=+sl.dataset.m;tab('lem');trk('clicou_notas_na_folha');$('.dBody').scrollTop=0;setView('mine');dayD={y,m,d:0};nwSetDay(y,m,0);nwDay=dayD;openId=null;renderItems();
   if(!S.items.some(i=>noteIn(i,y,m)))setTimeout(()=>addIn.focus({preventScroll:true}),120);return}
  const c=e.target.closest('.c[data-d]');if(!c)return;const [y,m,d]=c.dataset.d.split('-').map(Number);tab('lem');trk('clicou_dia_na_folha');$('.dBody').scrollTop=0;
@@ -804,8 +820,8 @@ $('#resetM').onclick=()=>$('#resetBtn').click();
 [$('.top'),$('.stage')].forEach(el=>el.addEventListener('click',e=>{if(narrow.matches&&!drawer.hidden&&!e.target.closest('button,a,.strip'))closeDrawer()}));
 
 /* ---------- visual ---------- */
-const OPTS=[['shHol',tx('Sombrear feriados','Shade holidays')],['shWk',tx('Sombrear fins de semana','Shade weekends')],['lines',tx('Linhas para escrever','Writing lines')],['out',tx('Mostrar dias de outros meses','Show days from other months')],['notes',tx('Coluna de notas','Notes column')]];
-function renderVis(){$$('#fonts .fo').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.font));$$('#wkStart button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.wk));$$('#hSize button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.hs||'m')));$$('#gridSel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.opts.grid||'full')));
+const OPTS=[['shHol',tx('Sombrear feriados','Shade holidays')],['shWk',tx('Sombrear fins de semana','Shade weekends')],['lines',tx('Linhas para escrever','Writing lines')],['out',tx('Mostrar dias de outros meses','Show days from other months')]];
+function renderVis(){$$('#fonts .fo').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.font));$$('#wkStart button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.wk));$$('#hSize button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.hs||'m')));$$('#gridSel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.opts.grid||'full')));$$('#notesSel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===nMode(S.opts)));
  $('#opts').innerHTML=OPTS.map(([k,l])=>`<label class="tg"><span>${l}</span><input type="checkbox" data-o="${k}" ${S.opts[k]?'checked':''}></label>`).join('')}
 $('#fonts').innerHTML=Object.entries(FONTS).map(([k,n])=>`<button class="fo f-${k}" data-f="${k}" role="radio"><span class="smp">${MES[0]}</span><small>${n}</small></button>`).join('');
 $('#fonts').onclick=e=>{const b=e.target.closest('.fo');if(!b)return;S.font=b.dataset.f;trk('estilo_fonte');trk('fonte_'+S.font);save();renderVis();render()};
@@ -813,6 +829,7 @@ $('#wkStart').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.wk=+
 $('#hSize').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.hs=b.dataset.v;trk('estilo_titulo_'+S.hs);save();renderVis();render()};
 $('#gridSel').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.opts.grid=b.dataset.v;trk('estilo_grade_'+S.opts.grid);save();renderVis();render()};
 $('#holTg').onchange=e=>{S.opts.hol=e.target.checked;trk(`opcao_hol_${e.target.checked?'liga':'desliga'}`);save();render();renderItems()};
+$('#notesSel').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.opts.notes={off:false,top:'top',col:true}[b.dataset.v];trk('estilo_notas_'+b.dataset.v);save();renderVis();render()};
 $('#opts').onchange=e=>{const k=e.target.dataset.o;if(!k)return;S.opts[k]=e.target.checked;trk(`opcao_${k}_${e.target.checked?'liga':'desliga'}`);save();render()};
 
 /* ---------- local holidays (estado + cidade) ---------- */
