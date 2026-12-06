@@ -422,6 +422,9 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 .hn i span{overflow:hidden;text-overflow:ellipsis}
 .hn i svg{flex:none;width:9px;height:9px}
 .hn i.more{color:#888}
+/* mais de 3 notas: duas colunas de 3 linhas, com o bloco um pouco mais largo */
+.hn .hc{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:14px}
+.tNotes .hd:has(.hn.two){grid-template-columns:max-content minmax(150px,380px)}
 .stage .hn{cursor:pointer}
 .body{flex:1;display:flex;gap:16px;min-height:0}
 .cal{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-height:0}
@@ -758,8 +761,10 @@ function sheetHTML(y,m){
   const x=days[di],its=x.its,show=its.slice(0,its.length>maxIt?maxIt-1:maxIt);
   g+=`<div class="c${wk}${x.hol?' hol':''}" data-d="${y}-${pad(m+1)}-${pad(x.d)}"><div class="n"><span>${x.d}</span>${x.hol?`<span class="hl">${esc(x.hol)}</span>`:''}</div>`+
    (its.length?`<div class="its">${show.map(i=>itemHTML(i,y)).join('')}${its.length>show.length?`<div class="it more">+${its.length-show.length} ${tx('mais','more')}</div>`:''}</div>`:'')+lines+'</div>'}
- const hn=nts.length>3?nts.slice(0,2):nts,hnI=i=>{const k=icOf(i);return`<i>${k==='none'?'':ICO[k]||ICO.cb}<span>${esc(i.title)}</span></i>`};
- const hd=nmo==='top'?`<header class="hd"><div class="nm">${MES[m]}<span class="yr">${y}</span></div><div class="hn"><b>${tx('Notas','Notes')}</b>${hn.map(hnI).join('')}${nts.length>3?`<i class="more">+${nts.length-2} ${tx('mais','more')}</i>`:''}${'<i></i>'.repeat(Math.max(0,3-Math.min(3,nts.length)))}</div></header>`:`<header class="hd"><div class="nm">${MES[m]}</div><div class="yr">${y}</div></header>`;
+ // notas no cabeçalho: até 3 numa coluna; de 4 a 6 em duas colunas; acima de 6, a última linha vira "+N mais"
+ const hnI=i=>{const k=icOf(i);return`<i>${k==='none'?'':ICO[k]||ICO.cb}<span>${esc(i.title)}</span></i>`},two=nts.length>3,slots=two?6:3,
+  hn=nts.length>slots?nts.slice(0,slots-1):nts,hnMore=nts.length>slots?`<i class="more">+${nts.length-hn.length} ${tx('mais','more')}</i>`:'';
+ const hd=nmo==='top'?`<header class="hd"><div class="nm">${MES[m]}<span class="yr">${y}</span></div><div class="hn${two?' two':''}"><b>${tx('Notas','Notes')}</b><div class="hc">${hn.map(hnI).join('')}${hnMore}${'<i></i>'.repeat(Math.max(0,slots-Math.min(slots,nts.length)))}</div></div></header>`:`<header class="hd"><div class="nm">${MES[m]}</div><div class="yr">${y}</div></header>`;
  return`<div class="${cls}">${hd}`+
   `<div class="body${nmo==='col'?' hasNotes':''}"><div class="cal" style="grid-template-rows:26px repeat(${R},minmax(0,1fr))">${g}</div>${nmo==='col'?`<aside class="notes"><b>${tx('Notas','Notes')}</b><div class="lines">${nts.map(i=>{const k=icOf(i);return`<i class="nt">${k==='none'?'':ICO[k]||ICO.cb}<span>${esc(i.title)}</span></i>`}).join('')+'<i></i>'.repeat(Math.max(0,26-nts.length))}</div></aside>`:''}</div></div>`}
 
@@ -1396,7 +1401,7 @@ $('#toastBtn').onclick=()=>{{const x=$('#toastBtn').textContent;trk('aviso_'+(x=
 
 function renderAll(){renderVis();renderLoc();renderItems();renderSugs();render()}
 /* ---------- imprimir ou salvar PDF: uma ação só, a escolha fica no diálogo do navegador ---------- */
-let prMode='cur';const prSel=new Set();
+let prMode='all';const prSel=new Set();
 function renderPrint(){$$('#prWhich button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===prMode));const pk=$('#prPick');pk.hidden=prMode!=='pick';
  pk.innerHTML=MES.map((n,m)=>`<button data-m="${m}" aria-pressed="${prSel.has(m)}">${n.slice(0,3)}</button>`).join('');$('#prGo').disabled=prMode==='pick'&&!prSel.size}
 $('#prWhich').onclick=e=>{const b=e.target.closest('button');if(!b)return;prMode=b.dataset.v;trk('imprimir_modo_'+({cur:'mes_atual',all:'ano_todo',pick:'escolhidos'})[prMode]);if(prMode==='pick'&&!prSel.size)prSel.add(cur);renderPrint()};
