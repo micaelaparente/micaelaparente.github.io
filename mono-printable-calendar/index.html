@@ -819,27 +819,32 @@ $('#yPrev').onclick=()=>{trk('trocou_ano');S.year--;save();render();renderItems(
 var dayD=null,nwDay=null;// dayD: dia clicado na folha (a lista mostra só ele); nwDay: dia já marcado no formulário. Somem ao trocar de aba ou de vista
 const dayIts=(y,m,d)=>{const wd=new Date(y,m,d).getDay();return S.items.filter(i=>occurs(i,y,m,d,wd))};
 // dia com lembretes: a lista daquele dia (um só já abre para editar); dia vazio: direto para adicionar nele
+// sair do dia: o mesmo que "Ver todos", mas só se não houver nada digitado (texto no formulário ou lembrete aberto com mudanças)
+function leaveDay(){if(!dayD)return true;if(addIn.value.trim())return false;const it=openId&&S.items.find(i=>i.id===openId);if(it&&edDirty(it))return false;
+ closeEd(false);setView('mine');nwReset();addMsg.hidden=true;nwRender();renderItems();return true}
+const phone=matchMedia('(max-width:999px)');// celular/tablet: não abre o teclado sozinho, senão a folha some
 strip.addEventListener('click',e=>{if(document.body.classList.contains('ro'))return;const nb=e.target.closest('.notes,.hn'),sl=e.target.closest('.slot');
+ if(dayD&&!drawer.hidden){const c0=e.target.closest('.c[data-d]');if((c0&&c0.classList.contains('sel'))||(!c0&&!nb)){leaveDay();return}}
  if(nb&&sl){const y=S.year,m=+sl.dataset.m;tab('lem');trk('clicou_notas_na_folha');$('.dBody').scrollTop=0;setView('mine');dayD={y,m,d:0};nwSetDay(y,m,0);nwDay=dayD;openId=null;renderItems();
-  if(!S.items.some(i=>noteIn(i,y,m)))setTimeout(()=>addIn.focus({preventScroll:true}),120);return}
+  if(!S.items.some(i=>noteIn(i,y,m))&&!phone.matches)setTimeout(()=>addIn.focus({preventScroll:true}),120);return}
  const c=e.target.closest('.c[data-d]');if(!c)return;const [y,m,d]=c.dataset.d.split('-').map(Number);tab('lem');trk('clicou_dia_na_folha');$('.dBody').scrollTop=0;
  const its=dayIts(y,m-1,d);
  setView('mine');dayD={y,m:m-1,d};nwSetDay(y,m-1,d);nwDay=dayD;openId=null;renderItems();
- if(!its.length)setTimeout(()=>addIn.focus({preventScroll:true}),120)});
+ if(!its.length&&!phone.matches)setTimeout(()=>addIn.focus({preventScroll:true}),120)});
 // Ver todos: fecha o editor e volta tudo ao padrão (lista completa, formulário sem o dia)
 $('#dayBar').onclick=e=>{if(e.target.closest('[data-dv=all]')){closeEd(false);setView('mine');nwReset();addMsg.hidden=true;nwRender();renderItems();$('.dBody').scrollTop=0}};
 
 /* ---------- tabs ---------- */
 const TT=tx({vis:'estilo',lem:'lembretes',imp:'imprimir'},{vis:'style',lem:'reminders',imp:'print'});const drawer=$('#drawer');
 function tab(t){$('#addF').classList.remove('open');const had=dayD;dayD=null;nwDay=null;if(had)renderItems();$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));$('#dTitle').textContent=TT[t];drawer.hidden=false;$('.app').classList.add('dOpen')}
-function closeDrawer(){drawer.hidden=true;$('.app').classList.remove('dOpen');$$('.tabs button').forEach(b=>b.setAttribute('aria-selected','false'))}
+function closeDrawer(){leaveDay();drawer.hidden=true;$('.app').classList.remove('dOpen');$$('.tabs button').forEach(b=>b.setAttribute('aria-selected','false'))}
 $('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!drawer.hidden&&b.getAttribute('aria-selected')==='true')closeDrawer();else{tab(b.dataset.t);$('.dBody').scrollTop=0;trk('aba_'+b.dataset.t)}};
 $('#dClose').onclick=closeDrawer;
 // celular: campo de texto com foco esconde a folha (o teclado deixaria o formulário com uma fresta)
 const ehTexto=el=>el&&el.matches&&el.matches('.drawer input:not([type=checkbox]),.drawer textarea');let tyT;
 drawer.addEventListener('focusin',e=>{if(ehTexto(e.target)&&matchMedia('(max-width:999px)').matches){clearTimeout(tyT);$('.app').classList.add('typing')}});
 drawer.addEventListener('focusout',()=>{clearTimeout(tyT);tyT=setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches('.drawer input,.drawer select,.drawer textarea')))$('.app').classList.remove('typing')},150)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden&&$('#shareDlg').hidden&&$('#locDlg').hidden&&!e.target.closest('.drawer input,.drawer select,.drawer textarea'))closeDrawer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden&&$('#shareDlg').hidden&&$('#locDlg').hidden&&!e.target.closest('.drawer input,.drawer select,.drawer textarea')){if(dayD&&leaveDay())return;closeDrawer()}});
 const AKEY='meu-calendario-aba',abaG=v=>{try{localStorage.setItem(AKEY,v)}catch(e){}};
 // computador: volta na última aba usada; celular e tablet: abre sempre em Estilo
 if(matchMedia('(min-width:1000px)').matches){let a=null;try{a=localStorage.getItem(AKEY)}catch(e){}if(!a)a=S.items.length?'lem':'vis';if(TT[a])tab(a)}else tab('vis')
@@ -850,7 +855,10 @@ const narrow=matchMedia('(max-width:700px)'),placeTabs=()=>{if(narrow.matches){$
 narrow.addEventListener('change',placeTabs);placeTabs();
 $('#resetM').onclick=()=>$('#resetBtn').click();
 // no celular, tocar na área cinza acima das abas fecha a gaveta (a folha e os botões seguem com a função deles)
-[$('.top'),$('.stage')].forEach(el=>el.addEventListener('click',e=>{if(narrow.matches&&!drawer.hidden&&!e.target.closest('button,a,.strip'))closeDrawer()}));
+[$('.top'),$('.stage')].forEach(el=>el.addEventListener('click',e=>{if(drawer.hidden||e.target.closest('button,a,.strip,.mPick,.mList,input,select'))return;if(narrow.matches)closeDrawer();else if(el.classList.contains('stage'))leaveDay()}));
+// celular: fechar o teclado (botão voltar) deixava o cursor no campo e a folha escondida; ao fechar o teclado, solta o campo
+if(window.visualViewport){let vvMax=visualViewport.height;visualViewport.addEventListener('resize',()=>{const h=visualViewport.height;if(h>vvMax)vvMax=h;
+ if(h>vvMax*.85&&$('.app').classList.contains('typing')){const a=document.activeElement;if(ehTexto(a))a.blur();$('.app').classList.remove('typing')}})}
 
 /* ---------- visual ---------- */
 const OPTS=[['shHol',tx('Sombrear feriados','Shade holidays')],['shWk',tx('Sombrear fins de semana','Shade weekends')],['lines',tx('Linhas para escrever','Writing lines')],['out',tx('Mostrar dias de outros meses','Show days from other months')]];
