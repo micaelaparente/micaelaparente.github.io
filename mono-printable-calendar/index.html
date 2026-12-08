@@ -1326,15 +1326,15 @@ const IC={
  ver:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>'};
 const icBtn=(a,ic,lbl)=>`<button type="button" class="btn ico" data-a="${a}" aria-label="${lbl}" title="${lbl}">${IC[ic]}</button>`;
 let dlgModo=null;
-let dlgSujo=false;
-function abrirDlg(modo,o={}){dlgModo=modo;dlgSujo=false;const e=esc;let h='',ti='';
+let dlgSujo=false,dlgSenha=null;// dlgSenha: só logo depois de salvar, para copiar endereço e senha juntos
+function abrirDlg(modo,o={}){dlgModo=modo;dlgSujo=false;dlgSenha=o.senha||null;const e=esc;let h='',ti='';
  // senha nova (salvar, trocar): visível, com gerar e copiar; senha atual (abrir): escondida, com olho
  const senha=(nova,v,semCopia)=>`<label class="f" for="fSenha">${modo==='trocar'?tx('Nova senha','New password'):tx('Senha','Password')}</label><div class="lnk">${nova?icBtn('sugerir','ger',tx('Gerar uma senha','Generate a password')):''}<input class="in" id="fSenha" name="password" type="${nova?'text':'password'}" autocomplete="${nova?'new-password':'current-password'}" required minlength="8" maxlength="200" value="${e(v||'')}" data-clarity-mask="True" spellcheck="false" autocapitalize="off">${nova?(semCopia?'':icBtn('copiaSenha','cop',tx('Copiar a senha','Copy the password'))):icBtn('ver','ver',tx('Mostrar a senha','Show the password'))}</div>`;
  const nome=(v,trava)=>`<label class="f" for="fNome">${tx('Nome do calendário','Calendar name')}</label><input class="in" id="fNome" name="username" autocomplete="username" required value="${e(v||'')}" placeholder="${tx('ex.: casa-silva','e.g. smith-home')}" spellcheck="false" autocapitalize="off"${trava?' readonly':''}>`;
  const erro='<p class="note err" id="fErro" role="alert" hidden></p>';
  const pe=(esq,dir)=>`<div class="dlgF">${esq||'<span></span>'}${dir||''}</div>`;
  if(modo==='salvar'){ti=tx('salvar online','save online');
-  h=`<form id="fDlg" autocomplete="on"><p>${tx('Para abrir em outros aparelhos e editar junto.','To open it on other devices and edit together.')}</p>${nome(o.nome)}<p class="note" id="fNomeDica">${tx('Endereço','Address')}: ${e(location.host+location.pathname)}#<b id="fNomeEco"></b></p>
+  h=`<form id="fDlg" autocomplete="on"><p>${tx('Para abrir em outros aparelhos, editar junto ou reaproveitar ano que vem.','To open it on other devices, edit together, or reuse it next year.')}</p>${nome(o.nome)}<p class="note" id="fNomeDica">${e(location.host+location.pathname)}#<b id="fNomeEco"></b></p>
    ${senha(1,sugSenha(),1)}<div class="dlgCopy"><button type="button" class="btn sm ghost" data-a="copiaTudo">${IC.cop}${tx('Copiar endereço e senha','Copy address and password')}</button><span>${tx('Guarde os dois: não usamos e-mail.','Keep both: there is no email.')}</span></div>${erro}
    ${pe(`<button type="button" class="link sm" data-a="entrar">${tx('Abrir um calendário salvo','Open a saved calendar')}</button>`,`<button class="btn pri">${tx('Salvar online','Save online')}</button>`)}</form>`}
  else if(modo==='entrar'){const preso=!!L&&!!L.erro;ti=tx('abrir calendário','open calendar');
@@ -1342,6 +1342,7 @@ function abrirDlg(modo,o={}){dlgModo=modo;dlgSujo=false;const e=esc;let h='',ti=
    ${pe(preso?`<button type="button" class="link sm" data-a="sairJa">${tx('Usar só este aparelho','Use this device only')}</button>`:'',`<button class="btn pri">${tx('Abrir','Open')}</button>`)}</form>`}
  else if(modo==='acesso'){ti=L.nome;
   h=`<p>${tx('Em outro aparelho, abra o endereço e use a senha.','On another device, open the address and use the password.')}</p><div class="lnk"><input class="in" readonly value="${e(urlDe(L.nome))}" aria-label="${tx('Endereço do calendário','Calendar address')}">${icBtn('copiar','cop',tx('Copiar o endereço','Copy the address'))}</div>
+   ${o.senha?`<div class="dlgCopy"><button type="button" class="btn sm ghost" data-a="copiaTudo">${IC.cop}${tx('Copiar endereço e senha','Copy address and password')}</button><span>${tx('Guarde os dois: não usamos e-mail.','Keep both: there is no email.')}</span></div>`:''}
    ${pe(`<span class="btns"><button class="link sm" data-a="trocar">${tx('Trocar senha','Change password')}</button><button class="link sm" data-a="sair">${tx('Sair','Sign out')}</button><button class="link sm" data-a="recomecar">${tx('Recomeçar do zero','Start over')}</button></span>`)}`}
  else if(modo==='trocar'){ti=tx('trocar senha','change password');
   h=`<form id="fDlg" autocomplete="on"><p>${tx('Quem usa a senha antiga perde o acesso.','Anyone using the old password loses access.')}</p><input type="text" name="username" autocomplete="username" value="${e(L.nome)}" hidden>
@@ -1372,7 +1373,7 @@ $('#shareBtn').onclick=abrirAcesso;
 $('#shareBody').onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
  if(k==='fechar')fecharDlg();
  else if(k==='copiaSenha'){const i=$('#fSenha');if(!i.value)return;try{await navigator.clipboard.writeText(i.value);toast(tx('Senha copiada','Password copied'))}catch(_){i.focus();i.select();toast(tx('Senha selecionada: copie com Ctrl+C','Password selected: copy with Ctrl+C'))}}
- else if(k==='copiaTudo'){const nm=limpaNome($('#fNome').value).replace(/-+$/,''),sv=$('#fSenha').value;if(!nomeOk(nm)){mostraErro('nome_invalido');$('#fNome').focus();return}if(sv.length<8){mostraErro('senha_curta');return}
+ else if(k==='copiaTudo'){const fn=$('#fNome'),fs=$('#fSenha'),nm=fn?limpaNome(fn.value).replace(/-+$/,''):L.nome,sv=fs?fs.value:dlgSenha||'';if(!nomeOk(nm)){mostraErro('nome_invalido');if(fn)fn.focus();return}if(sv.length<8){mostraErro('senha_curta');return}
   const txt=tx(`Calendário: ${urlDe(nm)}\nSenha: ${sv}`,`Calendar: ${urlDe(nm)}\nPassword: ${sv}`);trk('online_copiou_tudo');try{await navigator.clipboard.writeText(txt);toast(tx('Endereço e senha copiados','Address and password copied'))}catch(_){toast(tx('Não deu para copiar. Anote o endereço e a senha.','Couldn\'t copy. Write down the address and password.'))}}
  else if(k==='sugerir'){const i=$('#fSenha');i.value=sugSenha();i.focus()}
  else if(k==='ver'){const i=$('#fSenha');const v=i.type==='password';i.type=v?'text':'password';a.setAttribute('aria-pressed',v);a.setAttribute('aria-label',v?tx('Esconder a senha','Hide the password'):tx('Mostrar a senha','Show the password'))}
@@ -1391,7 +1392,7 @@ $('#shareBody').onsubmit=async e=>{e.preventDefault();const f=e.target,btn=f.que
  sn.type='password';btn.disabled=true;mostraErro('');let r;
  try{
   if(dlgModo==='salvar'){trk('online_criou');r=await sb.rpc('cal_criar',{p_nome:nome,p_senha:senhaV,p_config:cfgOf(S),p_itens:S.items});
-   if(r.error)throw r.error;await entrouEm(nome,r.data.sessao,structuredClone(S));abrirDlg('acesso');toast(tx('Salvo online','Saved online'))}
+   if(r.error)throw r.error;await entrouEm(nome,r.data.sessao,structuredClone(S));abrirDlg('acesso',{senha:senhaV});toast(tx('Salvo online','Saved online'))}
   else if(dlgModo==='entrar'){r=await sb.rpc('cal_entrar',{p_nome:nome,p_senha:senhaV});if(r.error)throw r.error;if(r.data.erro){trk('online_entrar_'+r.data.erro);mostraErro(r.data.erro);btn.disabled=false;return}
    trk('online_entrou');const mesmo=L&&L.nome===r.data.nome&&L.base;// mesmo calendário (a senha mudou): o que não subiu daqui ainda sobe
    if(!mesmo)S=Object.assign(structuredClone(DEF),{year:S.year,locAsked:true});
