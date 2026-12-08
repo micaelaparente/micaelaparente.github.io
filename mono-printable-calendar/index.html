@@ -15,7 +15,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@700&family=Space+Grotesk:wght@600&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: the app speaks like micaelaparente.github.io: paper, ink, mono labels, pixel headings. Tokens copied verbatim from the site.
@@ -468,7 +468,8 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 /* lettering */
 .f-pixel{--hf:"Geist Pixel","Geist Mono",monospace;--hw:400;--hl:-.02em;--ht:lowercase;--nf:"Geist Mono",monospace;--nw:500}
 .f-geist{--hf:Geist,sans-serif;--hw:600;--hl:-.045em;--ht:lowercase;--nf:Geist,sans-serif;--nw:600}
-.f-mono{--hf:"Geist Mono",monospace;--hw:500;--hl:-.06em;--ht:lowercase;--nf:"Geist Mono",monospace;--nw:500;--hz:.92}
+/* condensada em maiúsculas, de cartaz (as outras em maiúsculas, Archivo e Archivo Expanded, são largas); números na Geist Mono */
+.f-bebas{--hf:"Bebas Neue",sans-serif;--hw:400;--hl:0em;--ht:uppercase;--nf:"Geist Mono",monospace;--nw:500}
 .f-inter{--hf:Inter,sans-serif;--hw:700;--hl:-.045em;--ht:none;--nf:Inter,sans-serif;--nw:700}
 .f-archivo{--hf:Archivo,sans-serif;--hw:800;--hl:-.03em;--ht:uppercase;--nf:Archivo,sans-serif;--nw:800;--hz:.86}
 .f-wide{--hf:Archivo,sans-serif;--hw:900;--hx:125%;--hl:-.01em;--ht:uppercase;--nf:Archivo,sans-serif;--nw:900;--hz:.7}
@@ -648,7 +649,7 @@ let tagT;function tagState(){clearTimeout(tagT);tagT=setTimeout(()=>{const it=S.
  ctag('icones',[...new Set(it.map(icOf))]);ctag('local',S.loc?S.loc.uf:'nenhum');ctag('online',L?'sim':'nao');ctag('idioma',LANG)},800)}
 
 // Fonte do cabeçalho e dos números e grade: ajustes independentes. Geist Pixel vem embutida (é a do site); as demais do Google Fonts.
-const FONTS={pixel:'Geist Pixel',geist:'Geist',mono:'Geist Mono',inter:'Inter',archivo:'Archivo',wide:'Archivo Expanded',grotesk:'Space Grotesk',iserif:'Instrument Serif'};
+const FONTS={pixel:'Geist Pixel',geist:'Geist',bebas:'Bebas Neue',inter:'Inter',archivo:'Archivo',wide:'Archivo Expanded',grotesk:'Space Grotesk',iserif:'Instrument Serif'};
 const GRIDS=['full','rows'];
 // notas: opts.notes = false (desligado), true (coluna, como sempre foi) ou 'top' (cabeçalho); só uma por vez
 const nMode=o=>o.notes==='top'?'top':o.notes?'col':'off';
