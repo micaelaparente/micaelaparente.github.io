@@ -841,7 +841,8 @@ drawer.addEventListener('focusin',e=>{if(ehTexto(e.target)&&matchMedia('(max-wid
 drawer.addEventListener('focusout',()=>{clearTimeout(tyT);tyT=setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches('.drawer input,.drawer select,.drawer textarea')))$('.app').classList.remove('typing')},150)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden&&$('#shareDlg').hidden&&$('#locDlg').hidden&&!e.target.closest('.drawer input,.drawer select,.drawer textarea'))closeDrawer()});
 const AKEY='meu-calendario-aba',abaG=v=>{try{localStorage.setItem(AKEY,v)}catch(e){}};
-if(matchMedia('(min-width:1000px)').matches){let a=null;try{a=localStorage.getItem(AKEY)}catch(e){}if(!a)a=S.items.length?'lem':'vis';if(TT[a])tab(a)}
+// computador: volta na última aba usada; celular e tablet: abre sempre em Estilo
+if(matchMedia('(min-width:1000px)').matches){let a=null;try{a=localStorage.getItem(AKEY)}catch(e){}if(!a)a=S.items.length?'lem':'vis';if(TT[a])tab(a)}else tab('vis')
 $('.tabs').addEventListener('click',()=>abaG(drawer.hidden?'none':($('.tabs [aria-selected=true]')||{}).dataset?.t||'none'));
 $('#dClose').addEventListener('click',()=>abaG('none'));
 // no celular as abas saem do cabeçalho e ficam entre a folha e a gaveta
