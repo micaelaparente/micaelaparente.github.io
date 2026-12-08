@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>calendário para imprimir — mono calendário — mica</title>
 <meta name="description" content="Calendário anual para imprimir em preto e branco: uma folha A4 paisagem por mês, com feriados e lembretes.">
 <meta name="theme-color" content="#f8f8f4">
@@ -136,6 +136,10 @@ a{color:inherit;text-decoration:none}
   .app.dOpen .fit{flex:none;height:min(36dvh,calc((100vw - 32px)*794/1123))}
   /* digitando no celular: o teclado ocupa metade da tela, então a folha sai e o formulário fica com o espaço todo */
   .app.dOpen.typing .stage{display:none}
+  /* a tela acaba em cima do teclado (iPhone não encolhe a página sozinho) */
+  .app{height:var(--vvh,100dvh)}
+  /* "Adicionar" preso no pé da gaveta: não some atrás do teclado nem quando a folha volta */
+  #addF.open #addGo{position:sticky;bottom:12px;z-index:2;box-shadow:0 0 0 12px var(--card)}
 }
 @media(max-width:700px){
   /* header de uma linha: mica, ano e salvar */
@@ -836,14 +840,20 @@ $('#dayBar').onclick=e=>{if(e.target.closest('[data-dv=all]')){closeEd(false);se
 
 /* ---------- tabs ---------- */
 const TT=tx({vis:'estilo',lem:'lembretes',imp:'imprimir'},{vis:'style',lem:'reminders',imp:'print'});const drawer=$('#drawer');
-function tab(t){$('#addF').classList.remove('open');const had=dayD;dayD=null;nwDay=null;if(had)renderItems();$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));$('#dTitle').textContent=TT[t];drawer.hidden=false;$('.app').classList.add('dOpen')}
-function closeDrawer(){leaveDay();drawer.hidden=true;$('.app').classList.remove('dOpen');$$('.tabs button').forEach(b=>b.setAttribute('aria-selected','false'))}
+function tab(t){$('#addF').classList.remove('open');const had=dayD;dayD=null;nwDay=null;if(had)renderItems();$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));$('#dTitle').textContent=TT[t];drawer.hidden=false;$('.app').classList.add('dOpen');if(typeof syncTyping==='function')syncTyping()}
+function closeDrawer(){leaveDay();drawer.hidden=true;$('.app').classList.remove('dOpen','typing');$$('.tabs button').forEach(b=>b.setAttribute('aria-selected','false'))}
 $('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!drawer.hidden&&b.getAttribute('aria-selected')==='true')closeDrawer();else{tab(b.dataset.t);$('.dBody').scrollTop=0;trk('aba_'+b.dataset.t)}};
 $('#dClose').onclick=closeDrawer;
 // celular: campo de texto com foco esconde a folha (o teclado deixaria o formulário com uma fresta)
 const ehTexto=el=>el&&el.matches&&el.matches('.drawer input:not([type=checkbox]),.drawer textarea');let tyT;
-drawer.addEventListener('focusin',e=>{if(ehTexto(e.target)&&matchMedia('(max-width:999px)').matches){clearTimeout(tyT);$('.app').classList.add('typing')}});
-drawer.addEventListener('focusout',()=>{clearTimeout(tyT);tyT=setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches('.drawer input,.drawer select,.drawer textarea')))$('.app').classList.remove('typing')},150)});
+// modo escrita: a folha some quando a pessoa começa a escrever e só volta quando ela termina (adicionou, salvou, esvaziou o campo ou saiu),
+// e não a cada troca de campo, botão ou lista dentro do formulário, o que fazia a tela pular
+function syncTyping(){const app=$('.app');let on=false;
+ try{const was=app.classList.contains('typing'),a=document.activeElement,ai=document.getElementById('addIn');
+  on=phone.matches&&!drawer.hidden&&$('#p-lem').classList.contains('on')&&(ehTexto(a)||(was&&(!!ai.value.trim()||!!openId)))}catch(e){}
+ app.classList.toggle('typing',on)}
+drawer.addEventListener('focusin',e=>{if(ehTexto(e.target)){clearTimeout(tyT);syncTyping()}});
+drawer.addEventListener('focusout',()=>{clearTimeout(tyT);tyT=setTimeout(syncTyping,150)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden&&$('#shareDlg').hidden&&$('#locDlg').hidden&&!e.target.closest('.drawer input,.drawer select,.drawer textarea')){if(dayD&&leaveDay())return;closeDrawer()}});
 const AKEY='meu-calendario-aba',abaG=v=>{try{localStorage.setItem(AKEY,v)}catch(e){}};
 // computador: volta na última aba usada; celular e tablet: abre sempre em Estilo
@@ -857,8 +867,9 @@ $('#resetM').onclick=()=>$('#resetBtn').click();
 // no celular, tocar na área cinza acima das abas fecha a gaveta (a folha e os botões seguem com a função deles)
 [$('.top'),$('.stage')].forEach(el=>el.addEventListener('click',e=>{if(drawer.hidden||e.target.closest('button,a,.strip,.mPick,.mList,input,select'))return;if(narrow.matches)closeDrawer();else if(el.classList.contains('stage'))leaveDay()}));
 // celular: fechar o teclado (botão voltar) deixava o cursor no campo e a folha escondida; ao fechar o teclado, solta o campo
-if(window.visualViewport){let vvMax=visualViewport.height;visualViewport.addEventListener('resize',()=>{const h=visualViewport.height;if(h>vvMax)vvMax=h;
- if(h>vvMax*.85&&$('.app').classList.contains('typing')){const a=document.activeElement;if(ehTexto(a))a.blur();$('.app').classList.remove('typing')}})}
+if(window.visualViewport){const vv=visualViewport;let vvMax=vv.height,vvW=vv.width;vv.addEventListener('resize',()=>{const h=vv.height;if(vv.width!==vvW){vvW=vv.width;vvMax=h}if(h>vvMax)vvMax=h;
+ if(Math.abs(vv.scale-1)<.02)document.documentElement.style.setProperty('--vvh',h+'px');
+ if(h>vvMax*.85){const a=document.activeElement;if($('.app').classList.contains('typing')&&ehTexto(a))a.blur();syncTyping();if(scrollY)scrollTo(0,0)}})}
 
 /* ---------- visual ---------- */
 const OPTS=[['shHol',tx('Sombrear feriados','Shade holidays')],['shWk',tx('Sombrear fins de semana','Shade weekends')],['lines',tx('Linhas para escrever','Writing lines')],['out',tx('Mostrar dias de outros meses','Show days from other months')]];
@@ -966,7 +977,7 @@ let edOrig=null;
 const edDirty=it=>!!edOrig&&edOrig.id===it.id&&canon(edOrig)!==canon(it);
 function cancelEd(){const i=S.items.findIndex(x=>x.id===openId);if(i>=0&&edOrig&&edOrig.id===openId&&edDirty(S.items[i])){S.items[i]=edOrig;trk('lembrete_cancelou')}openId=null;edOrig=null;commit()}
 function renderItems(){
- renderMonthList();renderWarn();markSel();
+ if(typeof syncTyping==='function')setTimeout(syncTyping,0);renderMonthList();renderWarn();markSel();
  $('#holTg').checked=!!S.opts.hol;
  $('#cntMine').textContent=S.items.length||'';
  $('#addF').hidden=!!openId&&S.items.some(i=>i.id===openId);
@@ -1112,7 +1123,7 @@ function addOne(){nwFromTitle();const t=addIn.value.trim();
  S.items.push(it);commit();trk('lembrete_add');trk('lembrete_add_form');
  addIn.value='';addMsg.hidden=true;nwReset();if(nwDay)Object.assign(NW,{r:nwAniv()?'yearly':'once'},nwDay);nwRender();
  const li=$(`#items li[data-id="${CSS.escape(it.id)}"]`);if(li)li.classList.add('new');goItem(it.id);
- toast(tx('Adicionado: ','Added: ')+it.title,()=>openItem(it.id,true),tx('Editar','Edit'));addIn.focus()}
+ toast(tx('Adicionado: ','Added: ')+it.title,()=>openItem(it.id,true),tx('Editar','Edit'));if(phone.matches){addIn.blur();syncTyping()}else addIn.focus()}// celular: fecha o teclado e a folha volta mostrando o dia
 $('#addF').onsubmit=e=>{e.preventDefault();addOne()};
 nwRender();
 let lemV='mine';
