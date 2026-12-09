@@ -479,6 +479,8 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 .sheet.shHol .c.hol{background:#f0f0f0}
 .sheet.shWk .c.wk:not(.out){background:#f0f0f0}
 .sheet.shHol .c.hol.wk{background:#f0f0f0}
+/* na impressão o Chrome pintava o cinza por cima da linha de baixo; o fundo fica só dentro da borda */
+.sheet .c{background-clip:padding-box}
 .sheet.noOut .c.out .n{visibility:hidden}
 .body.hasNotes{gap:14px}
 .stage .notes{cursor:pointer}
