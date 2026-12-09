@@ -628,8 +628,9 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 </div></div>
 <div class="ov" id="locDlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="locH">
   <h2 id="locH">onde você mora?</h2>
-  <p>Assim o calendário sugere os feriados do seu estado e da sua cidade. Você escolhe quais entram.</p>
-  <div class="row one"><div><label class="f" for="ufSel">Estado</label><select class="in" id="ufSel"></select></div></div>
+  <p>Assim o calendário mostra os feriados do seu país e sugere os da sua região e cidade. Você escolhe quais entram.</p>
+  <div class="row one"><div><label class="f" for="paisSel">País</label><select class="in" id="paisSel"><option value="BR">Brasil</option><option value="PT">Portugal</option></select></div></div>
+  <div class="row one"><div><label class="f" for="ufSel" id="ufLbl">Estado</label><select class="in" id="ufSel"></select></div></div>
   <div class="row one"><div><label class="f" for="citySel">Cidade</label><select class="in" id="citySel"></select></div></div>
   <div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn ghost" id="locSkip">Agora não</button><button class="btn pri" id="locOk">Continuar</button></div>
 </div></div>
@@ -648,6 +649,12 @@ const LANG=(()=>{if(document.documentElement.dataset.lang==='en')return'en';
  if(/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Araguaina|Santarem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Eirunepe|Noronha)$/.test(tz)||/^Brazil\//.test(tz))return'pt';
  return'en'})();
 const EN=LANG==='en',tx=(pt,en)=>EN?en:pt;
+/* país dos feriados e sugestões (Brasil ou Portugal). Vale o escolhido em "onde você mora?" (S.loc.country);
+   local salvo antes de existir Portugal é do Brasil; sem local, palpite pelo fuso (Lisboa, Madeira, Açores) ou pelo idioma pt-PT. */
+const PAIS_PALPITE=(()=>{let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ if(/^(Europe\/Lisbon|Atlantic\/Madeira|Atlantic\/Azores|Portugal)$/.test(tz))return'PT';if(/^America\/|^Brazil\//.test(tz))return'BR';
+ const ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];const pt=ls.find(l=>/^pt\b/i.test(l));return pt&&/^pt-PT$/i.test(pt)?'PT':'BR'})();
+const PAIS=()=>S.loc?S.loc.country||'BR':PAIS_PALPITE;
 // em inglês, dia e mês na ordem do navegador: en-US escreve 03/12 para 12 de março; en-GB, en-CA e o resto, 12/03
 const MD=EN&&(()=>{try{return new Intl.DateTimeFormat(navigator.language,{month:'2-digit',day:'2-digit'}).formatToParts(new Date(2027,2,12))[0].type==='month'}catch(e){return false}})();
 const MES=tx(['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],['January','February','March','April','May','June','July','August','September','October','November','December']);
@@ -678,7 +685,7 @@ let tagT;function tagState(){clearTimeout(tagT);tagT=setTimeout(()=>{const it=S.
  ctag('opcoes',Object.keys(S.opts).filter(k=>k!=='grid'&&S.opts[k]));ctag('ano',S.year);
  ctag('lembretes',faixa(it.length));ctag('lembretes_n',it.length);ctag('aniversarios',faixa(c('aniv')));ctag('tarefas',faixa(c('tarefa')));ctag('eventos',faixa(c('evento')));ctag('feriados_locais',faixa(c('feriado')));
  ctag('repeticoes',[...new Set(it.map(i=>i.r))]);ctag('sugestoes_usadas',it.filter(i=>i.sk&&!i.sk.startsWith('loc:')).map(i=>i.sk));
- ctag('icones',[...new Set(it.map(icOf))]);ctag('local',S.loc?S.loc.uf:'nenhum');ctag('online',L?'sim':'nao');ctag('idioma',LANG)},800)}
+ ctag('icones',[...new Set(it.map(icOf))]);ctag('local',S.loc?S.loc.uf:'nenhum');ctag('pais',PAIS());ctag('online',L?'sim':'nao');ctag('idioma',LANG)},800)}
 
 // Fonte do cabeçalho e dos números e grade: ajustes independentes. Geist Pixel vem embutida (é a do site); as demais do Google Fonts.
 const FONTS={pixel:'Geist Pixel',geist:'Geist',bebas:'Bebas Neue',inter:'Inter',archivo:'Archivo',wide:'Archivo Expanded',grotesk:'Space Grotesk',iserif:'Instrument Serif'};
@@ -709,6 +716,7 @@ function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=
 // em inglês, sem país escolhido: só os feriados que quase todo lugar tem
 function holidays(y){const H={},add=(dt,n)=>{H[dt.getMonth()+'-'+dt.getDate()]=n},fx=(m,d,n)=>add(new Date(y,m,d),n),e=easter(y),rel=(o,n)=>{const d=new Date(e);d.setDate(d.getDate()+o);add(d,n)};
 if(EN){fx(0,1,"New Year's Day");rel(0,'Easter');fx(11,25,'Christmas');return H}
+if(PAIS()==='PT'){fx(0,1,'Ano Novo');rel(-2,'Sexta-feira Santa');rel(0,'Páscoa');fx(3,25,'Dia da Liberdade');fx(4,1,'Dia do Trabalhador');rel(60,'Corpo de Deus');fx(5,10,'Dia de Portugal');fx(7,15,'Assunção de N. Sra.');fx(9,5,'Implantação da República');fx(10,1,'Todos os Santos');fx(11,1,'Restauração da Independência');fx(11,8,'Imaculada Conceição');fx(11,25,'Natal');return H}
 fx(0,1,'Confraternização');rel(-48,'Carnaval');rel(-47,'Carnaval');rel(-2,'Sexta-feira Santa');rel(0,'Páscoa');fx(3,21,'Tiradentes');fx(4,1,'Dia do Trabalho');rel(60,'Corpus Christi');fx(8,7,'Independência');fx(9,12,'N. Sra. Aparecida');fx(10,2,'Finados');fx(10,15,'Proclamação da República');fx(10,20,'Consciência Negra');fx(11,25,'Natal');return H}
 function nthWd(y,m,wd,n){const f=new Date(y,m,1).getDay();return 1+((wd-f+7)%7)+7*(n-1)}
 
@@ -753,6 +761,20 @@ const SUGS={
    {k:'carro',title:'Revisão do carro',ic:'car',kind:'tarefa',r:'yearly',m:5,d:0},
    {k:'lic',title:'Licenciamento',ic:'car',kind:'tarefa',r:'yearly',m:6,d:0},
    {k:'segcarro',title:'Seguro do carro',ic:'car',kind:'tarefa',r:'yearly',m:7,d:0}]}]},
+ // Portugal: mesmos k quando é a mesma coisa (IRS = Imposto de Renda), para não duplicar ao trocar de país
+ PT:{name:'Portugal',secs:[
+  {id:'notas',name:'Notas do mês',items:[
+   {k:'iuc',title:'IUC',ic:'car',kind:'tarefa',r:'yearly',m:0,d:0},// mês da matrícula: a pessoa ajusta
+   {k:'petvac',title:'Vacina do pet',ic:'pet',kind:'tarefa',r:'yearly',m:2,d:0},
+   {k:'ir',title:'IRS',ic:'cb',kind:'tarefa',r:'yearly',m:3,d:0},// entrega de abril a junho
+   {k:'imi',title:'IMI',ic:'home',kind:'tarefa',r:'yearly',m:4,d:0},// 1ª prestação em maio
+   {k:'carro',title:'Revisão do carro',ic:'car',kind:'tarefa',r:'yearly',m:5,d:0},
+   {k:'ipo',title:'Inspeção do carro',ic:'car',kind:'tarefa',r:'yearly',m:6,d:0},
+   {k:'segcarro',title:'Seguro do carro',ic:'car',kind:'tarefa',r:'yearly',m:7,d:0}]},
+  // não é feriado obrigatório: muitas empresas e o Estado dão tolerância de ponto
+  {id:'opc',name:'Tolerâncias de ponto',items:[
+   {k:'carnaval',title:'Carnaval',kind:'feriado',r:'easter',o:-47},
+   {k:'vespnatal',title:'Véspera de Natal',kind:'feriado',r:'yearly',m:11,d:24}]}]},
  // inglês, sem país: só o que vale em quase todo lugar. Mesmos k do Brasil, para a mesma sugestão não aparecer duas vezes
  EN:{name:'',secs:[
   {id:'notas',name:'Notes for the month',items:[
@@ -760,7 +782,7 @@ const SUGS={
    {k:'ir',title:'Tax return',ic:'cb',kind:'tarefa',r:'yearly',m:3,d:0},
    {k:'carro',title:'Car service',ic:'car',kind:'tarefa',r:'yearly',m:5,d:0},
    {k:'segcarro',title:'Car insurance',ic:'car',kind:'tarefa',r:'yearly',m:7,d:0}]}]}};
-function sugPack(){return EN?SUGS.EN:SUGS[(S.loc&&S.loc.country)||'BR']||SUGS.BR}
+function sugPack(){return EN?SUGS.EN:SUGS[PAIS()]||SUGS.BR}
 
 /* ---------- month model ---------- */
 function monthDays(y,m){
@@ -947,17 +969,43 @@ SC:['Santa Catarina',[],{'Florianópolis':['23/03 Aniversário de Florianópolis
 SP:['São Paulo',['09/07 Revolução de 1932'],{'São Paulo':['25/01 Aniversário de São Paulo'],'Campinas':['08/12 N. Sra. da Conceição'],'Guarulhos':['08/12 Aniversário de Guarulhos'],'São Bernardo do Campo':['20/08 Aniversário de SBC'],'Santo André':['08/04 Aniversário de Santo André'],'Osasco':['19/02 Emancipação de Osasco','13/06 Santo Antônio'],'Sorocaba':['15/08 Aniversário de Sorocaba'],'Ribeirão Preto':['20/01 São Sebastião','19/06 Aniversário de Ribeirão'],'São José dos Campos':['19/03 São José','27/07 Aniversário de SJC'],'São José do Rio Preto':['19/03 São José','08/12 N. Sra. da Conceição']}],
 SE:['Sergipe',['08/07 Independência de Sergipe'],{'Aracaju':['17/03 Aniversário de Aracaju','24/06 São João','08/12 N. Sra. da Conceição']}],
 TO:['Tocantins',['05/10 Criação do Tocantins','08/09 N. Sra. da Natividade'],{'Palmas':['19/03 São José','20/05 Aniversário de Palmas']}]};
+// Portugal: distrito ou região autónoma; feriado municipal das cidades maiores (Corpo de Deus etc. já são nacionais)
+Object.assign(LOC,{
+'PT-AVR':['Aveiro',[],{'Aveiro':['12/05 Santa Joana']}],
+'PT-BJA':['Beja',[],{'Beja':['E+39 Quinta-feira da Ascensão']}],
+'PT-BRG':['Braga',[],{'Braga':['24/06 São João'],'Guimarães':['24/06 São João']}],
+'PT-BGC':['Bragança',[],{'Bragança':['22/08 N. Sra. das Graças']}],
+'PT-CBR':['Castelo Branco',[],{}],
+'PT-CMB':['Coimbra',[],{'Coimbra':['04/07 Rainha Santa Isabel']}],
+'PT-EVR':['Évora',[],{'Évora':['29/06 São Pedro']}],
+'PT-FAR':['Faro',[],{'Faro':['07/09 Dia da Cidade']}],
+'PT-GRD':['Guarda',[],{'Guarda':['27/11 Dia da Cidade']}],
+'PT-LRA':['Leiria',[],{'Leiria':['22/05 Dia da Cidade']}],
+'PT-LSB':['Lisboa',[],{'Lisboa':['13/06 Santo António'],'Sintra':['29/06 São Pedro']}],
+'PT-PTG':['Portalegre',[],{'Portalegre':['23/05 Dia da Cidade']}],
+'PT-PRT':['Porto',[],{'Porto':['24/06 São João'],'Vila Nova de Gaia':['24/06 São João']}],
+'PT-STR':['Santarém',[],{'Santarém':['19/03 São José']}],
+'PT-STB':['Setúbal',[],{'Setúbal':['15/09 Dia de Bocage']}],
+'PT-VCT':['Viana do Castelo',[],{'Viana do Castelo':['20/08 N. Sra. da Agonia']}],
+'PT-VRL':['Vila Real',[],{'Vila Real':['13/06 Santo António']}],
+'PT-VIS':['Viseu',[],{'Viseu':['21/09 São Mateus']}],
+'PT-AC':['Açores',['E+50 Dia dos Açores'],{'Ponta Delgada':['E+36 Senhor Santo Cristo'],'Angra do Heroísmo':['24/06 São João']}],
+'PT-MA':['Madeira',['01/07 Dia da Madeira','26/12 Primeira Oitava'],{'Funchal':['21/08 Dia da Cidade']}]});
+const ehPT=k=>k.startsWith('PT-');
 function locSugs(){const l=S.loc;if(EN||!l||!LOC[l.uf])return[];const [un,st,cs]=LOC[l.uf];const out=[];
  const mk=(str,scope)=>{const m=str.match(/^(?:(\d\d)\/(\d\d)|E([+-]\d+)) (.+)$/);if(!m)return;const it={k:`loc:${l.uf}:${scope}:${m[4]}`,g:'loc',title:m[4],kind:'feriado',fixed:1};if(m[3]!=null)Object.assign(it,{r:'easter',o:+m[3]});else Object.assign(it,{r:'yearly',d:+m[1],m:+m[2]-1});out.push(it)};
  st.forEach(x=>mk(x,'uf'));(cs[l.city]||[]).forEach(x=>mk(x,'c'));return out}
-function locName(){const l=S.loc;if(!l||!LOC[l.uf])return'';return(l.city&&l.city!=='—'?l.city+' · ':'')+l.uf}
-function openLoc(){const uf=$('#ufSel');uf.innerHTML='<option value="">Escolha o estado</option>'+Object.entries(LOC).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
- uf.value=S.loc?S.loc.uf:'';fillCities();if(S.loc)$('#citySel').value=S.loc.city;$('#locDlg').hidden=false;setTimeout(()=>uf.focus(),50)}
+function locName(){const l=S.loc;if(!l||!LOC[l.uf])return'';const r=ehPT(l.uf)?LOC[l.uf][0]:l.uf;return l.city&&l.city!=='—'?(l.city===r?r:l.city+' · '+r):r}
+function fillUfs(){const pt=$('#paisSel').value==='PT',uf=$('#ufSel');$('#ufLbl').textContent=pt?'Distrito ou região':'Estado';
+ uf.innerHTML=`<option value="">${pt?'Escolha o distrito':'Escolha o estado'}</option>`+Object.entries(LOC).filter(([k])=>ehPT(k)===pt).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');fillCities()}
+function openLoc(){$('#paisSel').value=PAIS();fillUfs();const uf=$('#ufSel');
+ if(S.loc&&LOC[S.loc.uf]&&ehPT(S.loc.uf)===(PAIS()==='PT'))uf.value=S.loc.uf;fillCities();if(S.loc)$('#citySel').value=S.loc.city;$('#locDlg').hidden=false;setTimeout(()=>uf.focus(),50)}
 function fillCities(){const uf=$('#ufSel').value,c=$('#citySel');if(!uf){c.innerHTML='<option value="">—</option>';c.disabled=true;return}c.disabled=false;
  c.innerHTML=Object.keys(LOC[uf][2]).map(n=>`<option>${n}</option>`).join('')+'<option value="—">Outra cidade</option>'}
 $('#ufSel').onchange=fillCities;
+$('#paisSel').onchange=fillUfs;
 $('#locSkip').onclick=()=>{trk('local_agora_nao');S.locAsked=true;$('#locDlg').hidden=true;save()};
-$('#locOk').onclick=()=>{const uf=$('#ufSel').value;if(!uf){$('#ufSel').focus();return}S.loc={uf,city:$('#citySel').value||'—'};trk('escolheu_local');S.locAsked=true;$('#locDlg').hidden=true;
+$('#locOk').onclick=()=>{const uf=$('#ufSel').value;if(!uf){$('#ufSel').focus();return}S.loc={country:ehPT(uf)?'PT':'BR',uf,city:$('#citySel').value||'—'};trk('escolheu_local');S.locAsked=true;$('#locDlg').hidden=true;
  const n=locSugs().filter(s=>!hasSug(s.k)).length;commit();renderLoc();tab('lem');setView('new');
  if(n)requestAnimationFrame(()=>{const h=$('#sugs h4[data-sec="loc"]');if(h)h.scrollIntoView({block:'start',behavior:'smooth'})});
  toast(n?`${n} feriados da cidade nas sugestões`:'Essa cidade não tem feriados além dos nacionais')};
