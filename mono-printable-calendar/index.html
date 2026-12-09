@@ -583,12 +583,12 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 <dialog id="pixDlg" aria-labelledby="pixT">
   <button class="x" id="pixX" aria-label="Fechar sem imprimir">×</button>
   <h2 id="pixT">Antes de imprimir</h2>
-  <p id="pixTxt">O calendário é gratuito. Se ele te ajudou, dá pra apoiar com qualquer valor via Pix. É opcional.</p>
+  <p id="pixTxt">Gostou da ferramenta? Considere apoiar com um Pix!</p>
   <div class="seg" id="pixVal"><button data-v="10">R$ 10</button><button data-v="15">R$ 15</button><button data-v="25">R$ 25</button><button data-v="0">Outro</button></div>
   <div class="pixQr" id="pixQr" role="img" aria-label="QR code do Pix"></div>
   <p class="pixHint" id="pixHint"></p>
   <div class="acts"><button class="btn" id="pixCopy">Copiar código Pix</button><button class="btn pri" id="pixGo">Imprimir</button></div>
-  <button class="link done" id="pixDone">Já contribuí, não mostrar de novo</button>
+  <button class="link done" id="pixDone">Contribuir depois da impressão</button>
 </dialog>
 <div id="printRoot" aria-hidden="true" data-clarity-mask="True"></div>
 <div class="ov" id="shareDlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="shareH">
@@ -1449,12 +1449,12 @@ async function renderPix(){$$('#pixVal button').forEach(b=>b.setAttribute('aria-
  const code=pixCode(pixV),box=$('#pixQr');box.dataset.code=code;
  try{const qrcode=await loadQR();if(box.dataset.code!==code)return;const q=qrcode(0,'M');q.addData(code);q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
  catch(e){box.innerHTML='';$('#pixHint').textContent='Não deu pra mostrar o QR. Use "Copiar código Pix".'}}
-// aparece na 1ª impressão de cada visita; some de vez com "já contribuí". Na versão em inglês não aparece.
+// aparece na 1ª impressão de cada visita. Na versão em inglês não aparece.
 function askPix(go){if(EN||localStorage.getItem('pixFeito')||sessionStorage.getItem('pixVisto')){go();return}
  sessionStorage.setItem('pixVisto','1');pixNext=go;openPix(true);trk('pix_abriu')}
 // antes de imprimir (print=true) ou só para apoiar, pelo link da aba Imprimir (print=false)
 function openPix(print){$('#pixT').textContent=print?'Antes de imprimir':'Apoie o calendário';
- $('#pixTxt').textContent=print?'O calendário é gratuito. Se ele te ajudou, dá pra apoiar com qualquer valor via Pix. É opcional.':'Que bom que a impressão deu certo! O calendário é gratuito e qualquer valor via Pix ajuda a mantê-lo.';
+ $('#pixTxt').textContent=print?'Gostou da ferramenta? Considere apoiar com um Pix!':'Que bom que a impressão deu certo! O calendário é gratuito e qualquer valor via Pix ajuda a mantê-lo.';
  $('#pixGo').textContent=print?'Imprimir':'Fechar';$('#pixDone').hidden=!print;$('#pixX').setAttribute('aria-label',print?'Fechar sem imprimir':'Fechar');
  renderPix();$('#pixDlg').showModal()}
 $('#pixAfter').hidden=EN;
@@ -1464,7 +1464,7 @@ $('#pixVal').onclick=e=>{const b=e.target.closest('button');if(!b)return;pixV=+b
 $('#pixCopy').onclick=async()=>{const c=pixCode(pixV);try{await navigator.clipboard.writeText(c)}catch(e){const t=document.createElement('textarea');t.value=c;$('#pixDlg').appendChild(t);t.select();document.execCommand('copy');t.remove()}
  $('#pixCopy').textContent='Código copiado ✓';trk('pix_copiou')};
 $('#pixGo').onclick=()=>{trk(pixNext?'pix_imprimir':'pix_fechou');pixClose(true)};
-$('#pixDone').onclick=()=>{localStorage.setItem('pixFeito','1');trk('pix_ja_contribuiu');pixClose(true)};
+$('#pixDone').onclick=()=>{trk('pix_depois');pixClose(true)};
 $('#pixX').onclick=()=>{trk('pix_fechou');pixClose(false)};
 $('#pixDlg').addEventListener('close',()=>{pixNext=null});
 renderPrint();
