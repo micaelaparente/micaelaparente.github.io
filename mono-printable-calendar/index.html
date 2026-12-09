@@ -633,13 +633,12 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- idioma: pt ou en, escolhido pelo navegador (sem seletor) ----------
-   Português se: algum idioma do navegador é português; ou o fuso é do Brasil (brasileiro com navegador em inglês);
-   ou este aparelho já tinha calendário (quem usava antes do inglês continua igual). O resto: inglês.
+   Português se algum idioma do navegador é português ou se o fuso é do Brasil (brasileiro com navegador em inglês). O resto: inglês.
    Texto novo: tx('em português','in English') no próprio lugar. No HTML: data-en (conteúdo) e data-en-al / data-en-ti (aria-label / title). */
 const LANG=(()=>{const ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'pt'];if(ls.some(l=>/^pt\b/i.test(l)))return'pt';
  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
  if(/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Araguaina|Santarem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Eirunepe|Noronha)$/.test(tz)||/^Brazil\//.test(tz))return'pt';
- try{if(localStorage.getItem('meu-calendario-v1')||localStorage.getItem('meu-calendario-link'))return'pt'}catch(e){}return'en'})();
+ return'en'})();
 const EN=LANG==='en',tx=(pt,en)=>EN?en:pt;
 // em inglês, dia e mês na ordem do navegador: en-US escreve 03/12 para 12 de março; en-GB, en-CA e o resto, 12/03
 const MD=EN&&(()=>{try{return new Intl.DateTimeFormat(navigator.language,{month:'2-digit',day:'2-digit'}).formatToParts(new Date(2027,2,12))[0].type==='month'}catch(e){return false}})();
