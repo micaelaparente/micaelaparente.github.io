@@ -108,6 +108,7 @@ a{color:inherit;text-decoration:none}
 .mList .empty{padding:10px 0}
 .iconBtn{width:36px;height:36px;border-radius:var(--r);border:1px solid var(--rule);background:var(--card);font:400 18px/1 var(--mono);display:grid;place-items:center}
 .iconBtn:hover{border-color:var(--ink)}
+.iconBtn:disabled{opacity:.35;cursor:default}.iconBtn:disabled:hover{border-color:var(--rule)}
 .nav .hint{margin-left:auto}
 .fit{flex:1;min-height:0;display:grid;place-items:center}
 .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:0;height:0;box-shadow:0 1px 2px rgba(22,22,22,.12),0 10px 34px rgba(22,22,22,.10)}
@@ -512,7 +513,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
   <a class="home" href="https://micaelaparente.github.io/" aria-label="mica, voltar para o site" data-en-al="mica, back to the site">mica<span class="dot"></span></a>
   <div class="crumb">
     <span class="sl" aria-hidden="true">/</span><a class="dotL" href="https://micaelaparente.github.io/" aria-label="mica, voltar para o site" data-en-al="mica, back to the site" title="mica"><span class="dot" aria-hidden="true"></span></a><h1 data-en="mono calendar">mono calendário</h1>
-    <div class="yearSel" aria-label="Ano" data-en-al="Year"><button id="yPrev" aria-label="Ano anterior" data-en-al="Previous year">‹</button><b id="yLbl">2027</b><button id="yNext" aria-label="Próximo ano" data-en-al="Next year">›</button></div>
+    <div class="yearSel" aria-label="Ano" data-en-al="Year"><b id="yLbl">2027</b></div>
   </div>
   <div class="acct">
     <span class="status label" hidden><span id="status"></span></span>
@@ -533,7 +534,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
       <button class="iconBtn" id="mNext" aria-label="Próximo mês" data-en-al="Next month">›</button>
     </div>
     <div class="fit" id="fit" data-clarity-mask="True"><div class="strip" id="strip"></div></div>
-    <div class="mPick" id="mPick" role="dialog" aria-label="Escolher mês e ano" data-en-al="Choose month and year" hidden><div class="yRow"><button type="button" class="iconBtn" id="pyPrev" aria-label="Ano anterior" data-en-al="Previous year">‹</button><b id="pyLbl">2027</b><button type="button" class="iconBtn" id="pyNext" aria-label="Próximo ano" data-en-al="Next year">›</button></div><div class="mpick" id="mGrid"></div></div>
+    <div class="mPick" id="mPick" role="dialog" aria-label="Escolher mês e ano" data-en-al="Choose month and year" hidden><div class="yRow"><b id="pyLbl">2027</b></div><div class="mpick" id="mGrid"></div></div>
     <div class="months" id="months"></div>
     <div class="mList" id="mList" aria-live="polite"></div>
   </section>
@@ -677,7 +678,9 @@ const FONTS={pixel:'Geist Pixel',geist:'Geist',bebas:'Bebas Neue',inter:'Inter',
 const GRIDS=['full','rows'];
 // notas: opts.notes = false (desligado), true (coluna, como sempre foi) ou 'top' (cabeçalho); só uma por vez
 const nMode=o=>o.notes==='top'?'top':o.notes?'col':'off';
-const DEF={year:2027,font:'pixel',wk:0,sub:'',hs:'m',loc:null,locAsked:false,opts:{lines:true,hol:true,shHol:true,shWk:false,out:true,notes:false,grid:'full'},items:[],sug:{},updatedAt:0,owner:null};
+// o calendário é de um ano só: quem já tinha outro ano salvo volta para ANO ao abrir
+const ANO=2027;
+const DEF={year:ANO,font:'pixel',wk:0,sub:'',hs:'m',loc:null,locAsked:false,opts:{lines:true,hol:true,shHol:false,shWk:false,out:true,notes:false,grid:'full'},items:[],sug:{},updatedAt:0,owner:null};
 /* Calendário salvo online: nome + senha (supabase/compartilhar.sql). L = {nome, s: sessão, S: cópia, base} fica no aparelho;
    o calendário próprio do aparelho (KEY) não é tocado enquanto um calendário online está aberto. */
 const LKEY='meu-calendario-link';
@@ -692,7 +695,7 @@ let pede=null;{const n=hashNome();if(n&&(!L||L.nome!==n))pede=n}// nome no ender
 const storeL=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}};
 let S=load();
 function load(){if(L)return L.S?fix(L.S):Object.assign(structuredClone(DEF),{locAsked:true});try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.items)return fix(j)}catch(e){}return structuredClone(DEF)}
-function fix(j){const o=structuredClone(DEF);Object.assign(o,j);o.opts=Object.assign({},DEF.opts,j.opts||{});o.sug=j.sug||{};if(!j.font){const T={suico:['archivo','full'],cartaz:['archivo','full'],papel:['iserif','rows'],classico:['iserif','full'],bloco:['wide','full']}[j.theme]||['pixel','full'];o.font=T[0];if(!(j.opts&&j.opts.grid))o.opts.grid=T[1]}delete o.theme;if(!FONTS[o.font])o.font='pixel';if(!GRIDS.includes(o.opts.grid))o.opts.grid='full';o.items=Array.isArray(j.items)?j.items.filter(i=>i&&typeof i.title==='string'):[];return o}
+function fix(j){const o=structuredClone(DEF);Object.assign(o,j);o.opts=Object.assign({},DEF.opts,j.opts||{});o.sug=j.sug||{};if(!j.font){const T={suico:['archivo','full'],cartaz:['archivo','full'],papel:['iserif','rows'],classico:['iserif','full'],bloco:['wide','full']}[j.theme]||['pixel','full'];o.font=T[0];if(!(j.opts&&j.opts.grid))o.opts.grid=T[1]}delete o.theme;if(!FONTS[o.font])o.font='pixel';if(!GRIDS.includes(o.opts.grid))o.opts.grid='full';o.items=Array.isArray(j.items)?j.items.filter(i=>i&&typeof i.title==='string'):[];o.year=ANO;return o}
 
 /* ---------- holidays ---------- */
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
@@ -810,19 +813,17 @@ const ro=new ResizeObserver(()=>{scale();goto(cur,'auto')});ro.observe($('#fit')
 function rove(){$$('.slot .c[data-d]').forEach(c=>{c.tabIndex=-1;if(!c.hasAttribute('role')){const [y,m,d]=c.dataset.d.split('-').map(Number);c.setAttribute('role','button');c.setAttribute('aria-label',tx(`${d} de ${mesL(m-1)}`,`${MES[m-1]} ${d}`))}});
  const sl=$(`.slot[data-m="${cur}"]`);if(!sl)return;const t=sl.querySelector('.c.sel')||sl.querySelector('.c[data-d]');if(t)t.tabIndex=0}
 function markSel(){$$('.slot .c.sel').forEach(c=>c.classList.remove('sel'));if(dayD&&dayD.d){const c=strip.querySelector(`.c[data-d="${dayD.y}-${pad(dayD.m+1)}-${pad(dayD.d)}"]`);if(c)c.classList.add('sel')}rove()}
-function setCur(m,scroll){cur=m;$('#mLblM').textContent=mesL(m);$('#mLblY').textContent=S.year;renderMonthList();if(typeof dayD!=='undefined')markSel();$$('#months button').forEach((b,i)=>b.setAttribute('aria-current',i===m));$('#prCur').textContent=MES[m];if(scroll)goto(m,'smooth')}
+function setCur(m,scroll){cur=m;$('#mLblM').textContent=mesL(m);$('#mLblY').textContent=S.year;renderMonthList();if(typeof dayD!=='undefined')markSel();$$('#months button').forEach((b,i)=>b.setAttribute('aria-current',i===m));$('#prCur').textContent=MES[m];$('#mPrev').disabled=m===0;$('#mNext').disabled=m===11;if(scroll)goto(m,'smooth')}
 function goto(m,b){strip.scrollTo({left:m*strip.clientWidth,behavior:b})}
 let st;strip.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{if(!strip.clientWidth)return;/* folha escondida (teclado, tela baixa): sem largura não há mês */const m=Math.round(strip.scrollLeft/strip.clientWidth);if(m!==cur)setCur(m,false)},60)});
-// as setas passam de dezembro para janeiro do ano seguinte (e de volta), já que o ano aparece junto do mês
-function setYear(y){if(y===S.year)return;trk('trocou_ano');S.year=y;save();renderNow();renderItems();renderSugs()}
-$('#mPrev').onclick=()=>{if(cur===0){setYear(S.year-1);setCur(11,false);goto(11,'auto')}else setCur(cur-1,true)};
-$('#mNext').onclick=()=>{if(cur===11){setYear(S.year+1);setCur(0,false);goto(0,'auto')}else setCur(cur+1,true)};
+// o calendário é só de ANO: as setas param em janeiro e em dezembro
+$('#mPrev').onclick=()=>{if(cur>0)setCur(cur-1,true)};
+$('#mNext').onclick=()=>{if(cur<11)setCur(cur+1,true)};
 // seletor de mês e ano (toque no nome do mês)
 const mPick=$('#mPick');
 function pickRender(){$('#pyLbl').textContent=S.year;$('#mGrid').innerHTML=MES.map((n,m)=>`<button type="button" data-m="${m}" aria-current="${m===cur}">${n.slice(0,3)}</button>`).join('')}
 function pickOpen(o){mPick.hidden=!o;$('#mLbl').setAttribute('aria-expanded',o);if(o){pickRender();const n=$('.nav').getBoundingClientRect(),st=$('.stage').getBoundingClientRect();mPick.style.top=(n.bottom-st.top+6)+'px';($('#mGrid [aria-current=true]')||$('#mGrid button')).focus({preventScroll:true})}}
 $('#mLbl').onclick=()=>{trk('abriu_seletor_mes');pickOpen(mPick.hidden)};
-$('#pyPrev').onclick=()=>{setYear(S.year-1);pickRender()};$('#pyNext').onclick=()=>{setYear(S.year+1);pickRender()};
 $('#mGrid').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;pickOpen(false);setCur(+b.dataset.m,true);$('#mLbl').focus({preventScroll:true})};
 // fecha ao tocar fora (dedo ou mouse) e ao rolar qualquer coisa, para não ficar boiando sobre a folha
 document.addEventListener('pointerdown',e=>{if(!mPick.hidden&&!e.target.closest('#mPick,#mLbl'))pickOpen(false)});
@@ -846,7 +847,6 @@ strip.addEventListener('keydown',e=>{const c=e.target.closest('.c[data-d]');if(!
  const st={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!st)return;e.preventDefault();
  const cs=[...c.closest('.slot').querySelectorAll('.c[data-d]')],n=cs[cs.indexOf(c)+st];if(n){c.tabIndex=-1;n.tabIndex=0;n.focus({preventScroll:true})}});
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,.c[data-d]'))return;if(e.key==='ArrowLeft')$('#mPrev').click();if(e.key==='ArrowRight')$('#mNext').click()});
-$('#yPrev').onclick=()=>{trk('trocou_ano');S.year--;save();render();renderItems();renderSugs()};$('#yNext').onclick=()=>{trk('trocou_ano');S.year++;save();render();renderItems();renderSugs()};
 var dayD=null,nwDay=null;// dayD: dia clicado na folha (a lista mostra só ele); nwDay: dia já marcado no formulário. Somem ao trocar de aba ou de vista
 const dayIts=(y,m,d)=>{const wd=new Date(y,m,d).getDay();return S.items.filter(i=>occurs(i,y,m,d,wd))};
 // dia com lembretes: a lista daquele dia (um só já abre para editar); dia vazio: direto para adicionar nele
@@ -1034,7 +1034,7 @@ function openItem(id,jump){setView('mine');openId=id;renderItems();const li=$(`#
 function closeEd(rerender=true){const it=S.items.find(i=>i.id===openId);openId=null;
  if(it&&!it.title.trim()){S.items=S.items.filter(i=>i!==it);commit();return}if(rerender)renderItems()}
 function goItem(id){const it=S.items.find(i=>i.id===id),fo=it&&firstOcc(it);if(!fo)return;
- if(fo.y!==S.year){S.year=fo.y;save();renderNow();renderItems();renderSugs()}setCur(fo.m,true);
+ if(fo.y!==S.year)return;/* lembrete de outro ano: a folha é só de ANO, não pula */setCur(fo.m,true);
  setTimeout(()=>{const c=strip.querySelector(`.c[data-d="${fo.y}-${pad(fo.m+1)}-${pad(fo.d)}"]`);if(c){c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}},140)}
 function notesOn(it){if(it&&it.d===0&&!S.opts.notes){S.opts.notes=true;renderVis()}}
 function setKind(it,k){it.kind=k;if(k==='aniv'&&it.r==='once'){it.r='yearly';delete it.y}}
@@ -1330,7 +1330,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.addEventListener('hashchange',()=>{const n=hashNome();if(n&&(!L||n!==L.nome))location.reload()});
 // abre (ou reabre) um calendário online neste aparelho. s = estado inicial (null: vem do servidor)
 // s = estado já conhecido (null: vem todo do servidor); base = último ponto em que aparelho e servidor concordavam
-async function entrouEm(nome,sessao,s,base){L={nome,s:sessao,S:s||S};if(s)L.base=base||snapBase(cfgOf(s),s.items);storeL();pede=null;
+async function entrouEm(nome,sessao,s,base){L={nome,s:sessao,S:s||S};if(s)L.base=base||snapBase(cfgOf(s),s.items);storeL();pede=null;renderWarn();
  history.replaceState(null,'',urlDe(nome));statusLink();tagState();if(!s||base)await sync(true);iniciarPoll()}
 
 /* diálogo: salvar online, entrar, acesso, trocar senha */
