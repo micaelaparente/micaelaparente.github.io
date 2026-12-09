@@ -766,7 +766,7 @@ function sugPack(){return EN?SUGS.EN:SUGS[(S.loc&&S.loc.country)||'BR']||SUGS.BR
 function monthDays(y,m){
  const H=holidays(y);const out=[];const D=dim(y,m);
  for(let d=1;d<=D;d++){const wd=new Date(y,m,d).getDay();const its=S.items.filter(i=>occurs(i,y,m,d,wd));
-  const loc=its.filter(i=>i.kind==='feriado'),hol=H[m+'-'+d]||(loc[0]&&loc[0].title)||'';
+  const loc=its.filter(i=>i.kind==='feriado'),hol=S.opts.hol?H[m+'-'+d]||(loc[0]&&loc[0].title)||'':'';
   out.push({d,wd,hol,its:its.filter(i=>i.kind!=='feriado').sort((a,b)=>'aniv evento tarefa'.indexOf(a.kind)-'aniv evento tarefa'.indexOf(b.kind))})}
  return out}
 /* ícones: pixel 8×8, como o ponto do site; um path preto só, para sair limpo na impressão.
@@ -838,9 +838,9 @@ document.addEventListener('scroll',e=>{if(!mPick.hidden&&!(e.target.closest&&e.t
 mPick.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();pickOpen(false);$('#mLbl').focus()}});
 // celular, gaveta fechada: os lembretes do mês mostrado, sem repetir os semanais; tocar abre para editar
 function renderMonthList(){const box=$('#mList');if(!box)return;const y=S.year,m=cur,D=dim(y,m),seen=new Map(),ro=document.body.classList.contains('ro');
- for(let d=1;d<=D;d++){const wd=new Date(y,m,d).getDay();for(const i of S.items)if(!seen.has(i.id)&&occurs(i,y,m,d,wd))seen.set(i.id,{i,d})}
+ const hol=S.opts.hol;for(let d=1;d<=D;d++){const wd=new Date(y,m,d).getDay();for(const i of S.items)if(!seen.has(i.id)&&(hol||i.kind!=='feriado')&&occurs(i,y,m,d,wd))seen.set(i.id,{i,d})}
  for(const i of S.items)if(!seen.has(i.id)&&noteIn(i,y,m))seen.set(i.id,{i,d:0});
- const rows=[...seen.values()];for(const [k,n] of Object.entries(holidays(y))){const [hm,hd]=k.split('-').map(Number);if(hm===m)rows.push({i:{id:'nat-'+k,title:n},d:hd,nat:true})}
+ const rows=[...seen.values()];if(hol)for(const [k,n] of Object.entries(holidays(y))){const [hm,hd]=k.split('-').map(Number);if(hm===m)rows.push({i:{id:'nat-'+k,title:n},d:hd,nat:true})}
  rows.sort((a,b)=>(a.d||99)-(b.d||99)||a.i.title.localeCompare(b.i.title));
  const dc=x=>x.d===0?tx('nota','note'):x.i.r==='weekly'?tx('sem','wk'):ddmm(m,x.d);
  const li=x=>{if(x.nat)return`<li class="nat"><div class="rowH"><span class="dc">${dc(x)}</span><span class="ic">${ICO.dt}</span><span class="t"><span class="tt">${esc(x.i.title)}</span></span></div></li>`;
@@ -1018,7 +1018,7 @@ function renderItems(){
  if(openId&&!S.items.some(i=>i.id===openId))openId=null;
  if(!openId)edOrig=null;else if(!edOrig||edOrig.id!==openId)edOrig=structuredClone(S.items.find(i=>i.id===openId));
  const dd=dayD,ddWd=dd&&new Date(dd.y,dd.m,dd.d).getDay();
- const showHol=S.opts.hol||!!dd;// "Mostrar feriados" vale só para a lista; a folha e o dia clicado mostram sempre
+ const showHol=S.opts.hol;// "Mostrar feriados" vale para tudo: lista, dia clicado, folha e impressão
  const rows=S.items.filter(i=>showHol||i.kind!=='feriado'||i.id===openId).filter(i=>!dd||(dd.d!==0&&occurs(i,dd.y,dd.m,dd.d,ddWd))||noteIn(i,dd.y,dd.m)).map(i=>({i,fo:firstOcc(i)}));
  if(showHol)for(const [k,n] of Object.entries(holidays(dd?dd.y:S.year))){if(dd&&k!==dd.m+'-'+dd.d)continue;const [m,d]=k.split('-').map(Number);rows.push({i:{id:'nat-'+k,title:n,r:'nat'},fo:{y:dd?dd.y:S.year,m,d},nat:true})}
  $('#dayBar').hidden=!dd;$('.holTg').style.display=dd?'none':'';
