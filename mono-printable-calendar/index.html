@@ -416,13 +416,16 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
    Two independent knobs: f-* sets the lettering (header + day numbers), g-* sets the grid. */
 .sheet{--k:1;--hz:1;width:1123px;height:794px;background:#fff;color:#000;padding:34px 40px 30px;display:flex;flex-direction:column;gap:18px;font-family:var(--sans);position:relative}
 .sheet.hs-s{--k:.72}.sheet.hs-l{--k:1.25}
+/* Archivo Expanded grande com notas no cabeçalho: meses longos empurravam as notas para fora da folha */
+.sheet.tNotes.f-wide.hs-l{--k:1.1}
 .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:24px;flex:none}
 .hd .nm,.hd .yr{font-family:var(--hf);font-weight:var(--hw);font-stretch:var(--hx,100%);font-size:calc(var(--k)*var(--hz)*88px);line-height:.92;letter-spacing:var(--hl);text-transform:var(--ht);white-space:nowrap}
 .hd .yr{color:#a3a3a3}
 /* notas no cabeçalho: o ano vem logo depois do mês e o canto direito vira um bloco de notas discreto */
 .tNotes .hd{grid-template-columns:max-content minmax(150px,280px);justify-content:space-between;align-items:end}
 .tNotes .hd .nm .yr{margin-left:.26em}
-.hn{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;padding-bottom:2px}
+/* a última linha das notas cai na linha de base do título: --hb é quanto a caixa do título desce abaixo da base, em fração do corpo (muda com a fonte) */
+.hn{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;margin-bottom:calc(var(--k)*var(--hz)*88px*var(--hb,.11))}
 .hn b{font:500 8px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a3a3a3;margin-bottom:2px}
 .hn i{flex:none;display:flex;align-items:flex-end;gap:4px;height:17px;padding-bottom:3px;border-bottom:1px dashed #d4d4d4;font:500 8px/1.25 var(--mono);letter-spacing:.04em;text-transform:uppercase;font-style:normal;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hn i span{overflow:hidden;text-overflow:ellipsis}
@@ -430,6 +433,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 .hn i.more{color:#888}
 /* mais de 3 notas: duas colunas de 3 linhas, com o bloco um pouco mais largo */
 .hn .hc{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:14px}
+.hs-s .hn .hc{grid-template-rows:repeat(2,auto)}.hs-l .hn .hc{grid-template-rows:repeat(4,auto)}
 .tNotes .hd:has(.hn.two){grid-template-columns:max-content minmax(150px,380px)}
 .stage .hn{cursor:pointer}
 .body{flex:1;display:flex;gap:16px;min-height:0}
@@ -467,15 +471,15 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 .g-rows .notes b,.g-rows .notes .lines{padding-left:2px}
 
 /* lettering */
-.f-pixel{--hf:"Geist Pixel","Geist Mono",monospace;--hw:400;--hl:-.02em;--ht:lowercase;--nf:"Geist Mono",monospace;--nw:500}
-.f-geist{--hf:Geist,sans-serif;--hw:600;--hl:-.045em;--ht:lowercase;--nf:Geist,sans-serif;--nw:600}
+.f-pixel{--hb:.1074;--hf:"Geist Pixel","Geist Mono",monospace;--hw:400;--hl:-.02em;--ht:lowercase;--nf:"Geist Mono",monospace;--nw:500}
+.f-geist{--hb:.1074;--hf:Geist,sans-serif;--hw:600;--hl:-.045em;--ht:lowercase;--nf:Geist,sans-serif;--nw:600}
 /* condensada em maiúsculas, de cartaz (as outras em maiúsculas, Archivo e Archivo Expanded, são largas); números na Geist Mono */
-.f-bebas{--hf:"Bebas Neue",sans-serif;--hw:400;--hl:0em;--ht:uppercase;--nf:"Geist Mono",monospace;--nw:500}
-.f-inter{--hf:Inter,sans-serif;--hw:700;--hl:-.045em;--ht:none;--nf:Inter,sans-serif;--nw:700}
-.f-archivo{--hf:Archivo,sans-serif;--hw:800;--hl:-.03em;--ht:uppercase;--nf:Archivo,sans-serif;--nw:800;--hz:.86}
-.f-wide{--hf:Archivo,sans-serif;--hw:900;--hx:125%;--hl:-.01em;--ht:uppercase;--nf:Archivo,sans-serif;--nw:900;--hz:.7}
-.f-grotesk{--hf:"Space Grotesk",sans-serif;--hw:600;--hl:-.045em;--ht:lowercase;--nf:"Space Grotesk",sans-serif;--nw:600}
-.f-iserif{--hf:"Instrument Serif",serif;--hw:400;--hl:-.01em;--ht:lowercase;--nf:"Instrument Sans",sans-serif;--nw:600;--hz:1.05}
+.f-bebas{--hb:.1642;--hf:"Bebas Neue",sans-serif;--hw:400;--hl:0em;--ht:uppercase;--nf:"Geist Mono",monospace;--nw:500}
+.f-inter{--hb:.0961;--hf:Inter,sans-serif;--hw:700;--hl:-.045em;--ht:none;--nf:Inter,sans-serif;--nw:700}
+.f-archivo{--hb:.1272;--hf:Archivo,sans-serif;--hw:800;--hl:-.03em;--ht:uppercase;--nf:Archivo,sans-serif;--nw:800;--hz:.86}
+.f-wide{--hb:.1327;--hf:Archivo,sans-serif;--hw:900;--hx:125%;--hl:-.01em;--ht:uppercase;--nf:Archivo,sans-serif;--nw:900;--hz:.7}
+.f-grotesk{--hb:.1188;--hf:"Space Grotesk",sans-serif;--hw:600;--hl:-.045em;--ht:lowercase;--nf:"Space Grotesk",sans-serif;--nw:600}
+.f-iserif{--hb:.119;--hf:"Instrument Serif",serif;--hw:400;--hl:-.01em;--ht:lowercase;--nf:"Instrument Sans",sans-serif;--nw:600;--hz:1.05}
 
 /* grids */
 .g-full .cal{border-top:1.5px solid #000;border-left:1px solid #000}
@@ -768,8 +772,9 @@ function sheetHTML(y,m){
   const x=days[di],its=x.its,show=its.slice(0,its.length>maxIt?maxIt-1:maxIt);
   g+=`<div class="c${wk}${x.hol?' hol':''}" data-d="${y}-${pad(m+1)}-${pad(x.d)}"><div class="n"><span>${x.d}</span>${x.hol?`<span class="hl">${esc(x.hol)}</span>`:''}</div>`+
    (its.length?`<div class="its">${show.map(i=>itemHTML(i,y)).join('')}${its.length>show.length?`<div class="it more">+${its.length-show.length} ${tx('mais','more')}</div>`:''}</div>`:'')+lines+'</div>'}
- // notas no cabeçalho: até 3 numa coluna; de 4 a 6 em duas colunas; acima de 6, a última linha vira "+N mais"
- const hnI=i=>{const k=icOf(i);return`<i>${k==='none'?'':ICO[k]||ICO.cb}<span>${esc(i.title)}</span></i>`},two=nts.length>3,slots=two?6:3,
+ // notas no cabeçalho (título médio): até 3 numa coluna; de 4 a 6 em duas colunas; acima de 6, a última linha vira "+N mais".
+ // linhas por coluna seguem o tamanho do título: pequeno 2, médio 3, grande 4
+ const hnI=i=>{const k=icOf(i);return`<i>${k==='none'?'':ICO[k]||ICO.cb}<span>${esc(i.title)}</span></i>`},hr=S.hs==='s'?2:S.hs==='l'?4:3,two=nts.length>hr,slots=two?hr*2:hr,
   hn=nts.length>slots?nts.slice(0,slots-1):nts,hnMore=nts.length>slots?`<i class="more">+${nts.length-hn.length} ${tx('mais','more')}</i>`:'';
  const hd=nmo==='top'?`<header class="hd"><div class="nm">${MES[m]}<span class="yr">${y}</span></div><div class="hn${two?' two':''}"><b>${tx('Notas','Notes')}</b><div class="hc">${hn.map(hnI).join('')}${hnMore}${'<i></i>'.repeat(Math.max(0,slots-Math.min(slots,nts.length)))}</div></div></header>`:`<header class="hd"><div class="nm">${MES[m]}</div><div class="yr">${y}</div></header>`;
  return`<div class="${cls}">${hd}`+
