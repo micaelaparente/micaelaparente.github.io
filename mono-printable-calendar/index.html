@@ -396,6 +396,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 #pixDlg::backdrop{background:rgba(22,22,22,.35)}
 #pixDlg h2{font:400 22px/1.15 var(--pixel);margin:0 0 8px;padding-right:32px}
 #pixDlg p{margin:0 0 14px;font-size:14px;color:var(--muted)}
+#pixTxt{white-space:pre-line}
 #pixDlg .x{position:absolute;top:12px;right:12px;width:32px;height:32px;border:0;background:none;border-radius:var(--r);font:400 18px/1 var(--mono);color:var(--muted)}
 #pixDlg .x:hover{background:var(--soft);color:var(--ink)}
 .pixQr{display:grid;place-items:center;margin:14px auto 6px;width:176px;height:176px;background:#fff;border:1px solid var(--rule);border-radius:var(--r)}
@@ -1454,7 +1455,7 @@ function askPix(go){if(EN||localStorage.getItem('pixFeito')||sessionStorage.getI
  sessionStorage.setItem('pixVisto','1');pixNext=go;openPix(true);trk('pix_abriu')}
 // antes de imprimir (print=true) ou só para apoiar, pelo link da aba Imprimir (print=false)
 function openPix(print){$('#pixT').textContent=print?'Antes de imprimir':'Apoie o calendário';
- $('#pixTxt').textContent=print?'Gostou da ferramenta? Considere apoiar com um Pix!':'Que bom que a impressão deu certo! O calendário é gratuito e qualquer valor via Pix ajuda a mantê-lo.';
+ $('#pixTxt').textContent=print?'Gostou da ferramenta? Considere apoiar com um Pix!':'Que bom que a impressão deu certo!\nConsidere apoiar com um Pix para retribuir.';
  $('#pixGo').textContent=print?'Imprimir':'Fechar';$('#pixDone').hidden=!print;$('#pixX').setAttribute('aria-label',print?'Fechar sem imprimir':'Fechar');
  renderPix();$('#pixDlg').showModal()}
 $('#pixAfter').hidden=EN;
