@@ -377,6 +377,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 @media(max-width:700px){.ro .tabs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:999px){.acct .status{display:none}}
 #shareBtn .sh{display:none}
+.row[hidden]{display:none}
 .reset{display:block;margin:32px 0 4px;padding:4px 0;border:0;background:none;font:400 12.5px var(--mono);color:var(--muted);opacity:.7}
 .reset:hover{opacity:1;color:var(--red)}
 .reset[hidden]{display:none}
@@ -592,7 +593,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
       </div>
 
       <div id="v-new" hidden>
-        <div class="locLine">Para <b id="locTxt">Brasil</b><button class="link" id="locBtn">escolher cidade</button></div>
+        <div class="locLine"><span data-en="For">Para</span> <b id="locTxt">Brasil</b><button class="link" id="locBtn">escolher cidade</button></div>
         <ul class="todo" id="sugs" data-clarity-mask="True"></ul>
       </div>
     </div>
@@ -627,12 +628,12 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
   <div id="shareBody"></div>
 </div></div>
 <div class="ov" id="locDlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="locH">
-  <h2 id="locH">onde você mora?</h2>
-  <p>Assim o calendário mostra os feriados do seu país e sugere os da sua região e cidade. Você escolhe quais entram.</p>
-  <div class="row one"><div><label class="f" for="paisSel">País</label><select class="in" id="paisSel"><option value="BR">Brasil</option><option value="PT">Portugal</option></select></div></div>
-  <div class="row one"><div><label class="f" for="ufSel" id="ufLbl">Estado</label><select class="in" id="ufSel"></select></div></div>
-  <div class="row one"><div><label class="f" for="citySel">Cidade</label><select class="in" id="citySel"></select></div></div>
-  <div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn ghost" id="locSkip">Agora não</button><button class="btn pri" id="locOk">Continuar</button></div>
+  <h2 id="locH" data-en="where do you live?">onde você mora?</h2>
+  <p data-en="So the calendar shows the holidays where you live. Suggestions follow your country too.">Assim o calendário mostra os feriados do seu país e sugere os da sua região e cidade. Você escolhe quais entram.</p>
+  <div class="row one"><div><label class="f" for="paisSel" data-en="Country">País</label><select class="in" id="paisSel"><option value="BR">Brasil</option><option value="PT">Portugal</option></select></div></div>
+  <div class="row one" id="rowUf"><div><label class="f" for="ufSel" id="ufLbl">Estado</label><select class="in" id="ufSel"></select></div></div>
+  <div class="row one" id="rowCity"><div><label class="f" for="citySel">Cidade</label><select class="in" id="citySel"></select></div></div>
+  <div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn ghost" id="locSkip" data-en="Not now">Agora não</button><button class="btn pri" id="locOk" data-en="Continue">Continuar</button></div>
 </div></div>
 
 <script>
@@ -651,10 +652,15 @@ const LANG=(()=>{if(document.documentElement.dataset.lang==='en')return'en';
 const EN=LANG==='en',tx=(pt,en)=>EN?en:pt;
 /* país dos feriados e sugestões (Brasil ou Portugal). Vale o escolhido em "onde você mora?" (S.loc.country);
    local salvo antes de existir Portugal é do Brasil; sem local, palpite pelo fuso (Lisboa, Madeira, Açores) ou pelo idioma pt-PT. */
+/* em inglês: Estados Unidos, Reino Unido, Holanda ou "outro país" (XX: só os feriados que quase todo lugar tem), pelo fuso */
+const PAISES=EN?['US','UK','NL','XX']:['BR','PT'];
 const PAIS_PALPITE=(()=>{let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ if(EN){if(/^(Europe\/London|Europe\/Belfast|GB|GB-Eire)$/.test(tz))return'UK';if(tz==='Europe/Amsterdam')return'NL';
+  if(/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Adak|Metlakatla|Yakutat|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)$|^Pacific\/Honolulu$|^US\//.test(tz))return'US';
+  const ls=navigator.languages||[];return ls.some(l=>/^nl\b/i.test(l))?'NL':'XX'}
  if(/^(Europe\/Lisbon|Atlantic\/Madeira|Atlantic\/Azores|Portugal)$/.test(tz))return'PT';if(/^America\/|^Brazil\//.test(tz))return'BR';
  const ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];const pt=ls.find(l=>/^pt\b/i.test(l));return pt&&/^pt-PT$/i.test(pt)?'PT':'BR'})();
-const PAIS=()=>S.loc?S.loc.country||'BR':PAIS_PALPITE;
+const PAIS=()=>{const c=S.loc&&(S.loc.country||'BR');return PAISES.includes(c)?c:PAIS_PALPITE};
 // em inglês, dia e mês na ordem do navegador: en-US escreve 03/12 para 12 de março; en-GB, en-CA e o resto, 12/03
 const MD=EN&&(()=>{try{return new Intl.DateTimeFormat(navigator.language,{month:'2-digit',day:'2-digit'}).formatToParts(new Date(2027,2,12))[0].type==='month'}catch(e){return false}})();
 const MES=tx(['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],['January','February','March','April','May','June','July','August','September','October','November','December']);
@@ -715,6 +721,22 @@ function fix(j){const o=structuredClone(DEF);Object.assign(o,j);o.opts=Object.as
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
 // em inglês, sem país escolhido: só os feriados que quase todo lugar tem
 function holidays(y){const H={},add=(dt,n)=>{H[dt.getMonth()+'-'+dt.getDate()]=n},fx=(m,d,n)=>add(new Date(y,m,d),n),e=easter(y),rel=(o,n)=>{const d=new Date(e);d.setDate(d.getDate()+o);add(d,n)};
+const wdOf=(m,d)=>new Date(y,m,d).getDay(),
+ dia=(m,wd,n)=>n>0?nthWd(y,m,wd,n):dim(y,m)-((wdOf(m,dim(y,m))-wd+7)%7),// n-ésimo dia da semana do mês; n=-1: o último
+ em=(m,wd,n,nm)=>fx(m,dia(m,wd,n),nm),livre=dt=>!H[dt.getMonth()+'-'+dt.getDate()]&&dt.getDay()%6;
+const pais=PAIS();
+if(pais==='US'){// feriados federais; caindo no sábado, a folga é na sexta; no domingo, na segunda
+ const fixos=[[0,1,"New Year's Day"],[5,19,'Juneteenth'],[6,4,'Independence Day'],[10,11,'Veterans Day'],[11,25,'Christmas Day']];
+ fixos.forEach(([m,d,n])=>fx(m,d,n));em(0,1,3,'Martin Luther King Jr. Day');em(1,1,3,"Presidents' Day");em(4,1,-1,'Memorial Day');em(8,1,1,'Labor Day');em(9,1,2,'Columbus Day');em(10,4,4,'Thanksgiving');
+ fixos.forEach(([m,d,n])=>{const w=wdOf(m,d);if(w===6)fx(m,d-1,n+' (observed)');if(w===0)fx(m,d+1,n+' (observed)')});
+ if(new Date(y+1,0,1).getDay()===6)fx(11,31,"New Year's Day (observed)");return H}
+if(pais==='UK'){// bank holidays; no fim de semana, a folga passa para o próximo dia útil livre (substitute day)
+ const r=S.loc&&S.loc.uf||'UK-ENG',fixos=[[0,1,"New Year's Day"]];if(r==='UK-SCT')fixos.push([0,2,'2nd January']);
+ if(r==='UK-NIR')fixos.push([2,17,"St Patrick's Day"],[6,12,'Battle of the Boyne']);if(r==='UK-SCT')fixos.push([10,30,"St Andrew's Day"]);fixos.push([11,25,'Christmas Day'],[11,26,'Boxing Day']);
+ fixos.forEach(([m,d,n])=>fx(m,d,n));rel(-2,'Good Friday');if(r!=='UK-SCT')rel(1,'Easter Monday');
+ em(4,1,1,'Early May bank holiday');em(4,1,-1,'Spring bank holiday');em(7,1,r==='UK-SCT'?1:-1,'Summer bank holiday');
+ fixos.forEach(([m,d,n])=>{if(wdOf(m,d)%6)return;const t=new Date(y,m,d);do t.setDate(t.getDate()+1);while(!livre(t));add(t,n+' (substitute day)')});return H}
+if(pais==='NL'){fx(0,1,"New Year's Day");rel(0,'Easter Sunday');rel(1,'Easter Monday');fx(3,wdOf(3,27)?27:26,"King's Day");fx(4,5,'Liberation Day');rel(39,'Ascension Day');rel(49,'Whit Sunday');rel(50,'Whit Monday');fx(11,25,'Christmas Day');fx(11,26,'Boxing Day');return H}
 if(EN){fx(0,1,"New Year's Day");rel(0,'Easter');fx(11,25,'Christmas');return H}
 if(PAIS()==='PT'){fx(0,1,'Ano Novo');rel(-2,'Sexta-feira Santa');rel(0,'Páscoa');fx(3,25,'Dia da Liberdade');fx(4,1,'Dia do Trabalhador');rel(60,'Corpo de Deus');fx(5,10,'Dia de Portugal');fx(7,15,'Assunção de N. Sra.');fx(9,5,'Implantação da República');fx(10,1,'Todos os Santos');fx(11,1,'Restauração da Independência');fx(11,8,'Imaculada Conceição');fx(11,25,'Natal');return H}
 fx(0,1,'Confraternização');rel(-48,'Carnaval');rel(-47,'Carnaval');rel(-2,'Sexta-feira Santa');rel(0,'Páscoa');fx(3,21,'Tiradentes');fx(4,1,'Dia do Trabalho');rel(60,'Corpus Christi');fx(8,7,'Independência');fx(9,12,'N. Sra. Aparecida');fx(10,2,'Finados');fx(10,15,'Proclamação da República');fx(10,20,'Consciência Negra');fx(11,25,'Natal');return H}
@@ -750,6 +772,7 @@ function ruleText(it){if(it.d===0)return it.r==='once'?tx(`Nota de ${mesL(it.m)}
    Para uma versão em outro país/idioma, acrescente um pacote com o mesmo formato (ex.: US com títulos em inglês);
    sugPack() escolhe pelo país do local salvo (S.loc.country) e cai no Brasil se não houver.
    Os k são estáveis: é por eles que o app sabe se a sugestão já está na lista (items[].sk). */
+const mesPascoa=o=>{const e=easter(ANO);e.setDate(e.getDate()+o);return e.getMonth()};// mês de uma data ligada à Páscoa
 const SUGS={
  BR:{name:'Brasil',secs:[
   // data varia (placa, prefeitura, apólice): entram como nota no mês de costume; dá para trocar o mês no "Ajustar"
@@ -775,6 +798,54 @@ const SUGS={
   {id:'opc',name:'Tolerâncias de ponto',items:[
    {k:'carnaval',title:'Carnaval',kind:'feriado',r:'easter',o:-47},
    {k:'vespnatal',title:'Véspera de Natal',kind:'feriado',r:'yearly',m:11,d:24}]}]},
+ // inglês por país. O que não é feriado (prazos, datas comemorativas, horário de verão) entra como nota do mês (d:0), não num dia.
+ // Mesmos k quando é a mesma coisa. Datas ligadas à Páscoa: o mês é o de ANO (o calendário é de um ano só)
+ US:{name:'United States',secs:[
+  {id:'notas',name:'Notes for the month',items:[
+   {k:'lic',title:'Car registration renewal',ic:'car',kind:'tarefa',r:'yearly',m:0,d:0},
+   {k:'petvac',title:'Pet vaccine',ic:'pet',kind:'tarefa',r:'yearly',m:2,d:0},
+   {k:'ir',title:'Tax Day',ic:'cb',kind:'tarefa',r:'yearly',m:3,d:0},
+   {k:'carro',title:'Car service',ic:'car',kind:'tarefa',r:'yearly',m:5,d:0},
+   {k:'segcarro',title:'Car insurance',ic:'car',kind:'tarefa',r:'yearly',m:7,d:0}]},
+  {id:'datas',name:'Observances',items:[
+   {k:'valentine',title:"Valentine's Day",ic:'dt',kind:'evento',r:'yearly',m:1,d:0},
+   {k:'dston',title:'Clocks spring forward',ic:'dt',kind:'evento',r:'yearly',m:2,d:0},
+   {k:'mom',title:"Mother's Day",ic:'dt',kind:'evento',r:'yearly',m:4,d:0},
+   {k:'dad',title:"Father's Day",ic:'dt',kind:'evento',r:'yearly',m:5,d:0},
+   {k:'halloween',title:'Halloween',ic:'dt',kind:'evento',r:'yearly',m:9,d:0},
+   {k:'dstoff',title:'Clocks fall back',ic:'dt',kind:'evento',r:'yearly',m:10,d:0}]}]},
+ UK:{name:'United Kingdom',secs:[
+  {id:'notas',name:'Notes for the month',items:[
+   {k:'ir',title:'Self Assessment deadline',ic:'cb',kind:'tarefa',r:'yearly',m:0,d:0},
+   {k:'petvac',title:'Pet vaccine',ic:'pet',kind:'tarefa',r:'yearly',m:2,d:0},
+   {k:'tvlic',title:'TV Licence',ic:'home',kind:'tarefa',r:'yearly',m:3,d:0},
+   {k:'carro',title:'Car service',ic:'car',kind:'tarefa',r:'yearly',m:5,d:0},
+   {k:'ipo',title:'MOT',ic:'car',kind:'tarefa',r:'yearly',m:6,d:0},
+   {k:'segcarro',title:'Car insurance',ic:'car',kind:'tarefa',r:'yearly',m:7,d:0}]},
+  {id:'datas',name:'Observances',items:[
+   {k:'valentine',title:"Valentine's Day",ic:'dt',kind:'evento',r:'yearly',m:1,d:0},
+   {k:'mom',title:"Mother's Day",ic:'dt',kind:'evento',r:'yearly',m:mesPascoa(-21),d:0},
+   {k:'dston',title:'Clocks go forward',ic:'dt',kind:'evento',r:'yearly',m:2,d:0},
+   {k:'dad',title:"Father's Day",ic:'dt',kind:'evento',r:'yearly',m:5,d:0},
+   {k:'dstoff',title:'Clocks go back',ic:'dt',kind:'evento',r:'yearly',m:9,d:0},
+   {k:'halloween',title:'Halloween',ic:'dt',kind:'evento',r:'yearly',m:9,d:0},
+   {k:'bonfire',title:'Bonfire Night',ic:'dt',kind:'evento',r:'yearly',m:10,d:0},
+   {k:'remembrance',title:'Remembrance Sunday',ic:'dt',kind:'evento',r:'yearly',m:10,d:0}]}]},
+ NL:{name:'Netherlands',secs:[
+  {id:'notas',name:'Notes for the month',items:[
+   {k:'petvac',title:'Pet vaccine',ic:'pet',kind:'tarefa',r:'yearly',m:2,d:0},
+   {k:'ir',title:'Tax return deadline',ic:'cb',kind:'tarefa',r:'yearly',m:3,d:0},// até 1º de maio: a nota fica em abril
+   {k:'carro',title:'Car service',ic:'car',kind:'tarefa',r:'yearly',m:5,d:0},
+   {k:'ipo',title:'APK (car inspection)',ic:'car',kind:'tarefa',r:'yearly',m:6,d:0},
+   {k:'segcarro',title:'Car insurance',ic:'car',kind:'tarefa',r:'yearly',m:7,d:0}]},
+  {id:'datas',name:'Observances',items:[
+   {k:'valentine',title:"Valentine's Day",ic:'dt',kind:'evento',r:'yearly',m:1,d:0},
+   {k:'goodfri',title:'Good Friday',ic:'dt',kind:'evento',r:'yearly',m:mesPascoa(-2),d:0},
+   {k:'dston',title:'Clocks go forward',ic:'dt',kind:'evento',r:'yearly',m:2,d:0},
+   {k:'mom',title:"Mother's Day",ic:'dt',kind:'evento',r:'yearly',m:4,d:0},
+   {k:'dad',title:"Father's Day",ic:'dt',kind:'evento',r:'yearly',m:5,d:0},
+   {k:'dstoff',title:'Clocks go back',ic:'dt',kind:'evento',r:'yearly',m:9,d:0},
+   {k:'sint',title:'Sinterklaas',ic:'dt',kind:'evento',r:'yearly',m:11,d:0}]}]},
  // inglês, sem país: só o que vale em quase todo lugar. Mesmos k do Brasil, para a mesma sugestão não aparecer duas vezes
  EN:{name:'',secs:[
   {id:'notas',name:'Notes for the month',items:[
@@ -782,7 +853,7 @@ const SUGS={
    {k:'ir',title:'Tax return',ic:'cb',kind:'tarefa',r:'yearly',m:3,d:0},
    {k:'carro',title:'Car service',ic:'car',kind:'tarefa',r:'yearly',m:5,d:0},
    {k:'segcarro',title:'Car insurance',ic:'car',kind:'tarefa',r:'yearly',m:7,d:0}]}]}};
-function sugPack(){return EN?SUGS.EN:SUGS[PAIS()]||SUGS.BR}
+function sugPack(){return SUGS[PAIS()]||(EN?SUGS.EN:SUGS.BR)}
 
 /* ---------- month model ---------- */
 function monthDays(y,m){
@@ -991,26 +1062,33 @@ Object.assign(LOC,{
 'PT-VIS':['Viseu',[],{'Viseu':['21/09 São Mateus']}],
 'PT-AC':['Açores',['E+50 Dia dos Açores'],{'Ponta Delgada':['E+36 Senhor Santo Cristo'],'Angra do Heroísmo':['24/06 São João']}],
 'PT-MA':['Madeira',['01/07 Dia da Madeira','26/12 Primeira Oitava'],{'Funchal':['21/08 Dia da Cidade']}]});
-const ehPT=k=>k.startsWith('PT-');
-function locSugs(){const l=S.loc;if(EN||!l||!LOC[l.uf])return[];const [un,st,cs]=LOC[l.uf];const out=[];
+Object.assign(LOC,{'UK-ENG':['England & Wales',[],{}],'UK-SCT':['Scotland',[],{}],'UK-NIR':['Northern Ireland',[],{}]});
+const ehPT=k=>k.startsWith('PT-'),ufPais=k=>ehPT(k)?'PT':k.startsWith('UK-')?'UK':'BR';
+// quais países pedem região (estado, distrito) e cidade no "onde você mora?"
+const COM_REG={BR:1,PT:1,UK:1},COM_CID={BR:1,PT:1};
+const NOME_PAIS={BR:'Brasil',PT:'Portugal',US:'United States',UK:'United Kingdom',NL:'Netherlands',XX:'Other country'};
+function locSugs(){const l=S.loc;if(!l||!LOC[l.uf]||ufPais(l.uf)!==PAIS())return[];const [un,st,cs]=LOC[l.uf];const out=[];
  const mk=(str,scope)=>{const m=str.match(/^(?:(\d\d)\/(\d\d)|E([+-]\d+)) (.+)$/);if(!m)return;const it={k:`loc:${l.uf}:${scope}:${m[4]}`,g:'loc',title:m[4],kind:'feriado',fixed:1};if(m[3]!=null)Object.assign(it,{r:'easter',o:+m[3]});else Object.assign(it,{r:'yearly',d:+m[1],m:+m[2]-1});out.push(it)};
  st.forEach(x=>mk(x,'uf'));(cs[l.city]||[]).forEach(x=>mk(x,'c'));return out}
-function locName(){const l=S.loc;if(!l||!LOC[l.uf])return'';const r=ehPT(l.uf)?LOC[l.uf][0]:l.uf;return l.city&&l.city!=='—'?(l.city===r?r:l.city+' · '+r):r}
-function fillUfs(){const pt=$('#paisSel').value==='PT',uf=$('#ufSel');$('#ufLbl').textContent=pt?'Distrito ou região':'Estado';
- uf.innerHTML=`<option value="">${pt?'Escolha o distrito':'Escolha o estado'}</option>`+Object.entries(LOC).filter(([k])=>ehPT(k)===pt).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');fillCities()}
-function openLoc(){$('#paisSel').value=PAIS();fillUfs();const uf=$('#ufSel');
- if(S.loc&&LOC[S.loc.uf]&&ehPT(S.loc.uf)===(PAIS()==='PT'))uf.value=S.loc.uf;fillCities();if(S.loc)$('#citySel').value=S.loc.city;$('#locDlg').hidden=false;setTimeout(()=>uf.focus(),50)}
+function locName(){const l=S.loc;if(!l||!LOC[l.uf]||ufPais(l.uf)!==PAIS())return'';const r=ufPais(l.uf)!=='BR'?LOC[l.uf][0]:l.uf;return l.city&&l.city!=='—'?(l.city===r?r:l.city+' · '+r):r}
+function fillUfs(){const c=$('#paisSel').value,uf=$('#ufSel');$('#rowUf').hidden=!COM_REG[c];$('#rowCity').hidden=!COM_CID[c];
+ $('#ufLbl').textContent={PT:'Distrito ou região',UK:'Region'}[c]||'Estado';
+ uf.innerHTML=(c==='UK'?'':`<option value="">${c==='PT'?'Escolha o distrito':'Escolha o estado'}</option>`)+Object.entries(LOC).filter(([k])=>ufPais(k)===c).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');fillCities()}
+function openLoc(){$('#paisSel').innerHTML=PAISES.map(c=>`<option value="${c}">${NOME_PAIS[c]}</option>`).join('');$('#paisSel').value=PAIS();fillUfs();const uf=$('#ufSel');
+ if(S.loc&&LOC[S.loc.uf]&&ufPais(S.loc.uf)===PAIS())uf.value=S.loc.uf;fillCities();if(S.loc)$('#citySel').value=S.loc.city;$('#locDlg').hidden=false;setTimeout(()=>uf.focus(),50)}
 function fillCities(){const uf=$('#ufSel').value,c=$('#citySel');if(!uf){c.innerHTML='<option value="">—</option>';c.disabled=true;return}c.disabled=false;
  c.innerHTML=Object.keys(LOC[uf][2]).map(n=>`<option>${n}</option>`).join('')+'<option value="—">Outra cidade</option>'}
 $('#ufSel').onchange=fillCities;
 $('#paisSel').onchange=fillUfs;
 $('#locSkip').onclick=()=>{trk('local_agora_nao');S.locAsked=true;$('#locDlg').hidden=true;save()};
-$('#locOk').onclick=()=>{const uf=$('#ufSel').value;if(!uf){$('#ufSel').focus();return}S.loc={country:ehPT(uf)?'PT':'BR',uf,city:$('#citySel').value||'—'};trk('escolheu_local');S.locAsked=true;$('#locDlg').hidden=true;
+$('#locOk').onclick=()=>{const c=$('#paisSel').value,uf=$('#ufSel').value;if(COM_REG[c]&&!uf){$('#ufSel').focus();return}
+ S.loc=COM_REG[c]?{country:c,uf,city:COM_CID[c]&&$('#citySel').value||'—'}:{country:c};trk('escolheu_local');S.locAsked=true;$('#locDlg').hidden=true;
  const n=locSugs().filter(s=>!hasSug(s.k)).length;commit();renderLoc();tab('lem');setView('new');
  if(n)requestAnimationFrame(()=>{const h=$('#sugs h4[data-sec="loc"]');if(h)h.scrollIntoView({block:'start',behavior:'smooth'})});
- toast(n?`${n} feriados da cidade nas sugestões`:'Essa cidade não tem feriados além dos nacionais')};
+ toast(EN?`Holidays for ${NOME_PAIS[c]}`:n?`${n} feriados da cidade nas sugestões`:'Essa cidade não tem feriados além dos nacionais')};
 $('#locBtn').onclick=openLoc;
-function renderLoc(){$('.locLine').style.display=EN?'none':'';if(EN)return;const p=sugPack(),l=locName();$('#locTxt').textContent=p.name+(l?' · '+l:'');$('#locBtn').textContent=S.loc?'trocar':'escolher cidade (opcional)'}
+function renderLoc(){const l=locName(),escolheu=S.loc&&PAISES.includes(S.loc.country||'BR');$('#locTxt').textContent=(PAIS()==='XX'?'any country':NOME_PAIS[PAIS()])+(l?' · '+l:'');
+ $('#locBtn').textContent=EN?'change':escolheu?'trocar':'escolher cidade (opcional)'}
 
 /* ---------- to-do list ---------- */
 /* ---------- meus lembretes: lista + editor na própria linha ---------- */
