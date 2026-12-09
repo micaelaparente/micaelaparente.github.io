@@ -79,11 +79,22 @@ a{color:inherit;text-decoration:none}
 #shareBtn .dot{width:7px;height:7px;margin-right:7px;vertical-align:1px}
 #shareBtn.on{font:500 13px var(--mono);letter-spacing:.02em}
 .who{font:400 13px var(--mono);color:var(--muted);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tabs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:calc(var(--r) + 3px);background:var(--card)}
-.tabs button{border:0;background:none;height:34px;padding:0 14px;border-radius:var(--r);font:500 14px/1 var(--sans);color:var(--muted);display:inline-flex;align-items:center;gap:8px}
-.tabs button i{font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.04em}
-.tabs button:hover{color:var(--ink);background:var(--soft)}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+/* abas (Estilo, Lembretes, Imprimir): um visual só, no cabeçalho, na gaveta e no celular.
+   Regra do projeto: SUBLINHADO = navegação (estas abas); CONTORNO ou PÍLULA = opção (Grade, Tamanho, fontes, meses).
+   Assim as abas não parecem mais uma opção da gaveta. Nome em Geist Pixel (fazem o papel de título);
+   ícone pixel 8×8 desenhado a 16px, como os dos lembretes: letra (estilo), sino (lembretes), impressora. Cinza; a aba atual fica preta e sublinhada. */
+.tabs{display:inline-flex;align-items:stretch;gap:4px}
+.tabs button{position:relative;border:0;background:none;height:36px;padding:0 10px;border-radius:0;font:400 18px/1 var(--pixel);letter-spacing:-.01em;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.tabs button i{flex:none;display:block;width:16px;height:16px}
+.tabs button i svg{display:block;width:100%;height:100%}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+/* gaveta aberta (computador e tablet): as etapas viram as abas da gaveta, no lugar do título; fechada, voltam para o cabeçalho */
+.dHead:has(.tabs){padding:0 12px 0 6px;min-height:56px;align-items:stretch;gap:4px}
+.dHead:has(.tabs) h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dHead .tabs{flex:1;display:flex;margin-bottom:-1px;gap:0}
+.dHead .tabs button{flex:1 1 0;height:auto;padding:0 4px}
+.dHead .x{align-self:center}
 
 .main{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:0}
 .stage{display:flex;flex-direction:column;min-height:0;padding:16px clamp(16px,3vw,32px) 14px;gap:12px}
@@ -132,6 +143,11 @@ a{color:inherit;text-decoration:none}
 .grab{display:none}
 /* espaço da barra de rolagem sempre reservado: a lista crescer ou encolher (ex.: Mostrar feriados) não empurra a gaveta para os lados */
 .dBody{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+/* pé da gaveta: o próximo passo sempre à vista (Estilo → Lembretes → Imprimir); em Imprimir o botão de imprimir já é o fim */
+.dFoot{flex:none;padding:12px 20px;border-top:1px solid var(--rule);background:var(--card)}
+.dFoot[hidden],.ro .dFoot,.app.typing .dFoot{display:none}
+.dFoot .btn{width:100%}
+@media(max-width:999px){.dFoot{padding:10px 16px calc(10px + env(safe-area-inset-bottom))}}
 .pane{padding:18px 20px 28px;display:none}
 .pane.on{display:block}
 .pane h2{font:400 22px/1.15 var(--pixel);margin:0 0 4px;letter-spacing:-.01em}
@@ -172,12 +188,11 @@ a{color:inherit;text-decoration:none}
   .fit{flex:0 0 auto;height:calc((100vw - 32px)*794/1123)}
   .acct .status,.who{display:none}
   /* abas logo abaixo da folha; abertas, fazem o papel do título da gaveta */
-  .tabs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 16px 10px}
-  .tabs button{justify-content:center;padding:0 6px}
-  .tabs button{gap:5px}
-  @media (max-width:359px){.tabs button{padding:0 3px}}
-  .app.dOpen .tabs{margin-bottom:10px}
-  .drawer{border-radius:0;box-shadow:none}
+  /* fundo branco, colado na gaveta: as abas são o topo dela, não um controle solto sobre o fundo da folha */
+  .tabs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0 12px;background:var(--card);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .tabs button{padding:0 4px;gap:6px;font-size:16px}
+  .app.dOpen .tabs{margin-bottom:0}
+  .drawer{border-radius:0;box-shadow:none;border-top:0}
   .dHead{display:none}
   .stage{padding:12px 16px}
   .app.dOpen .stage{padding-top:8px;padding-bottom:10px}
@@ -194,7 +209,7 @@ a{color:inherit;text-decoration:none}
   .iconBtn{width:44px;height:44px}
   .nav .lbl{height:44px}
   #shareBtn{height:40px}
-  .tabs button{height:40px}
+  .tabs button{height:44px}
   .pane .seg button{height:40px}
   .rowH .add,.dlgH .x,.aIc{position:relative}
   .rowH .add::after,.dlgH .x::after{content:"";position:absolute;inset:-7px}
@@ -390,6 +405,8 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 @media(max-width:700px){.ov{place-items:start center;overflow-y:auto;padding:12px}.dlg{padding:20px;margin-top:4px}
  .dlgF{flex-direction:column-reverse;align-items:stretch;gap:10px}.dlgF .btn.pri{width:100%}.dlgF>span:empty{display:none}.dlgF .link,.dlgF .btns{align-self:center}}
 @media(max-width:350px){.top{gap:8px 6px;padding:8px 12px}#shareBtn{padding:0 10px}}
+/* celular bem estreito: "Lembretes" em pixel não cabe no terço da tela */
+@media(max-width:360px){.tabs button{font-size:14px;gap:4px}.tabs button i{width:14px;height:14px}}
 /* prévia do que vai entrar */
 .nwPrev{display:flex;align-items:center;gap:8px;margin:14px 2px 0;font:400 13px/1.3 var(--mono);color:var(--muted)}
 .nwPrev[hidden]{display:none}
@@ -526,9 +543,9 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
     <button class="btn ghost sm" id="shareBtn" aria-label="Salvar online" hidden><span class="lg">Salvar online</span><span class="sh">Salvar online</span></button>
   </div>
   <div class="tabs" role="tablist" aria-label="Ajustes" data-en-al="Settings">
-    <button role="tab" data-t="vis" aria-selected="false" aria-controls="drawer"><i>01</i><span data-en="Style">Estilo</span></button>
-    <button role="tab" data-t="lem" aria-selected="false" aria-controls="drawer"><i>02</i><span data-en="Reminders">Lembretes</span></button>
-    <button role="tab" data-t="imp" aria-selected="false" aria-controls="drawer"><i>03</i><span data-en="Print">Imprimir</span></button>
+    <button role="tab" data-t="vis" aria-selected="false" aria-controls="drawer"><i><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 1h2v1h-2zM2 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM6 3h1v1h-1zM1 4h6v1h-6zM1 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1z" fill="currentColor"/></svg></i><span data-en="Style">Estilo</span></button>
+    <button role="tab" data-t="lem" aria-selected="false" aria-controls="drawer"><i><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v1h-2zM2 1h4v1h-4zM1 2h6v1h-6zM1 3h6v1h-6zM1 4h6v1h-6zM0 5h8v1h-8zM3 7h2v1h-2z" fill="currentColor"/></svg></i><span data-en="Reminders">Lembretes</span></button>
+    <button role="tab" data-t="imp" aria-selected="false" aria-controls="drawer"><i><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h6v1h-6zM1 1h1v1h-1zM6 1h1v1h-1zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h2v1h-2zM6 4h2v1h-2zM1 5h1v1h-1zM6 5h1v1h-1zM1 6h6v1h-6z" fill="currentColor"/></svg></i><span data-en="Print">Imprimir</span></button>
   </div>
 </header>
 <main class="main">
@@ -606,6 +623,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
       <p class="note pixAfter" id="pixAfter">Imprimiu tudo certo? <button class="link" id="pixLink">Apoie com um Pix</button></p>
     </div>
     </div>
+    <div class="dFoot" id="dFoot" hidden><button type="button" class="btn" id="dNext"></button></div>
   </aside>
 </main>
 </div>
@@ -965,9 +983,12 @@ $('#dayBar').onclick=e=>{if(e.target.closest('[data-dv=all]')){closeEd(false);se
 
 /* ---------- tabs ---------- */
 const TT=tx({vis:'estilo',lem:'lembretes',imp:'imprimir'},{vis:'style',lem:'reminders',imp:'print'});const drawer=$('#drawer');
-function tab(t){$('#addF').classList.remove('open');const had=dayD;dayD=null;nwDay=null;if(had)renderItems();$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));$('#dTitle').textContent=TT[t];drawer.hidden=false;$('.app').classList.add('dOpen');if(typeof syncTyping==='function')syncTyping()}
-function closeDrawer(){leaveDay();drawer.hidden=true;$('.app').classList.remove('dOpen','typing');$$('.tabs button').forEach(b=>b.setAttribute('aria-selected','false'))}
-$('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!drawer.hidden&&b.getAttribute('aria-selected')==='true')closeDrawer();else{tab(b.dataset.t);$('.dBody').scrollTop=0;trk('aba_'+b.dataset.t)}};
+function tab(t){$('#addF').classList.remove('open');const had=dayD;dayD=null;nwDay=null;if(had)renderItems();$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));$('#dTitle').textContent=TT[t];const nx=NX[t];$('#dFoot').hidden=!nx;if(nx){$('#dNext').dataset.t=nx;$('#dNext').textContent=tx('Próximo: ','Next: ')+TN[nx]+' →'}drawer.hidden=false;$('.app').classList.add('dOpen');placeTabs();if(typeof syncTyping==='function')syncTyping()}
+// próximo passo no pé da gaveta; Imprimir não tem próximo
+const NX={vis:'lem',lem:'imp'},TN=tx({lem:'Lembretes',imp:'Imprimir'},{lem:'Reminders',imp:'Print'});
+$('#dNext').onclick=()=>{const t=$('#dNext').dataset.t;tab(t);$('.dBody').scrollTop=0;trk('proximo_'+t);abaG(t)};
+function closeDrawer(){leaveDay();drawer.hidden=true;$('.app').classList.remove('dOpen','typing');$$('.tabs button').forEach(b=>b.setAttribute('aria-selected','false'));placeTabs()}
+$('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!drawer.hidden&&b.getAttribute('aria-selected')==='true'){if(narrow.matches)closeDrawer()}else{tab(b.dataset.t);$('.dBody').scrollTop=0;trk('aba_'+b.dataset.t)}};
 $('#dClose').onclick=closeDrawer;
 // celular: campo de texto com foco esconde a folha (o teclado deixaria o formulário com uma fresta)
 const ehTexto=el=>el&&el.matches&&el.matches('.drawer input:not([type=checkbox]),.drawer textarea');let tyT;
@@ -986,7 +1007,10 @@ if(matchMedia('(min-width:1000px)').matches){let a=null;try{a=localStorage.getIt
 $('.tabs').addEventListener('click',()=>abaG(drawer.hidden?'none':($('.tabs [aria-selected=true]')||{}).dataset?.t||'none'));
 $('#dClose').addEventListener('click',()=>abaG('none'));
 // no celular as abas saem do cabeçalho e ficam entre a folha e a gaveta
-const narrow=matchMedia('(max-width:700px)'),placeTabs=()=>{if(narrow.matches){$('.main').insertBefore($('.tabs'),$('#drawer'));$('.main').insertBefore($('#mList'),$('#drawer'))}else{$('.top').appendChild($('.tabs'));$('.stage').appendChild($('#mList'))}};
+// computador e tablet: com a gaveta aberta, as abas moram no topo dela (antes do ✕); fechada, no cabeçalho
+// (function, não const: tab() roda antes desta linha ao abrir a página)
+const narrow=matchMedia('(max-width:700px)');
+function placeTabs(){const tb=$('.tabs');if(matchMedia('(max-width:700px)').matches){$('.main').insertBefore(tb,$('#drawer'));$('.main').insertBefore($('#mList'),$('#drawer'))}else{if($('#drawer').hidden)$('.top').appendChild(tb);else $('.dHead').insertBefore(tb,$('#dClose'));$('.stage').appendChild($('#mList'))}}
 narrow.addEventListener('change',placeTabs);placeTabs();
 $('#resetM').onclick=()=>$('#resetBtn').click();
 // no celular, tocar na área cinza acima das abas fecha a gaveta (a folha e os botões seguem com a função deles)
