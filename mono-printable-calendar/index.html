@@ -6,6 +6,19 @@
 <title>calendário para imprimir — mono calendário — mica</title>
 <meta name="description" content="Calendário anual para imprimir em preto e branco: uma folha A4 paisagem por mês, com feriados e lembretes.">
 <meta name="theme-color" content="#f8f8f4">
+<!-- prévia do link (WhatsApp, Instagram, X…): a imagem é publicada junto pelo publicar.yml -->
+<link rel="canonical" href="https://micaelaparente.github.io/mono-printable-calendar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mono calendário">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://micaelaparente.github.io/mono-printable-calendar/">
+<meta property="og:title" content="Calendário 2027 para imprimir — mono calendário">
+<meta property="og:description" content="Grátis. Uma folha A4 por mês, em preto e branco, com feriados e os seus lembretes.">
+<meta property="og:image" content="https://micaelaparente.github.io/mono-printable-calendar/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Folha de janeiro de 2027 do mono calendário, com feriados e lembretes">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAWklEQVR4nGNkIAC2Omj9J6QGH/A+cI0RnzwTJYZTA4w6ACN+KI1zQgA9TQx4CIw6gJHWcU4IDHgIjDpg1AGjDhh1wKgDRh0w6oDRNuGoA/D22xgYRvuGI8ABALBZElq0jiUwAAAAAElFTkSuQmCC">
 <script>
@@ -397,6 +410,11 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 #pixDlg h2{font:400 22px/1.15 var(--pixel);margin:0 0 8px;padding-right:32px}
 #pixDlg p{margin:0 0 14px;font-size:14px;color:var(--muted)}
 #pixTxt{white-space:pre-line}
+#pixDlg.mob .pixQr{display:none}
+/* dica de impressão: no celular (tela de toque) as opções de margem e escala não existem, e papel e orientação precisam ser conferidos */
+.prMob{display:none}
+@media(pointer:coarse){.prMob{display:block}.prDesk{display:none}}
+#pixDlg.mob p.pixHint{text-align:left;min-height:0;margin:4px 0 14px}
 #pixDlg .x{position:absolute;top:12px;right:12px;width:32px;height:32px;border:0;background:none;border-radius:var(--r);font:400 18px/1 var(--mono);color:var(--muted)}
 #pixDlg .x:hover{background:var(--soft);color:var(--ink)}
 .pixQr{display:grid;place-items:center;margin:14px auto 6px;width:176px;height:176px;background:#fff;border:1px solid var(--rule);border-radius:var(--r)}
@@ -577,7 +595,8 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
       <div class="seg" id="prWhich"><button data-v="cur" id="prCur">Janeiro</button><button data-v="all" data-en="Whole year">Ano todo</button><button data-v="pick" data-en="Pick">Escolher</button></div>
       <div class="mpick" id="prPick" hidden></div>
       <button class="btn pri wide" id="prGo" data-en="Print or save PDF">Imprimir ou salvar PDF</button>
-      <p class="note" style="margin-top:12px" data-en="In the window that opens, choose your printer or &quot;Save as PDF&quot;. A4 landscape, margins &quot;none&quot;, scale 100%.">Na janela que abrir, escolha a impressora ou "Salvar como PDF". A4 paisagem, margens "nenhuma", escala 100%.</p>
+      <p class="note prDesk" style="margin-top:12px" data-en="In the window that opens, choose your printer or &quot;Save as PDF&quot;. A4 landscape, margins &quot;none&quot;, scale 100%.">Na janela que abrir, escolha a impressora ou "Salvar como PDF". A4 paisagem, margens "nenhuma", escala 100%.</p>
+      <p class="note prMob" style="margin-top:12px" data-en="Phones don't always pick the paper on their own: in the print screen, check A4 and landscape orientation. To keep a PDF, on iPhone tap Share › Save to Files; on Android pick &quot;Save as PDF&quot; as the printer.">O celular nem sempre acerta o papel sozinho: na tela de impressão, confira papel A4 e orientação paisagem (deitada). Para guardar em PDF, no iPhone toque em Compartilhar › Salvar em Arquivos; no Android escolha "Salvar como PDF" como impressora.</p>
       <p class="note pixAfter" id="pixAfter">Imprimiu tudo certo? <button class="link" id="pixLink">Apoie com um Pix</button></p>
     </div>
     </div>
@@ -1450,9 +1469,12 @@ function pixCRC(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<
 function pixCode(v){const p=pixF('00','01')+pixF('26',pixF('00','br.gov.bcb.pix')+pixF('01',PIX.key))+pixF('52','0000')+pixF('53','986')+(v>0?pixF('54',v.toFixed(2)):'')+pixF('58','BR')+pixF('59',pixAscii(PIX.name).slice(0,25))+pixF('60',pixAscii(PIX.city).slice(0,15))+pixF('62',pixF('05','***'))+'6304';return p+pixCRC(p)}
 let qrLib=null;const loadQR=()=>qrLib||(qrLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';s.integrity='sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k';s.crossOrigin='anonymous';s.onload=()=>ok(window.qrcode);s.onerror=()=>{qrLib=null;no()};document.head.appendChild(s)}));
 let pixV=15,pixNext=null;
+// no celular (tela de toque) não dá pra escanear a própria tela: o QR sai e "Copiar código Pix" vira o botão principal
+const pixToque=()=>matchMedia('(pointer:coarse)').matches;
 async function renderPix(){$$('#pixVal button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===pixV));$('#pixCopy').textContent='Copiar código Pix';
- $('#pixHint').textContent=pixV?'':'Você escolhe o valor no app do banco.';
- const code=pixCode(pixV),box=$('#pixQr');box.dataset.code=code;
+ const mob=pixToque();
+ $('#pixHint').textContent=mob?(pixV?'Depois de copiar, abra o app do banco e cole em Pix Copia e Cola.':'Depois de copiar, cole em Pix Copia e Cola no app do banco e escolha o valor lá.'):pixV?'':'Você escolhe o valor no app do banco.';
+ const code=pixCode(pixV),box=$('#pixQr');box.dataset.code=code;if(mob)return;
  try{const qrcode=await loadQR();if(box.dataset.code!==code)return;const q=qrcode(0,'M');q.addData(code);q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
  catch(e){box.innerHTML='';$('#pixHint').textContent='Não deu pra mostrar o QR. Use "Copiar código Pix".'}}
 // aparece na 1ª impressão de cada visita. Na versão em inglês não aparece.
@@ -1462,6 +1484,7 @@ function askPix(go){if(EN||localStorage.getItem('pixFeito')||sessionStorage.getI
 function openPix(print){$('#pixT').textContent=print?'Antes de imprimir':'Apoie o calendário';
  $('#pixTxt').textContent=print?'Gostou da ferramenta? Considere apoiar com um Pix!':'Que bom que a impressão deu certo!\nConsidere apoiar com um Pix para retribuir.';
  $('#pixGo').textContent=print?'Imprimir':'Fechar';$('#pixDone').hidden=!print;$('#pixX').setAttribute('aria-label',print?'Fechar sem imprimir':'Fechar');
+ const mob=pixToque();$('#pixDlg').classList.toggle('mob',mob);$('#pixCopy').classList.toggle('pri',mob);$('#pixGo').classList.toggle('pri',!mob);
  renderPix();$('#pixDlg').showModal()}
 $('#pixAfter').hidden=EN;
 $('#pixLink').onclick=()=>{pixNext=null;openPix(false);trk('pix_link_aba')};
