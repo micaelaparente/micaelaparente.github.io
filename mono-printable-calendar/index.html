@@ -427,7 +427,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 @media(min-width:1000px) and (max-width:1199px){.drawer{width:360px}.pane{padding:16px 16px 26px}.vsw{margin:-16px -16px 8px;padding:12px 16px 10px}}
 /* tela baixa (teclado aberto, celular pequeno, celular deitado) com a gaveta aberta: a folha sai, a gaveta fica com a altura toda */
 @media(max-width:999px) and (max-height:560px){.app.dOpen .stage{display:none}}
-/* pix: contribuição opcional antes de imprimir (só na versão pt) */
+/* pix: contribuição opcional, pelo link depois de imprimir (só na versão pt) */
 #pixDlg{width:min(380px,calc(100vw - 32px));border:1px solid var(--ink);border-radius:calc(var(--r) + 4px);padding:22px;background:var(--paper);color:var(--ink)}
 #pixDlg::backdrop{background:rgba(22,22,22,.35)}
 #pixDlg h2{font:400 22px/1.15 var(--pixel);margin:0 0 8px;padding-right:32px}
@@ -445,8 +445,6 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 #pixDlg p.pixHint{text-align:center;font-size:12.5px;margin:0 0 14px;min-height:1.5em}
 #pixDlg .acts{display:grid;gap:8px}
 #pixDlg .acts .btn{width:100%}
-#pixDlg .done{display:block;margin:10px auto 0;font-size:14px}
-#pixDlg .done[hidden]{display:none}
 .pane p.pixAfter{border-top:1px solid var(--rule);padding-top:12px;margin-top:16px}
 .pixAfter .link{font-size:13px;padding:0 1px}
 #printRoot{display:none}
@@ -631,14 +629,14 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 </div>
 <div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="toastBtn" hidden data-en="Undo">Desfazer</button></div>
 <dialog id="pixDlg" aria-labelledby="pixT">
-  <button class="x" id="pixX" aria-label="Fechar sem imprimir">×</button>
-  <h2 id="pixT">Antes de imprimir</h2>
-  <p id="pixTxt">Gostou da ferramenta? Considere apoiar com um Pix!</p>
+  <button class="x" id="pixX" aria-label="Fechar">×</button>
+  <h2 id="pixT">Apoie o calendário</h2>
+  <p id="pixTxt">Que bom que a impressão deu certo!
+Considere apoiar com um Pix para retribuir.</p>
   <div class="seg" id="pixVal"><button data-v="10">R$ 10</button><button data-v="15">R$ 15</button><button data-v="25">R$ 25</button><button data-v="0">Outro</button></div>
   <div class="pixQr" id="pixQr" role="img" aria-label="QR code do Pix"></div>
   <p class="pixHint" id="pixHint"></p>
-  <div class="acts"><button class="btn" id="pixCopy">Copiar código Pix</button><button class="btn pri" id="pixGo">Imprimir</button></div>
-  <button class="link done" id="pixDone">Contribuir depois da impressão</button>
+  <div class="acts"><button class="btn" id="pixCopy">Copiar código Pix</button><button class="btn pri" id="pixGo">Fechar</button></div>
 </dialog>
 <div id="printRoot" aria-hidden="true" data-clarity-mask="True"></div>
 <div class="ov" id="shareDlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="shareH">
@@ -1632,9 +1630,9 @@ $('#prPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m
 async function printMonths(ms){await document.fonts.ready;$('#printRoot').innerHTML=ms.map(m=>sheetHTML(S.year,m)).join('');setTimeout(()=>{window.print()},60)}
 window.addEventListener('beforeprint',()=>{if(!$('#printRoot').innerHTML)trk('imprimir_atalho_navegador')});
 window.addEventListener('afterprint',()=>{$('#printRoot').innerHTML=''});
-$('#prGo').onclick=()=>{const ms=prMode==='all'?[...Array(12).keys()]:prMode==='cur'?[cur]:[...prSel].sort((x,y)=>x-y);if(!ms.length)return;trk('imprimir');trk('imprimir_'+(prMode==='cur'?'mes_atual':prMode==='all'?'ano_todo':'escolhidos'));ctag('imprimiu','sim');ctag('imprimiu_meses',ms.length);try{window.clarity&&clarity('upgrade','imprimir')}catch(e){}askPix(()=>printMonths(ms))};
+$('#prGo').onclick=()=>{const ms=prMode==='all'?[...Array(12).keys()]:prMode==='cur'?[cur]:[...prSel].sort((x,y)=>x-y);if(!ms.length)return;trk('imprimir');trk('imprimir_'+(prMode==='cur'?'mes_atual':prMode==='all'?'ano_todo':'escolhidos'));ctag('imprimiu','sim');ctag('imprimiu_meses',ms.length);try{window.clarity&&clarity('upgrade','imprimir')}catch(e){}printMonths(ms)};
 
-/* ---------- pix opcional antes de imprimir ----------
+/* ---------- pix opcional, só pelo link depois de imprimir (aba Imprimir) ----------
    Gera no navegador um BR Code estático (o mesmo texto do "Pix copia e cola") e o QR dele.
    Dados reais (chave aleatória, nome e cidade da conta). */
 const PIX={key:'cf605b02-9333-480e-a021-f916d561bb50',name:'Mica',city:'Rio de Janeiro'};
@@ -1643,7 +1641,7 @@ const pixF=(id,v)=>id+String(v.length).padStart(2,'0')+v;
 function pixCRC(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000?(c<<1)^0x1021:c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
 function pixCode(v){const p=pixF('00','01')+pixF('26',pixF('00','br.gov.bcb.pix')+pixF('01',PIX.key))+pixF('52','0000')+pixF('53','986')+(v>0?pixF('54',v.toFixed(2)):'')+pixF('58','BR')+pixF('59',pixAscii(PIX.name).slice(0,25))+pixF('60',pixAscii(PIX.city).slice(0,15))+pixF('62',pixF('05','***'))+'6304';return p+pixCRC(p)}
 let qrLib=null;const loadQR=()=>qrLib||(qrLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';s.integrity='sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k';s.crossOrigin='anonymous';s.onload=()=>ok(window.qrcode);s.onerror=()=>{qrLib=null;no()};document.head.appendChild(s)}));
-let pixV=15,pixNext=null;
+let pixV=15;
 // no celular (tela de toque) não dá pra escanear a própria tela: o QR sai e "Copiar código Pix" vira o botão principal
 const pixToque=()=>matchMedia('(pointer:coarse)').matches;
 async function renderPix(){$$('#pixVal button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===pixV));$('#pixCopy').textContent='Copiar código Pix';
@@ -1652,25 +1650,15 @@ async function renderPix(){$$('#pixVal button').forEach(b=>b.setAttribute('aria-
  const code=pixCode(pixV),box=$('#pixQr');box.dataset.code=code;if(mob)return;
  try{const qrcode=await loadQR();if(box.dataset.code!==code)return;const q=qrcode(0,'M');q.addData(code);q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
  catch(e){box.innerHTML='';$('#pixHint').textContent='Não deu pra mostrar o QR. Use "Copiar código Pix".'}}
-// aparece na 1ª impressão de cada visita. Na versão em inglês não aparece.
-function askPix(go){if(EN||localStorage.getItem('pixFeito')||sessionStorage.getItem('pixVisto')){go();return}
- sessionStorage.setItem('pixVisto','1');pixNext=go;openPix(true);trk('pix_abriu')}
-// antes de imprimir (print=true) ou só para apoiar, pelo link da aba Imprimir (print=false)
-function openPix(print){$('#pixT').textContent=print?'Antes de imprimir':'Apoie o calendário';
- $('#pixTxt').textContent=print?'Gostou da ferramenta? Considere apoiar com um Pix!':'Que bom que a impressão deu certo!\nConsidere apoiar com um Pix para retribuir.';
- $('#pixGo').textContent=print?'Imprimir':'Fechar';$('#pixDone').hidden=!print;$('#pixX').setAttribute('aria-label',print?'Fechar sem imprimir':'Fechar');
- const mob=pixToque();$('#pixDlg').classList.toggle('mob',mob);$('#pixCopy').classList.toggle('pri',mob);$('#pixGo').classList.toggle('pri',!mob);
+// não interrompe a impressão: abre só pelo link "Apoie com um Pix" da aba Imprimir. Na versão em inglês não aparece.
+function openPix(){const mob=pixToque();$('#pixDlg').classList.toggle('mob',mob);$('#pixCopy').classList.toggle('pri',mob);$('#pixGo').classList.toggle('pri',!mob);
  renderPix();$('#pixDlg').showModal()}
 $('#pixAfter').hidden=EN;
-$('#pixLink').onclick=()=>{pixNext=null;openPix(false);trk('pix_link_aba')};
-function pixClose(print){const go=pixNext;pixNext=null;$('#pixDlg').close();if(print&&go)setTimeout(go,50)}
+$('#pixLink').onclick=()=>{openPix();trk('pix_link_aba')};
 $('#pixVal').onclick=e=>{const b=e.target.closest('button');if(!b)return;pixV=+b.dataset.v;renderPix();trk('pix_valor_'+(pixV||'outro'))};
 $('#pixCopy').onclick=async()=>{const c=pixCode(pixV);try{await navigator.clipboard.writeText(c)}catch(e){const t=document.createElement('textarea');t.value=c;$('#pixDlg').appendChild(t);t.select();document.execCommand('copy');t.remove()}
  $('#pixCopy').textContent='Código copiado ✓';trk('pix_copiou')};
-$('#pixGo').onclick=()=>{trk(pixNext?'pix_imprimir':'pix_fechou');pixClose(true)};
-$('#pixDone').onclick=()=>{trk('pix_depois');pixClose(true)};
-$('#pixX').onclick=()=>{trk('pix_fechou');pixClose(false)};
-$('#pixDlg').addEventListener('close',()=>{pixNext=null});
+$('#pixGo').onclick=$('#pixX').onclick=()=>{trk('pix_fechou');$('#pixDlg').close()};
 renderPrint();
 
 {let x=null;try{x=sessionStorage.getItem('saiu');sessionStorage.removeItem('saiu')}catch(_){}if(x)setTimeout(()=>toast(tx(`Você saiu de ${x}. Este é um calendário novo.`,`You signed out of ${x}. This is a new calendar.`)),300)}
