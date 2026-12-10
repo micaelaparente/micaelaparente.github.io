@@ -1,0 +1,26 @@
+# Micaela Parente (mica)
+
+> Senior AI product manager based in Rio de Janeiro, Brazil, with 10+ years building fintech, search platforms serving millions, and AI-native products across Brazil, Portugal and the Netherlands. Currently doing fractional product work through dot product, and making data art and photography in her free time. Open to fractional and select full-time roles (remote).
+
+## Product work
+
+- [Home](https://micaelaparente.github.io/): profile, experience and current work
+- Focus areas: product strategy; continuous improvement (discovery, hypotheses, experiments, launch and measurement); AI evals (quality criteria, evaluation frameworks, failure modes)
+- Current: fractional work through dot product, with Bond, on evals and continuous improvement for an AI accounting agent
+- Past: Jusbrasil (Senior PM, search, evals and AI), OLX Group (PM, search and discovery), Secfi (PM, financing experience), Huge Inc (Jr. Product Strategist)
+- Open to: Fractional Product Lead, Founding PM, Senior / Staff PM (select full-time), remote
+- [LinkedIn](https://www.linkedin.com/in/micaelaparente)
+- Contact: dot.product.mgp@gmail.com
+
+## Writing
+
+- [Evals for AI Products: A Product Manager Perspective](https://medium.com/@micaelagparente) (Medium, 2026)
+- [Product Management for AI Products: Challenges and What I've Learned](https://medium.com/latinxinai/product-management-for-ai-products-challenges-and-what-have-i-learned-c0e646474561) (LatinX in AI, 2023)
+- [RE-SWOT: From User Feedback to Requirements via Competitor Analysis](https://link.springer.com/chapter/10.1007/978-3-030-15538-4_4) (REFSQ, Springer, 2019)
+
+## Data art and personal projects
+
+- [data art: diversidade do rio](https://micaelaparente.github.io/diversidade-do-rio/): interactive posters about Rio de Janeiro from open data: flowering trees and migratory birds through the year (iNaturalist) and carnival samba school champions since 1932 (in Portuguese)
+- [nomes fantasia](https://micaelaparente.github.io/nomes-fantasia/): map of Rio de Janeiro made from the trade names of ~52k street businesses, grouped by naming style (in Portuguese)
+- [photography](https://micaelaparente.github.io/photography/): street, travel and landscape photography, 80 million views on [Unsplash](https://unsplash.com/@mparente)
+- [mono calendar](https://micaelaparente.github.io/mono-printable-calendar/): printable black-and-white calendar generator
