@@ -707,7 +707,7 @@ const ctag=(k,v)=>{try{window.clarity&&clarity('set',k,Array.isArray(v)?v.map(St
 const faixa=n=>n===0?'0':n<=2?'1-2':n<=5?'3-5':n<=10?'6-10':n<=20?'11-20':'21+';
 let tagT;function tagState(){clearTimeout(tagT);tagT=setTimeout(()=>{const it=S.items,c=k=>it.filter(i=>i.kind===k).length;
  ctag('fonte',S.font);ctag('grade',S.opts.grid);ctag('tamanho_titulo',S.hs||'m');ctag('semana_comeca',S.wk?'segunda':'domingo');
- ctag('opcoes',Object.keys(S.opts).filter(k=>k!=='grid'&&S.opts[k]));ctag('ano',S.year);
+ ctag('opcoes',Object.keys(S.opts).filter(k=>k!=='grid'&&k!=='natOff'&&S.opts[k]));ctag('feriados_tirados',(S.opts.natOff||[]).length);ctag('ano',S.year);
  ctag('lembretes',faixa(it.length));ctag('lembretes_n',it.length);ctag('aniversarios',faixa(c('aniv')));ctag('tarefas',faixa(c('tarefa')));ctag('eventos',faixa(c('evento')));ctag('feriados_locais',faixa(c('feriado')));
  ctag('repeticoes',[...new Set(it.map(i=>i.r))]);ctag('sugestoes_usadas',it.filter(i=>i.sk&&!i.sk.startsWith('loc:')).map(i=>i.sk));
  ctag('icones',[...new Set(it.map(icOf))]);ctag('local',S.loc?S.loc.uf:'nenhum');ctag('pais',PAIS());ctag('online',L?'sim':'nao');ctag('idioma',LANG)},800)}
@@ -719,7 +719,7 @@ const GRIDS=['full','rows'];
 const nMode=o=>o.notes==='top'?'top':o.notes?'col':'off';
 // o calendário é de um ano só: quem já tinha outro ano salvo volta para ANO ao abrir
 const ANO=2027;
-const DEF={year:ANO,font:'pixel',wk:0,sub:'',hs:'m',loc:null,locAsked:false,opts:{lines:true,hol:false,shHol:false,shWk:false,out:true,notes:false,grid:'full'},items:[],sug:{},updatedAt:0,owner:null};
+const DEF={year:ANO,font:'pixel',wk:0,sub:'',hs:'m',loc:null,locAsked:false,opts:{natOff:[],lines:true,hol:false,shHol:false,shWk:false,out:true,notes:false,grid:'full'},items:[],sug:{},updatedAt:0,owner:null};
 /* Calendário salvo online: nome + senha (supabase/compartilhar.sql). L = {nome, s: sessão, S: cópia, base} fica no aparelho;
    o calendário próprio do aparelho (KEY) não é tocado enquanto um calendário online está aberto. */
 const LKEY='meu-calendario-link';
@@ -739,7 +739,9 @@ function fix(j){const o=structuredClone(DEF);Object.assign(o,j);o.opts=Object.as
 /* ---------- holidays ---------- */
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
 // em inglês, sem país escolhido: só os feriados que quase todo lugar tem
-function holidays(y){const H={},add=(dt,n)=>{H[dt.getMonth()+'-'+dt.getDate()]=n},fx=(m,d,n)=>add(new Date(y,m,d),n),e=easter(y),rel=(o,n)=>{const d=new Date(e);d.setDate(d.getDate()+o);add(d,n)};
+const natBase=n=>n.replace(/ \((observed|substitute day)\)$/,''),natOn=n=>!(S.opts.natOff||[]).includes(natBase(n));
+// todos=true: a lista completa do país (para a seção da aba Sugestões); sem ele, só os que a pessoa não tirou
+function holidays(y,todos){const H={},add=(dt,n)=>{if(!todos&&!natOn(n))return;H[dt.getMonth()+'-'+dt.getDate()]=n},fx=(m,d,n)=>add(new Date(y,m,d),n),e=easter(y),rel=(o,n)=>{const d=new Date(e);d.setDate(d.getDate()+o);add(d,n)};
 const wdOf=(m,d)=>new Date(y,m,d).getDay(),
  dia=(m,wd,n)=>n>0?nthWd(y,m,wd,n):dim(y,m)-((wdOf(m,dim(y,m))-wd+7)%7),// n-ésimo dia da semana do mês; n=-1: o último
  em=(m,wd,n,nm)=>fx(m,dia(m,wd,n),nm),livre=dt=>!H[dt.getMonth()+'-'+dt.getDate()]&&dt.getDay()%6;
@@ -1167,7 +1169,7 @@ function renderItems(){
  if(openId&&!S.items.some(i=>i.id===openId))openId=null;
  if(!openId)edOrig=null;else if(!edOrig||edOrig.id!==openId)edOrig=structuredClone(S.items.find(i=>i.id===openId));
  const dd=dayD,ddWd=dd&&new Date(dd.y,dd.m,dd.d).getDay();
- // feriados nacionais não entram na lista (ligam e desligam em Estilo › Mostrar feriados); os locais adicionados das sugestões, sim
+ // feriados nacionais não entram na lista: ficam em Sugestões › Feriados nacionais (tirar/recolocar) e Estilo › Mostrar feriados (folha)
  const rows=S.items.filter(i=>!dd||(dd.d!==0&&occurs(i,dd.y,dd.m,dd.d,ddWd))||noteIn(i,dd.y,dd.m)).map(i=>({i,fo:firstOcc(i)}));
  $('#dayBar').hidden=!dd;
  if(dd)$('#dayBar').innerHTML=`<h3>${dd.d===0?tx('Notas de '+mesL(dd.m),'Notes for '+MES[dd.m]):tx(`${DL[ddWd]}, ${dd.d} de ${mesL(dd.m)}`,`${DL[ddWd]}, ${MES[dd.m]} ${dd.d}`)}${dd.y!==S.year?tx(' de ',', ')+dd.y:''}</h3><button type="button" class="link sm" data-dv="all">${tx('Ver todos','See all')}</button>`;
@@ -1387,13 +1389,23 @@ function sugWhen(s){
 function sugHead(s,it){const x=it||s,on=!it&&!s.rep&&hasSug(s.k),sub=subOf(x),ic=it?icOf(it):s.kind==='feriado'?'hol':s.ic;
  return`<div class="rowH"><span class="dc">${!it&&s.edit?'—':dcOf(x)}</span><span class="ic">${ic==='hol'?ICO.dt:ic&&ic!=='none'?icSvg(ic):''}</span><button class="t" data-sug="${esc(s.k)}" aria-expanded="${!!it}"><span class="tt">${it?(it.title?esc(it.title):`<em>${esc(s.title)}</em>`):esc(s.title)}</span>${sub?`<small>${sub}</small>`:''}</button>`+
   (it?'':`<button class="add" data-sk="${esc(s.k)}" aria-pressed="${on}" aria-label="${on?tx('Tirar da lista','Remove from list'):tx('Adicionar','Add')}: ${esc(s.title)}">${on?'✓':'+'}</button>`)+'</div>'}
+// feriados nacionais, no fim das sugestões: vêm marcados (✓); tirar um tira do calendário (folha e impressão)
+function natRows(){const seen=new Set(),out=[];
+ for(const [k,n] of Object.entries(holidays(S.year,true))){const b=natBase(n);if(seen.has(b))continue;seen.add(b);const [m,d]=k.split('-').map(Number);out.push({n:b,m,d,on:natOn(b)})}
+ return out.sort((a,b)=>a.m-b.m||a.d-b.d)}
+function natHTML(){const rs=natRows();if(!rs.length)return'';
+ return`<h4 data-sec="nat"><span>${tx('Feriados nacionais','National holidays')}</span></h4>`+
+  rs.map(r=>`<li><div class="rowH"><span class="dc">${ddmm(r.m,r.d)}</span><span class="ic">${ICO.dt}</span><span class="t"><span class="tt">${esc(r.n)}</span></span><button class="add" data-nat="${esc(r.n)}" aria-pressed="${r.on}" aria-label="${r.on?tx('Tirar do calendário','Remove from calendar'):tx('Adicionar','Add')}: ${esc(r.n)}">${r.on?'✓':'+'}</button></div></li>`).join('')}
+function natToggle(n){const o=S.opts,on=natOn(n);o.natOff=on?[...(o.natOff||[]),n]:(o.natOff||[]).filter(x=>x!==n);
+ trk(on?'feriado_nacional_remover':'feriado_nacional_add');commit();
+ toast((on?tx('Tirado do calendário: ','Removed from calendar: '):tx('No calendário: ','On the calendar: '))+n,()=>natToggle(n))}
 function renderSugs(){const secs=sugSecs(),off=[];let h='';
  if(draft&&!secs.some(c=>c.items.some(s=>s.k===draft.s.k)))draft=null;
  for(const c of secs){
   const vis=c.items.filter(s=>s.rep||!hasSug(s.k)||(draft&&draft.s.k===s.k));if(!vis.length)continue;
   if(c.name)h+=`<h4 data-sec="${c.id}"><span>${esc(c.name)}</span></h4>`;
   for(const s of vis){const d=draft&&draft.s.k===s.k?draft.it:null;h+=d?`<li data-id="${d.id}" class="open">${sugHead(s,d)}${edHTML(d)}</li>`:`<li>${sugHead(s)}</li>`}}
- $('#sugs').innerHTML=h||`<li class="empty">${tx('Todas as sugestões já estão na sua lista.','All suggestions are already on your list.')}</li>`}
+ const nat=natHTML();$('#sugs').innerHTML=h||nat?h+nat:`<li class="empty">${tx('Todas as sugestões já estão na sua lista.','All suggestions are already on your list.')}</li>`}
 function sugItem(s){const it={id:uid(),sk:s.k,title:s.title,kind:s.kind,r:s.r};if(s.ic)it.ic=s.ic;['m','d','n','wd','nth','o'].forEach(p=>{if(s[p]!=null)it[p]=s[p]});
  if(s.r==='everyN')it.y=S.year;if(s.r==='yearly'||s.r==='once'){if(it.m==null)it.m=cur;if(it.d==null)it.d=1}if(s.r==='once')it.y=S.year;return it}
 function acceptSug(s){const it=sugItem(s);S.items.push(it);notesOn(it);return it}
@@ -1405,6 +1417,7 @@ function addDraft(){if(!draft)return;const {s,it}=draft;if(!it.title.trim()){con
  draft=null;S.items.push(it);notesOn(it);commit();goItem(it.id);trk('lembrete_add');trk('sugestao_add');trk('sugestao_add_ajustada');if(!s.k.startsWith('loc:'))trk('sugestao_'+s.k);
  toast(tx('Na lista: ','On your list: ')+it.title,()=>{S.items=S.items.filter(i=>i!==it);commit()})}
 $('#sugs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.nat){natToggle(b.dataset.nat);return}
  if(b.id==='locAll'){trk('feriados_locais_todos');const ls=locSugs().filter(s=>!hasSug(s.k));const ids=new Set(ls.map(s=>acceptSug(s).id));commit();toast(`${ls.length} feriados adicionados`,()=>{S.items=S.items.filter(i=>!ids.has(i.id));commit()});return}
  if(b.matches('[data-cancel]')){cancelDraft();return}
  if(b.matches('[data-addraft]')){addDraft();return}
