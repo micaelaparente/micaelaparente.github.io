@@ -416,9 +416,10 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 .nwPrev svg{width:13px;height:13px;flex:none;color:var(--ink)}
 .nwPrev .no{width:12px;height:1.5px;background:currentColor;opacity:.55;flex:none}
 #items li{scroll-margin-top:68px}
-/* adicionar: só o campo até a pessoa começar; o resto abre com o texto ou o dia tocado */
-#addF:not(.open) .nwMore{display:none}
-#addF:not(.open){margin-bottom:14px}
+/* adicionar, no celular e tablet: só o campo até a pessoa começar; o resto abre com o texto ou o dia tocado */
+/* computador: o formulário já vem aberto (repete, data, Adicionar), para ficar claro como adicionar */
+@media(max-width:999px){#addF:not(.open) .nwMore{display:none}
+#addF:not(.open){margin-bottom:14px}}
 /* dia escolhido na folha fica marcado enquanto o formulário está nele; dia focado pelo teclado */
 .slot .c.sel{box-shadow:inset 0 0 0 4px var(--red)}
 .slot .c[data-d]:focus{outline:0}
@@ -485,9 +486,10 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 .c .n{flex-wrap:wrap;row-gap:3px}
 .c .hl{flex:0 0 100%;font:500 8px/1.25 var(--mono);letter-spacing:.04em;text-transform:uppercase;text-align:left;max-height:2.5em;overflow:hidden;font-stretch:100%}
 .c .its{display:flex;flex-direction:column;gap:1px;margin-top:4px}
-.it{font:500 8px/1.25 var(--mono);letter-spacing:.04em;text-transform:uppercase;font-stretch:100%;min-height:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px}
-.it span{overflow:hidden;text-overflow:ellipsis}
-.it svg{flex:none;width:9px;height:9px}
+/* lembrete no dia: quebra em até 2 linhas (como o nome do feriado), em vez de cortar com reticências */
+.it{font:500 8px/1.25 var(--mono);letter-spacing:.04em;text-transform:uppercase;font-stretch:100%;min-height:10px;overflow:hidden;display:flex;align-items:flex-start;gap:4px}
+.it span{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.it svg{flex:none;width:9px;height:9px;margin-top:.5px}
 .it.more{color:#666}
 /* linhas presas embaixo e enchendo até o número/lembretes do dia (o que não cabe some por cima), com um respiro mínimo */
 .lines{flex:1;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;margin-top:7px}
@@ -594,7 +596,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
         <div class="localWarn" id="localWarn" role="status" hidden><p data-en="&lt;b&gt;Your reminders are only in this browser.&lt;/b&gt; If it clears its data, they&#39;re gone. Save online so you don&#39;t lose them."><b>Seus lembretes estão só neste navegador.</b> Se ele limpar os dados, eles somem. Salve online para não perder.</p><div class="btns"><button type="button" class="btn sm pri" id="lwSave" data-en="Save online">Salvar online</button><button type="button" class="link sm" id="lwLater" data-en="Not now">Agora não</button></div></div>
         <form class="ed nw" id="addF" autocomplete="off">
           <label class="f" for="addIn" data-en="Add reminder">Adicionar lembrete</label>
-          <div class="aRow"><button type="button" class="aIc" id="addIc" aria-expanded="false" aria-controls="addIcs"></button><input class="in" data-clarity-mask="True" id="addIn" maxlength="80" placeholder="Ex.: dentista 12/03" aria-describedby="addMsg"><div class="icMenu" id="addIcs" role="menu" aria-label="Ícone" data-en-al="Icon" hidden></div></div>
+          <div class="aRow"><button type="button" class="aIc" id="addIc" aria-expanded="false" aria-controls="addIcs"></button><input class="in" data-clarity-mask="True" id="addIn" maxlength="80" placeholder="Ex.: aniversário do João 12/03" aria-describedby="addMsg"><div class="icMenu" id="addIcs" role="menu" aria-label="Ícone" data-en-al="Icon" hidden></div></div>
           <div class="nwMore">
           <label class="f" data-en="Repeats">Repete</label>
           <div class="seg" id="nwRep" role="group" aria-label="Repete" data-en-al="Repeats"></div>
@@ -1243,12 +1245,13 @@ const GUESS=[['car',/(?<!\p{L})(ipva|carro|cnh|detran|licenciamento|pneus?|troca
 const guessIc=t=>(GUESS.find(([,re])=>re.test(t))||[])[0];
 /* ---------- adicionar: ícone + texto, depois quando. Sem data não entra.
    A data digitada no texto ("dentista 12/03") desce para os campos de data. ---------- */
-const addIn=$('#addIn'),addMsg=$('#addMsg');addIn.placeholder=tx('Ex.: dentista 12/03','e.g. dentist '+ddmm(2,12));
+const addIn=$('#addIn'),addMsg=$('#addMsg');addIn.placeholder=tx('Ex.: aniversário do João 12/03',"e.g. John's birthday "+ddmm(2,12));
 let NW;const nwReset=()=>{NW={ic:null,r:'once',y:null,m:null,d:null,wds:[],n:3}};nwReset();
 // tipo (aniversário, feriado) e título limpo, pelo mesmo parser do texto livre
 const nwKind=t=>{const r=t&&parseLine(t+' 1/1');return r&&r.it?r.it:{kind:'tarefa',title:t}};
 const nwAniv=()=>NW.ic?NW.ic==='cake':nwKind(addIn.value.trim()).kind==='aniv';
-const nwIc=()=>NW.ic||(nwKind(addIn.value.trim()).kind==='aniv'?'cake':guessIc(addIn.value)||'none');
+// sem ícone escolhido nem adivinhado pelo texto: estrela
+const nwIc=()=>NW.ic||(nwKind(addIn.value.trim()).kind==='aniv'?'cake':guessIc(addIn.value)||'cake');
 function nwOk(){const {r,m,d,wds}=NW;return r==='monthly'?d!=null:r==='weekly'?wds.length>0:m!=null&&d!=null}
 const PH=(l,v)=>`<option value=""${v==null?' selected':''} disabled hidden>${l}</option>`;
 const nwSel=(f,l,opts,v)=>`<select class="in" data-n="${f}" aria-label="${l}">${PH(l,v)}${opts}</select>`;
@@ -1306,7 +1309,8 @@ function addOne(){nwFromTitle();const t=addIn.value.trim();
  const k=nwKind(t),it={id:uid(),kind:k.kind==='aniv'||k.kind==='feriado'?k.kind:'tarefa',title:(k.kind==='aniv'&&k.title?k.title:t).slice(0,60),r:NW.r};
  if(NW.r==='once')Object.assign(it,{y:NW.y??S.year,m:NW.m,d:NW.d});else if(NW.r==='yearly')Object.assign(it,{m:NW.m,d:NW.d});else if(NW.r==='monthly')it.d=NW.d;
  else Object.assign(it,{wd:NW.wds[0]},NW.wds.length>1?{wds:[...NW.wds]}:{});
- if(it.kind!=='feriado')setIcon(it,nwIc());notesOn(it);if(it.kind==='aniv')it.title=it.title.charAt(0).toUpperCase()+it.title.slice(1);
+ // estrela padrão (nem escolhida nem adivinhada) é só o desenho: não transforma o lembrete em aniversário
+ if(it.kind!=='feriado'){const ic=nwIc();if(ic==='cake'&&!NW.ic&&it.kind!=='aniv')it.ic='cake';else setIcon(it,ic)}notesOn(it);if(it.kind==='aniv')it.title=it.title.charAt(0).toUpperCase()+it.title.slice(1);
  S.items.push(it);commit();trk('lembrete_add');trk('lembrete_add_form');
  addIn.value='';addMsg.hidden=true;nwReset();if(nwDay)Object.assign(NW,{r:nwAniv()?'yearly':'once'},nwDay);nwRender();
  const li=$(`#items li[data-id="${CSS.escape(it.id)}"]`);if(li)li.classList.add('new');goItem(it.id);
