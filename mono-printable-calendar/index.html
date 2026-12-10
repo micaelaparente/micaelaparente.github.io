@@ -330,7 +330,6 @@ button.t:hover .tt{text-decoration:underline;text-decoration-color:var(--rule);t
 .rowH .ic{width:16px;height:16px}.rowH .ic svg{width:13px;height:13px}
 .rowH .add{width:30px;height:30px;font-size:16px}
 .todo li.nat .tt{color:var(--muted)}
-.holTg{border-bottom:1px solid var(--rule);margin:0}
 #items h4:first-child{margin-top:24px}
 .vsw{position:sticky;top:0;z-index:3;background:var(--card);margin:-18px -20px 8px;padding:14px 20px 12px}
 .vsw button i{font:500 11px/1 var(--mono);font-style:normal;margin-left:5px;opacity:.7}
@@ -607,7 +606,6 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
           </div>
         </form>
         <div id="dayBar" hidden></div>
-        <label class="tg holTg"><span data-en="Show holidays">Mostrar feriados</span><input type="checkbox" id="holTg"></label>
         <ul class="todo" id="items" data-clarity-mask="True"></ul>
       </div>
 
@@ -1028,7 +1026,7 @@ if(window.visualViewport){const vv=visualViewport;let vvMax=vv.height,vvW=vv.wid
  if(h>vvMax*.85){const a=document.activeElement;if($('.app').classList.contains('typing')&&ehTexto(a))a.blur();syncTyping();if(scrollY)scrollTo(0,0)}})}
 
 /* ---------- visual ---------- */
-const OPTS=[['shHol',tx('Sombrear feriados','Shade holidays')],['shWk',tx('Sombrear fins de semana','Shade weekends')],['lines',tx('Linhas para escrever','Writing lines')],['out',tx('Mostrar dias de outros meses','Show days from other months')]];
+const OPTS=[['hol',tx('Mostrar feriados','Show holidays')],['shHol',tx('Sombrear feriados','Shade holidays')],['shWk',tx('Sombrear fins de semana','Shade weekends')],['lines',tx('Linhas para escrever','Writing lines')],['out',tx('Mostrar dias de outros meses','Show days from other months')]];
 function renderVis(){$$('#fonts .fo').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.font));$$('#wkStart button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.wk));$$('#hSize button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.hs||'m')));$$('#gridSel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.opts.grid||'full')));$$('#notesSel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===nMode(S.opts)));
  $('#opts').innerHTML=OPTS.map(([k,l])=>`<label class="tg"><span>${l}</span><input type="checkbox" data-o="${k}" ${S.opts[k]?'checked':''}></label>`).join('')}
 $('#fonts').innerHTML=Object.entries(FONTS).map(([k,n])=>`<button class="fo f-${k}" data-f="${k}" role="radio"><span class="smp">${MES[0]}</span><small>${n}</small></button>`).join('');
@@ -1036,9 +1034,8 @@ $('#fonts').onclick=e=>{const b=e.target.closest('.fo');if(!b)return;S.font=b.da
 $('#wkStart').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.wk=+b.dataset.v;trk('estilo_semana_'+(S.wk?'segunda':'domingo'));save();renderVis();render()};
 $('#hSize').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.hs=b.dataset.v;trk('estilo_titulo_'+S.hs);save();renderVis();render()};
 $('#gridSel').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.opts.grid=b.dataset.v;trk('estilo_grade_'+S.opts.grid);save();renderVis();render()};
-$('#holTg').onchange=e=>{S.opts.hol=e.target.checked;trk(`opcao_hol_${e.target.checked?'liga':'desliga'}`);save();render();renderItems()};
 $('#notesSel').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.opts.notes={off:false,top:'top',col:true}[b.dataset.v];trk('estilo_notas_'+b.dataset.v);save();renderVis();render()};
-$('#opts').onchange=e=>{const k=e.target.dataset.o;if(!k)return;S.opts[k]=e.target.checked;trk(`opcao_${k}_${e.target.checked?'liga':'desliga'}`);save();render()};
+$('#opts').onchange=e=>{const k=e.target.dataset.o;if(!k)return;S.opts[k]=e.target.checked;trk(`opcao_${k}_${e.target.checked?'liga':'desliga'}`);save();render();if(k==='hol')renderItems()};// renderItems: a lista do mês no celular também mostra os feriados
 
 /* ---------- local holidays (estado + cidade) ---------- */
 const LOC={
@@ -1167,16 +1164,14 @@ const edDirty=it=>!!edOrig&&edOrig.id===it.id&&canon(edOrig)!==canon(it);
 function cancelEd(){const i=S.items.findIndex(x=>x.id===openId);if(i>=0&&edOrig&&edOrig.id===openId&&edDirty(S.items[i])){S.items[i]=edOrig;trk('lembrete_cancelou')}openId=null;edOrig=null;commit()}
 function renderItems(){
  if(typeof syncTyping==='function')setTimeout(syncTyping,0);renderMonthList();renderWarn();markSel();
- $('#holTg').checked=!!S.opts.hol;
  $('#cntMine').textContent=S.items.length||'';
  $('#addF').hidden=!!openId&&S.items.some(i=>i.id===openId);
  if(openId&&!S.items.some(i=>i.id===openId))openId=null;
  if(!openId)edOrig=null;else if(!edOrig||edOrig.id!==openId)edOrig=structuredClone(S.items.find(i=>i.id===openId));
  const dd=dayD,ddWd=dd&&new Date(dd.y,dd.m,dd.d).getDay();
- const showHol=S.opts.hol;// "Mostrar feriados" vale para tudo: lista, dia clicado, folha e impressão
- const rows=S.items.filter(i=>showHol||i.kind!=='feriado'||i.id===openId).filter(i=>!dd||(dd.d!==0&&occurs(i,dd.y,dd.m,dd.d,ddWd))||noteIn(i,dd.y,dd.m)).map(i=>({i,fo:firstOcc(i)}));
- if(showHol)for(const [k,n] of Object.entries(holidays(dd?dd.y:S.year))){if(dd&&k!==dd.m+'-'+dd.d)continue;const [m,d]=k.split('-').map(Number);rows.push({i:{id:'nat-'+k,title:n,r:'nat'},fo:{y:dd?dd.y:S.year,m,d},nat:true})}
- $('#dayBar').hidden=!dd;$('.holTg').style.display=dd?'none':'';
+ // feriados nacionais não entram na lista (ligam e desligam em Estilo › Mostrar feriados); os locais adicionados das sugestões, sim
+ const rows=S.items.filter(i=>!dd||(dd.d!==0&&occurs(i,dd.y,dd.m,dd.d,ddWd))||noteIn(i,dd.y,dd.m)).map(i=>({i,fo:firstOcc(i)}));
+ $('#dayBar').hidden=!dd;
  if(dd)$('#dayBar').innerHTML=`<h3>${dd.d===0?tx('Notas de '+mesL(dd.m),'Notes for '+MES[dd.m]):tx(`${DL[ddWd]}, ${dd.d} de ${mesL(dd.m)}`,`${DL[ddWd]}, ${MES[dd.m]} ${dd.d}`)}${dd.y!==S.year?tx(' de ',', ')+dd.y:''}</h3><button type="button" class="link sm" data-dv="all">${tx('Ver todos','See all')}</button>`;
  const grp=x=>x.i.r==='weekly'||x.i.r==='monthly'?-1:x.fo?(x.fo.y-S.year)*12+x.fo.m:9999;
  const key=x=>x.i.r==='weekly'?x.i.wd:x.i.r==='monthly'?10+x.i.d:x.fo?x.fo.d:0;
