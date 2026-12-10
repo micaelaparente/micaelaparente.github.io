@@ -82,6 +82,11 @@
     margin-top: 32px;
     max-width: 60ch;
   }
+  .hero p + p { margin-top: 14px; }
+  .brand { white-space: nowrap; }
+  .brand .dot, .now h3.brand .dot { width: .32em; height: .32em; margin: 0 .1em; vertical-align: .08em; }
+  .lead a, .now p a { color: var(--red); border-bottom: 1px solid transparent; transition: border-color .15s; }
+  .lead a:hover, .now p a:hover { border-color: var(--red); }
 
   /* sections */
   section {
@@ -201,9 +206,10 @@
 <div class="hero">
   <h1>hi, i'm <span class="blue">mica</span><span class="dot"></span></h1>
   <h2>senior product manager · 10+ years experience</h2>
-  <p class="lead">I turn complex product problems into clear direction and measurable outcomes. I've built fintech, search platforms serving millions, and AI-powered legal products across Brazil, Portugal and the Netherlands, from early-stage startups to products at scale.</p>
+  <p class="lead">I turn complex product problems into clear direction and measurable outcomes, across fintech, search and AI-native products in Brazil, Portugal and the Netherlands.</p>
+  <p class="lead">Today I do fractional product work through <span class="brand">dot<span class="dot"></span>product</span>, and use my free time for <a href="#projects">personal projects</a> at the intersection of art, data and design.</p>
   <div class="hero-meta">
-    <span class="label status"><span class="dot"></span>rio de janeiro · open to remote roles</span>
+    <span class="label status"><span class="dot"></span>rio de janeiro · open to fractional and select full-time roles</span>
     <a class="redlink" href="https://www.linkedin.com/in/micaelaparente">linkedin <span>→</span></a>
   </div>
 </div>
@@ -216,8 +222,8 @@
       <p>Connecting user needs, market dynamics and business goals to set direction, prioritize opportunities and turn ambiguity into clear bets.</p>
     </div>
     <div>
-      <h3>continuous discovery</h3>
-      <p>User research, experimentation and product analytics to challenge assumptions, find opportunities and make better product decisions.</p>
+      <h3>continuous improvement</h3>
+      <p>Learning loops that connect discovery, hypotheses, experiments, launch and measurement, so products and outcomes keep getting better.</p>
     </div>
     <div>
       <h3>ai evals</h3>
@@ -229,8 +235,8 @@
 <section class="now">
   <div class="label">02 · Current</div>
   <div>
-    <h3><span class="dot"></span><a href="https://bond.com.br/" target="_blank" rel="noopener">Bond</a></h3>
-    <p>Building the evaluation framework for an AI accounting agent.</p>
+    <h3 class="brand">dot<span class="dot"></span>product</h3>
+    <p>Fractional product work. Now with <a href="https://bond.com.br/" target="_blank" rel="noopener">Bond</a>, working on evals and continuous improvement for an AI accounting agent.</p>
   </div>
 </section>
 
@@ -248,9 +254,9 @@
   <div class="label">04 · Open to</div>
   <div>
     <ul class="list roles">
-      <li><span>Founding PM</span><span>remote</span></li>
-      <li><span>Senior / Staff PM</span><span>remote</span></li>
-      <li><span>Fractional Product Lead</span><span>remote</span></li>
+      <li><span>Fractional Product Lead</span><span>fractional · remote</span></li>
+      <li><span>Founding PM</span><span>select full-time · remote</span></li>
+      <li><span>Senior / Staff PM</span><span>select full-time · remote</span></li>
     </ul>
   </div>
 </section>
@@ -267,7 +273,7 @@
   </div>
 </section>
 
-<section>
+<section id="projects">
   <div class="label">06 · Personal projects</div>
   <div>
     <div class="proj-head">
@@ -280,7 +286,7 @@
     <div class="proj-head second">
       <div>
         <h3 class="proj-title">data art</h3>
-        <p class="proj-sub">Maps and posters about Rio, built from open data</p>
+        <p class="proj-sub">Posters and maps about Rio</p>
       </div>
       <a class="redlink" href="https://micaelaparente.github.io/diversidade-do-rio/">see all projects <span>→</span></a>
     </div>
