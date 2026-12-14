@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>calendário para imprimir — mono calendário — mica</title>
-<meta name="description" content="Calendário anual para imprimir em preto e branco: uma folha A4 paisagem por mês, com feriados e lembretes.">
+<title>calendário 2027 para imprimir — mono calendário — mica</title>
+<meta name="description" content="Calendário 2027 para imprimir em preto e branco: uma folha A4 paisagem por mês, com feriados e lembretes. Grátis, direto no navegador.">
 <meta name="theme-color" content="#f8f8f4">
 <!-- prévia do link (WhatsApp, Instagram, X…): a imagem é publicada junto pelo publicar.yml -->
 <link rel="canonical" href="https://micaelaparente.github.io/mono-printable-calendar/">
@@ -21,6 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="pt-BR" href="https://micaelaparente.github.io/mono-printable-calendar/">
 <link rel="alternate" hreflang="en" href="https://micaelaparente.github.io/mono-printable-calendar/en/">
+<link rel="alternate" hreflang="x-default" href="https://micaelaparente.github.io/mono-printable-calendar/en/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"mono calendário","url":"https://micaelaparente.github.io/mono-printable-calendar/","inLanguage":"pt-BR","description":"Calendário 2027 para imprimir em preto e branco: uma folha A4 paisagem por mês, com feriados e lembretes.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"author":{"@type":"Person","name":"mica","url":"https://micaelaparente.github.io/"}}</script>
 <!-- /prévia: daqui para cima, scripts/pagina-en.py troca pela versão em inglês ao gerar /en/ -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23b5402a%22/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAWklEQVR4nGNkIAC2Omj9J6QGH/A+cI0RnzwTJYZTA4w6ACN+KI1zQgA9TQx4CIw6gJHWcU4IDHgIjDpg1AGjDhh1wKgDRh0w6oDRNuGoA/D22xgYRvuGI8ABALBZElq0jiUwAAAAAElFTkSuQmCC">
@@ -46,13 +48,23 @@ The sheet itself is always paper: white + black ink only.
   color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-y:auto}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .dot{display:inline-block;width:.55em;height:.55em;background:var(--red);clip-path:polygon(25% 0,75% 0,75% 12.5%,87.5% 12.5%,87.5% 25%,100% 25%,100% 75%,87.5% 75%,87.5% 87.5%,75% 87.5%,75% 100%,25% 100%,25% 87.5%,12.5% 87.5%,12.5% 75%,0 75%,0 25%,12.5% 25%,12.5% 12.5%,25% 12.5%)}
 .label{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* SOBRE: texto para quem chega pela busca (e para o Google), abaixo da tela do app; não rola com o teclado aberto no celular, não sai na impressão */
+.sobre{border-top:1px solid var(--rule);padding:48px clamp(16px,3vw,32px) 72px}
+.sobre>*{max-width:640px;margin-left:auto;margin-right:auto}
+.sobre h2{font:400 26px/1.15 var(--pixel);letter-spacing:-.01em;margin-top:0;margin-bottom:14px}
+.sobre h3{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:32px;margin-bottom:12px}
+.sobre p,.sobre li,.sobre dd{line-height:1.6}
+.sobre ol{padding-left:1.3em}.sobre li{margin:6px 0}
+.sobre dt{font-weight:500;margin-top:14px}.sobre dd{margin:2px 0 0;color:var(--muted)}
+@media(max-width:999px){body:has(.app.typing){overflow:hidden}}
 
 /* ---------- shell ---------- */
 .app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
@@ -534,7 +546,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 <header class="top">
   <a class="home" href="https://micaelaparente.github.io/" aria-label="mica, voltar para o site" data-en-al="mica, back to the site">mica<span class="dot"></span></a>
   <div class="crumb">
-    <span class="sl" aria-hidden="true">/</span><a class="dotL" href="https://micaelaparente.github.io/" aria-label="mica, voltar para o site" data-en-al="mica, back to the site" title="mica"><span class="dot" aria-hidden="true"></span></a><h1 data-en="mono calendar">mono calendário</h1>
+    <span class="sl" aria-hidden="true">/</span><a class="dotL" href="https://micaelaparente.github.io/" aria-label="mica, voltar para o site" data-en-al="mica, back to the site" title="mica"><span class="dot" aria-hidden="true"></span></a><h1 data-en="mono calendar<span class=&quot;sr&quot;>: 2027 printable calendar</span>">mono calendário<span class="sr">: calendário 2027 para imprimir</span></h1>
     <div class="yearSel" aria-label="Ano" data-en-al="Year"><b id="yLbl">2027</b></div>
   </div>
   <div class="acct">
@@ -626,6 +638,44 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
   </aside>
 </main>
 </div>
+<!-- sobre -->
+<section class="sobre" id="sobre" aria-labelledby="sobreH">
+  <h2 id="sobreH">Calendário 2027 para imprimir em casa</h2>
+  <p>O mono calendário monta um calendário anual para imprimir em impressora preto e branco: uma folha A4 paisagem por mês, sem fundos nem cores, para gastar pouca tinta. É grátis e funciona direto no navegador, sem instalar nada.</p>
+  <h3>Como funciona</h3>
+  <ol>
+    <li><b>Estilo:</b> escolha a fonte do mês, a grade (completa ou só linhas), o tamanho do título, se a semana começa no domingo ou na segunda e se a folha tem espaço para notas.</li>
+    <li><b>Lembretes:</b> escreva do seu jeito, como “Natação dia 10”, “Ana 12/03/1990” ou “Feira toda terça”, e cada lembrete aparece no dia certo.</li>
+    <li><b>Imprimir:</b> imprima o ano todo ou só os meses que quiser, ou salve em PDF.</li>
+  </ol>
+  <h3>Feriados</h3>
+  <p>O calendário pode mostrar os feriados nacionais do Brasil e de Portugal e sugerir os feriados do seu estado e da sua cidade. Você escolhe quais entram na folha.</p>
+  <h3>Perguntas frequentes</h3>
+  <dl>
+    <dt>Precisa criar conta?</dt><dd>Não. Os lembretes ficam salvos no seu navegador. Se quiser, salve online para não perder.</dd>
+    <dt>Como imprimir sem cortar a folha?</dt><dd>Na janela de impressão, escolha papel A4, orientação paisagem, margens “nenhuma” e escala 100%.</dd>
+    <dt>Dá para imprimir só um mês?</dt><dd>Sim. Em Imprimir, escolha os meses que quer.</dd>
+  </dl>
+</section>
+<template id="sobreEn">
+  <h2 id="sobreH">2027 calendar to print at home</h2>
+  <p>mono calendar makes a yearly calendar to print on a black and white printer: one A4 landscape sheet per month, with no backgrounds or colors, so it uses little ink. It’s free and runs right in your browser, nothing to install.</p>
+  <h3>How it works</h3>
+  <ol>
+    <li><b>Style:</b> pick the month font, the grid (full or lines only), the title size, whether weeks start on Sunday or Monday, and whether the sheet has room for notes.</li>
+    <li><b>Reminders:</b> write them in plain words, like “Market every Tuesday” or a birthday with its date, and each one lands on the right day.</li>
+    <li><b>Print:</b> print the whole year or just the months you want, or save it as a PDF.</li>
+  </ol>
+  <h3>Holidays</h3>
+  <p>The calendar can show national holidays for Brazil and Portugal and suggest the ones for your state and city. You choose which go on the sheet.</p>
+  <h3>FAQ</h3>
+  <dl>
+    <dt>Do I need an account?</dt><dd>No. Your reminders are saved in your browser. If you like, save them online so you don’t lose them.</dd>
+    <dt>How do I print without cropping the sheet?</dt><dd>In the print dialog, choose A4 paper, landscape orientation, margins “none” and 100% scale.</dd>
+    <dt>Can I print just one month?</dt><dd>Yes. Under Print, choose the months you want.</dd>
+  </dl>
+</template>
+<!-- /sobre -->
 <div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="toastBtn" hidden data-en="Undo">Desfazer</button></div>
 <dialog id="pixDlg" aria-labelledby="pixT">
   <button class="x" id="pixX" aria-label="Fechar">×</button>
@@ -694,7 +744,7 @@ const dim=(y,m)=>new Date(y,m+1,0).getDate();
 const uid=()=>Math.random().toString(36).slice(2,10);
 const pad=n=>String(n).padStart(2,'0');
 const ddmm=(m,d)=>MD?`${pad(m+1)}/${pad(d)}`:`${pad(d)}/${pad(m+1)}`;
-if(EN){document.documentElement.lang='en';document.title='printable calendar maker — mono calendar — mica';$$('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);
+if(EN){document.documentElement.lang='en';document.title='2027 printable calendar maker — mono calendar — mica';{const s=$('#sobre'),e=$('#sobreEn');if(s&&e){s.innerHTML=e.innerHTML;s.lang='en'}}$$('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);
  [['al','aria-label'],['ti','title']].forEach(([k,a])=>$$(`[data-en-${k}]`).forEach(e=>e.setAttribute(a,e.getAttribute('data-en-'+k))));
  const md=$('meta[name=description]');if(md)md.content='Yearly calendar to print in black and white: one A4 landscape sheet per month, with holidays and reminders.'}
 
