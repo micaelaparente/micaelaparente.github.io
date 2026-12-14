@@ -614,7 +614,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 
     <div class="pane" id="p-imp">
       <h3 style="margin-top:2px" data-en="Which months">Quais meses</h3>
-      <div class="seg" id="prWhich"><button data-v="cur" id="prCur">Janeiro</button><button data-v="all" data-en="Whole year">Ano todo</button><button data-v="pick" data-en="Pick">Escolher</button></div>
+      <div class="seg" id="prWhich"><button data-v="pick" data-en="Pick">Escolher</button><button data-v="all" data-en="Whole year">Ano todo</button></div>
       <div class="mpick" id="prPick" hidden></div>
       <button class="btn pri wide" id="prGo" data-en="Print or save PDF">Imprimir ou salvar PDF</button>
       <p class="note prDesk" style="margin-top:12px" data-en="In the window that opens, choose your printer or &quot;Save as PDF&quot;. A4 landscape, margins &quot;none&quot;, scale 100%.">Na janela que abrir, escolha a impressora ou "Salvar como PDF". A4 paisagem, margens "nenhuma", escala 100%.</p>
@@ -933,7 +933,7 @@ const ro=new ResizeObserver(()=>{scale();goto(cur,'auto')});ro.observe($('#fit')
 function rove(){$$('.slot .c[data-d]').forEach(c=>{c.tabIndex=-1;if(!c.hasAttribute('role')){const [y,m,d]=c.dataset.d.split('-').map(Number);c.setAttribute('role','button');c.setAttribute('aria-label',tx(`${d} de ${mesL(m-1)}`,`${MES[m-1]} ${d}`))}});
  const sl=$(`.slot[data-m="${cur}"]`);if(!sl)return;const t=sl.querySelector('.c.sel')||sl.querySelector('.c[data-d]');if(t)t.tabIndex=0}
 function markSel(){$$('.slot .c.sel').forEach(c=>c.classList.remove('sel'));if(dayD&&dayD.d){const c=strip.querySelector(`.c[data-d="${dayD.y}-${pad(dayD.m+1)}-${pad(dayD.d)}"]`);if(c)c.classList.add('sel')}rove()}
-function setCur(m,scroll){cur=m;$('#mLblM').textContent=mesL(m);$('#mLblY').textContent=S.year;renderMonthList();if(typeof dayD!=='undefined')markSel();$$('#months button').forEach((b,i)=>b.setAttribute('aria-current',i===m));$('#prCur').textContent=MES[m];$('#mPrev').disabled=m===0;$('#mNext').disabled=m===11;if(scroll)goto(m,'smooth')}
+function setCur(m,scroll){cur=m;$('#mLblM').textContent=mesL(m);$('#mLblY').textContent=S.year;renderMonthList();if(typeof dayD!=='undefined')markSel();$$('#months button').forEach((b,i)=>b.setAttribute('aria-current',i===m));prFollow(m);$('#mPrev').disabled=m===0;$('#mNext').disabled=m===11;if(scroll)goto(m,'smooth')}
 function goto(m,b){strip.scrollTo({left:m*strip.clientWidth,behavior:b})}
 let st;strip.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{if(!strip.clientWidth)return;/* folha escondida (teclado, tela baixa): sem largura não há mês */const m=Math.round(strip.scrollLeft/strip.clientWidth);if(m!==cur)setCur(m,false)},60)});
 // o calendário é só de ANO: as setas param em janeiro e em dezembro
@@ -1621,15 +1621,17 @@ $('#toastBtn').onclick=()=>{{const x=$('#toastBtn').textContent;trk('aviso_'+(x=
 
 function renderAll(){renderVis();renderLoc();renderItems();renderSugs();render()}
 /* ---------- imprimir ou salvar PDF: uma ação só, a escolha fica no diálogo do navegador ---------- */
-let prMode='all';const prSel=new Set();
+// Escolher começa só com o mês que está na tela e acompanha a navegação até a pessoa mexer na seleção
+var prMode='pick',prSel=new Set(),prTouched=false;
+function prFollow(m){if(!prSel||prTouched)return;prSel.clear();prSel.add(m);if($('#prPick').innerHTML)renderPrint()}
 function renderPrint(){$$('#prWhich button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===prMode));const pk=$('#prPick');pk.hidden=prMode!=='pick';
  pk.innerHTML=MES.map((n,m)=>`<button data-m="${m}" aria-pressed="${prSel.has(m)}">${n.slice(0,3)}</button>`).join('');$('#prGo').disabled=prMode==='pick'&&!prSel.size}
-$('#prWhich').onclick=e=>{const b=e.target.closest('button');if(!b)return;prMode=b.dataset.v;trk('imprimir_modo_'+({cur:'mes_atual',all:'ano_todo',pick:'escolhidos'})[prMode]);if(prMode==='pick'&&!prSel.size)prSel.add(cur);renderPrint()};
-$('#prPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;if(prSel.has(m))prSel.delete(m);else prSel.add(m);renderPrint()};
+$('#prWhich').onclick=e=>{const b=e.target.closest('button');if(!b)return;prMode=b.dataset.v;trk('imprimir_modo_'+({all:'ano_todo',pick:'escolhidos'})[prMode]);if(prMode==='pick'&&!prSel.size){prSel.add(cur);prTouched=false}renderPrint()};
+$('#prPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;prTouched=true;if(prSel.has(m))prSel.delete(m);else prSel.add(m);renderPrint()};
 async function printMonths(ms){await document.fonts.ready;$('#printRoot').innerHTML=ms.map(m=>sheetHTML(S.year,m)).join('');setTimeout(()=>{window.print()},60)}
 window.addEventListener('beforeprint',()=>{if(!$('#printRoot').innerHTML)trk('imprimir_atalho_navegador')});
 window.addEventListener('afterprint',()=>{$('#printRoot').innerHTML=''});
-$('#prGo').onclick=()=>{const ms=prMode==='all'?[...Array(12).keys()]:prMode==='cur'?[cur]:[...prSel].sort((x,y)=>x-y);if(!ms.length)return;trk('imprimir');trk('imprimir_'+(prMode==='cur'?'mes_atual':prMode==='all'?'ano_todo':'escolhidos'));ctag('imprimiu','sim');ctag('imprimiu_meses',ms.length);try{window.clarity&&clarity('upgrade','imprimir')}catch(e){}printMonths(ms)};
+$('#prGo').onclick=()=>{const ms=prMode==='all'?[...Array(12).keys()]:[...prSel].sort((x,y)=>x-y);if(!ms.length)return;trk('imprimir');trk('imprimir_'+(prMode==='all'?'ano_todo':ms.length===1&&ms[0]===cur?'mes_atual':'escolhidos'));ctag('imprimiu','sim');ctag('imprimiu_meses',ms.length);try{window.clarity&&clarity('upgrade','imprimir')}catch(e){}printMonths(ms)};
 
 /* ---------- pix opcional, só pelo link depois de imprimir (aba Imprimir) ----------
    Gera no navegador um BR Code estático (o mesmo texto do "Pix copia e cola") e o QR dele.
@@ -1658,7 +1660,7 @@ $('#pixVal').onclick=e=>{const b=e.target.closest('button');if(!b)return;pixV=+b
 $('#pixCopy').onclick=async()=>{const c=pixCode(pixV);try{await navigator.clipboard.writeText(c)}catch(e){const t=document.createElement('textarea');t.value=c;$('#pixDlg').appendChild(t);t.select();document.execCommand('copy');t.remove()}
  $('#pixCopy').textContent='Código copiado ✓';trk('pix_copiou')};
 $('#pixGo').onclick=$('#pixX').onclick=()=>{trk('pix_fechou');$('#pixDlg').close()};
-renderPrint();
+prFollow(cur);renderPrint();
 
 {let x=null;try{x=sessionStorage.getItem('saiu');sessionStorage.removeItem('saiu')}catch(_){}if(x)setTimeout(()=>toast(tx(`Você saiu de ${x}. Este é um calendário novo.`,`You signed out of ${x}. This is a new calendar.`)),300)}
 buildStrip();setView('mine');ctag('visita',S.updatedAt?'volta':'primeira');tagState();renderAll();scale();requestAnimationFrame(()=>goto(cur,'auto'));
