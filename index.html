@@ -247,10 +247,10 @@
   .projects { display: flex; flex-wrap: wrap; gap: 14px 40px; }
 
   /* top nav: work / lab */
-  .topnav { display: flex; justify-content: flex-end; gap: 28px; padding-bottom: 20px; }
-  .topnav a { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: color .15s; }
-  .topnav a:hover, .topnav a.on { color: var(--ink); }
-  .topnav a.lab-link { color: var(--red); }
+  .topnav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 20px; }
+  .topnav .home { font: 400 24px/1 var(--pixel); display: inline-flex; align-items: center; transition: color .15s; }
+  .topnav .home .dot { width: .42em; height: .42em; margin-left: .08em; }
+  .topnav .home:hover { color: var(--red); }
 
   /* zone headers */
   .zone { padding: 56px 0 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -287,10 +287,8 @@
 <body>
 
 <nav class="topnav" aria-label="site">
-  <a class="on" href="#work">work</a>
-  <a href="#writing">writing</a>
-  <a href="#contact">contact</a>
-  <a class="lab-link" href="lab/">lab →</a>
+  <a class="home" href="./">mica<span class="dot"></span></a>
+  <a class="redlink" href="lab/">lab <span>→</span></a>
 </nav>
 
 <div class="hero" id="work">
