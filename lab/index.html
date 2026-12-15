@@ -216,36 +216,30 @@
   .wordmark .dot { width: .32em; height: .32em; margin: 0 .1em; }
   .fine { margin-top: 48px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-  /* lab page: inverted palette */
-  :root { --paper: #eef0fa; --muted: #5d6178; --rule: #cdd2ec; }
-  .card .go, .more .redlink { color: var(--blue); }
-  .card:hover h2 { color: var(--blue); }
-  .top .wm { color: var(--blue); }
-  .top nav a:hover { color: var(--blue); }
-  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 8px; }
-  .top .wm { font: 400 22px/1 var(--pixel); }
-  .top .wm .dot { width: .4em; height: .4em; margin-left: .08em; }
-  .top nav { display: flex; gap: 24px; }
-  .top nav a { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: color .15s; }
-  .top nav a:hover { color: var(--ink); }
-  .hero h1 { max-width: none; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 1px solid var(--rule); padding-top: 36px; }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; gap: 44px; } }
+  /* lab page: same look as /photography */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .home { font: 400 24px/1 var(--pixel); display: inline-flex; align-items: center; transition: color .15s; }
+  .home .dot { width: .42em; height: .42em; margin-left: .08em; }
+  .home:hover { color: var(--red); }
+  .intro { padding: clamp(40px, 7vh, 72px) 0 32px; }
+  .intro h1 { font: 400 clamp(40px, 7.4vw, 84px)/1.04 var(--pixel); letter-spacing: -.02em; }
+  .intro p { margin-top: 14px; color: var(--muted); font-size: 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; gap: 40px; } }
   .card { display: flex; flex-direction: column; }
-  .thumb { aspect-ratio: 4 / 5; background: #dfe3f5; margin-bottom: 18px; overflow: hidden; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .card .k { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .card h2 { font: 400 28px/1.1 var(--pixel); margin-top: 10px; transition: color .15s; }
+  .thumb { aspect-ratio: 4 / 5; background: #e8e8e2; margin-bottom: 16px; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .card:hover .thumb img { transform: scale(1.03); }
+  .card:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .card h2 { font: 400 24px/1.1 var(--pixel); transition: color .15s; }
   .card:hover h2 { color: var(--red); }
-  .card p { margin-top: 8px; font-size: 14px; color: var(--muted); flex: 1; }
-  .card .go { margin-top: 14px; font: 400 16px/1.4 var(--sans); color: var(--blue); }
-  .cal { display: grid; grid-template-columns: repeat(7, 1fr); align-content: center; gap: 5px; padding: 0 14%; background: #fff; box-shadow: inset 0 0 0 1px var(--rule); }
-  .cal i { aspect-ratio: 1; border: 1px solid #161616; }
-  .cal i.x { background: #161616; } .cal i.o { border-color: transparent; }
-  .more { margin-top: 56px; border-top: 1px solid var(--rule); padding-top: 28px; display: flex; flex-wrap: wrap; gap: 12px 32px; }
-  .aside { margin-top: 64px; font-size: 13px; color: var(--muted); }
-  .aside a { border-bottom: 1px solid var(--rule); transition: color .15s, border-color .15s; }
-  .aside a:hover { color: var(--ink); border-color: var(--ink); }
+  .card p { margin-top: 6px; font-size: 14px; color: var(--muted); }
+  .card .go { margin-top: 12px; font: 400 16px/1.4 var(--sans); color: var(--red); }
+
+  footer { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  footer nav { display: flex; gap: 12px 32px; flex-wrap: wrap; }
+  @media (prefers-reduced-motion: reduce) { .thumb img { transition: none; } }
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -258,17 +252,12 @@
 <body>
 
 <div class="top">
-  <a class="wm" href="./">lab<span class="dot"></span></a>
-  <nav aria-label="lab">
-    <a href="../photography/">photos</a>
-    <a href="../diversidade-do-rio/">posters</a>
-    <a href="../mono-printable-calendar/">calendar</a>
-  </nav>
+  <a class="home" href="../">mica<span class="dot"></span></a>
 </div>
 
-<div class="hero">
-  <h1>mica's <span class="blue">lab</span><span class="dot"></span></h1>
-  <h2>photography · art posters · small tools</h2>
+<div class="intro">
+  <h1>lab</h1>
+  <p>Photography, art posters and small tools</p>
 </div>
 
 <div class="grid">
@@ -292,17 +281,13 @@
   </a>
 </div>
 
-<div class="more">
-  <a class="redlink" href="https://www.instagram.com/mica.artlab/">instagram @mica.artlab <span>→</span></a>
-  <a class="redlink" href="https://unsplash.com/@mparente">unsplash <span>→</span></a>
-</div>
-
-<p class="aside">by day, mica is a product manager · <a href="../">micaelaparente.com</a></p>
-
-<div class="fine label">
-  <span>© 2026 Micaela Parente</span>
-  <span>made in rio</span>
-</div>
+<footer>
+  <nav>
+    <a class="redlink" href="https://www.instagram.com/mica.artlab/">instagram <span>→</span></a>
+    <a class="redlink" href="https://unsplash.com/@mparente">unsplash <span>→</span></a>
+  </nav>
+  <a class="redlink" href="../">back to home <span>→</span></a>
+</footer>
 
 </body>
 </html>
