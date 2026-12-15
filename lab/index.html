@@ -216,34 +216,36 @@
   .wordmark .dot { width: .32em; height: .32em; margin: 0 .1em; }
   .fine { margin-top: 48px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-  /* lab page */
-  :root { --paper: #ececea; --muted: #5f5f5a; --rule: #d6d6d2; }
-  body { padding-top: clamp(40px, 8vw, 88px); }
-  :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
-
-  .intro h1 { font: 400 clamp(44px, 8vw, 96px)/1 var(--pixel); letter-spacing: -.02em; }
-  .intro h1 .blue { color: var(--blue); }
-  .intro h1 .dot { width: .4em; height: .4em; margin-left: .08em; vertical-align: .05em; }
-  .intro p { margin-top: 16px; color: var(--muted); font-size: 15px; }
-
-  .grid { margin-top: clamp(48px, 8vw, 96px); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
-  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; gap: 56px; } }
-  .card { display: block; }
-  .thumb { aspect-ratio: 4 / 5; display: flex; align-items: flex-end; justify-content: center; }
-  .thumb img { width: auto; height: auto; max-width: 100%; max-height: 100%; display: block; transition: transform .4s ease; }
-  .card:hover .thumb img { transform: translateY(-4px); }
-  @media (max-width: 640px) { .thumb { aspect-ratio: auto; } .thumb img { width: 100%; max-height: none; } }
-  .card h2 { margin-top: 12px; font: 400 22px/1.2 var(--pixel); display: flex; gap: 10px; align-items: baseline; transition: color .15s; }
-  .card h2 span { color: var(--blue); font: 400 18px/1 var(--sans); transition: transform .2s; }
+  /* lab page: inverted palette */
+  :root { --paper: #eef0fa; --muted: #5d6178; --rule: #cdd2ec; }
+  .card .go, .more .redlink { color: var(--blue); }
   .card:hover h2 { color: var(--blue); }
-  .card:hover h2 span { transform: translateX(3px); }
-  .card p { margin-top: 4px; font-size: 13px; color: var(--muted); }
-
-  .foot { margin-top: clamp(72px, 10vw, 128px); padding-top: 20px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
-  .foot nav { display: flex; gap: 8px 24px; flex-wrap: wrap; }
-  .foot a { color: var(--ink); padding: 6px 0; transition: color .15s; }
-  .foot a:hover { color: var(--blue); }
-  .foot .copy { padding: 6px 0; }
+  .top .wm { color: var(--blue); }
+  .top nav a:hover { color: var(--blue); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 8px; }
+  .top .wm { font: 400 22px/1 var(--pixel); }
+  .top .wm .dot { width: .4em; height: .4em; margin-left: .08em; }
+  .top nav { display: flex; gap: 24px; }
+  .top nav a { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: color .15s; }
+  .top nav a:hover { color: var(--ink); }
+  .hero h1 { max-width: none; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 1px solid var(--rule); padding-top: 36px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; gap: 44px; } }
+  .card { display: flex; flex-direction: column; }
+  .thumb { aspect-ratio: 4 / 5; background: #dfe3f5; margin-bottom: 18px; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .k { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .card h2 { font: 400 28px/1.1 var(--pixel); margin-top: 10px; transition: color .15s; }
+  .card:hover h2 { color: var(--red); }
+  .card p { margin-top: 8px; font-size: 14px; color: var(--muted); flex: 1; }
+  .card .go { margin-top: 14px; font: 400 16px/1.4 var(--sans); color: var(--blue); }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); align-content: center; gap: 5px; padding: 0 14%; background: #fff; box-shadow: inset 0 0 0 1px var(--rule); }
+  .cal i { aspect-ratio: 1; border: 1px solid #161616; }
+  .cal i.x { background: #161616; } .cal i.o { border-color: transparent; }
+  .more { margin-top: 56px; border-top: 1px solid var(--rule); padding-top: 28px; display: flex; flex-wrap: wrap; gap: 12px 32px; }
+  .aside { margin-top: 64px; font-size: 13px; color: var(--muted); }
+  .aside a { border-bottom: 1px solid var(--rule); transition: color .15s, border-color .15s; }
+  .aside a:hover { color: var(--ink); border-color: var(--ink); }
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -255,37 +257,52 @@
 </head>
 <body>
 
-<div class="intro">
-  <h1>mica's <span class="blue">lab</span><span class="dot"></span></h1>
-  <p>photography, art posters and small tools</p>
+<div class="top">
+  <a class="wm" href="./">lab<span class="dot"></span></a>
+  <nav aria-label="lab">
+    <a href="../photography/">photos</a>
+    <a href="../diversidade-do-rio/">posters</a>
+    <a href="../mono-printable-calendar/">calendar</a>
+  </nav>
 </div>
 
-<main class="grid">
+<div class="hero">
+  <h1>mica's <span class="blue">lab</span><span class="dot"></span></h1>
+  <h2>photography · art posters · small tools</h2>
+</div>
+
+<div class="grid">
   <a class="card" href="../photography/">
-    <div class="thumb"><img src="img/photography.jpg" alt="Two people swimming in a turquoise cove between rocky cliffs" width="984" height="707"></div>
-    <h2>photography <span aria-hidden="true">→</span></h2>
-    <p>80M views on Unsplash</p>
+    <div class="thumb"><img src="img/photography.jpg" alt="Two people swimming in a turquoise cove between rocky cliffs"></div>
+    <h2>photography</h2>
+    <p>80 million views on Unsplash.</p>
+    <span class="go">see all photos →</span>
   </a>
   <a class="card" href="../diversidade-do-rio/">
-    <div class="thumb"><img src="img/art-posters.jpg" alt="Poster: Rio de Janeiro carnival champions and runners-up" width="1048" height="1339"></div>
-    <h2>art posters <span aria-hidden="true">→</span></h2>
-    <p>Rio in open data · prints via DM</p>
+    <div class="thumb"><img src="img/art-posters.jpg" alt="Poster: Rio de Janeiro carnival champions and runners-up"></div>
+    <h2>art posters</h2>
+    <p>Rio de Janeiro in open data. Prints via DM.</p>
+    <span class="go">see all posters →</span>
   </a>
   <a class="card" href="../mono-printable-calendar/">
-    <div class="thumb"><img src="img/mono-calendar.jpg" alt="Printable mono calendar page for April 2027" width="1064" height="792" loading="lazy"></div>
-    <h2>mono calendar <span aria-hidden="true">→</span></h2>
-    <p>free printable calendar</p>
+    <div class="thumb"><img src="img/mono-calendar.jpg" alt="Printable mono calendar page for April 2027" loading="lazy"></div>
+    <h2>mono calendar</h2>
+    <p>Free printable calendar.</p>
+    <span class="go">open calendar →</span>
   </a>
-</main>
+</div>
 
-<footer class="foot">
-  <nav aria-label="elsewhere">
-    <a href="https://www.instagram.com/mica.artlab/">instagram</a>
-    <a href="https://unsplash.com/@mparente">unsplash</a>
-    <a href="../">micaelaparente.com</a>
-  </nav>
-  <span class="copy">© 2026 Micaela Parente</span>
-</footer>
+<div class="more">
+  <a class="redlink" href="https://www.instagram.com/mica.artlab/">instagram @mica.artlab <span>→</span></a>
+  <a class="redlink" href="https://unsplash.com/@mparente">unsplash <span>→</span></a>
+</div>
+
+<p class="aside">by day, mica is a product manager · <a href="../">micaelaparente.com</a></p>
+
+<div class="fine label">
+  <span>© 2026 Micaela Parente</span>
+  <span>made in rio</span>
+</div>
 
 </body>
 </html>
