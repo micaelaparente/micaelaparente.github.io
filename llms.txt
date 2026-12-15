@@ -18,7 +18,9 @@
 - [Product Management for AI Products: Challenges and What I've Learned](https://medium.com/latinxinai/product-management-for-ai-products-challenges-and-what-have-i-learned-c0e646474561) (LatinX in AI, 2023)
 - [RE-SWOT: From User Feedback to Requirements via Competitor Analysis](https://link.springer.com/chapter/10.1007/978-3-030-15538-4_4) (REFSQ, Springer, 2019)
 
-## Data art and personal projects
+## Lab (side projects)
+
+- [lab](https://micaelaparente.com/lab/): hub for side projects: photography, art posters (data art about Rio) and small tools; prints for sale via Instagram [@mica.artlab](https://www.instagram.com/mica.artlab/)
 
 - [data art: diversidade do rio](https://micaelaparente.com/diversidade-do-rio/): interactive posters about Rio de Janeiro from open data: flowering trees and migratory birds through the year (iNaturalist) and carnival samba school champions since 1932 (in Portuguese)
 - [nomes fantasia](https://micaelaparente.com/nomes-fantasia/): map of Rio de Janeiro made from the trade names of ~52k street businesses, grouped by naming style (in Portuguese)

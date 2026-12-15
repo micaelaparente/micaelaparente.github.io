@@ -246,6 +246,20 @@
 
   .projects { display: flex; flex-wrap: wrap; gap: 14px 40px; }
 
+  /* top nav: work / lab */
+  .topnav { display: flex; justify-content: flex-end; gap: 28px; padding-bottom: 20px; }
+  .topnav a { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: color .15s; }
+  .topnav a:hover, .topnav a.on { color: var(--ink); }
+  .topnav a.lab-link { color: var(--red); }
+
+  /* zone headers */
+  .zone { padding: 56px 0 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .zone h2 { font: 400 clamp(28px, 4vw, 40px)/1 var(--pixel); letter-spacing: -.01em; }
+  .zone p { color: var(--muted); font-size: 14px; max-width: 46ch; }
+
+  .lab-mini li > span:first-child { color: var(--ink); }
+  .lab-mini li > span:last-child { font-size: 13px; }
+
   /* footer */
   footer {
     padding-top: 36px;
@@ -272,11 +286,18 @@
 </head>
 <body>
 
-<div class="hero">
+<nav class="topnav" aria-label="site">
+  <a class="on" href="#work">work</a>
+  <a href="#writing">writing</a>
+  <a href="#contact">contact</a>
+  <a class="lab-link" href="lab/">lab →</a>
+</nav>
+
+<div class="hero" id="work">
   <h1>hi, i'm <span class="blue">mica</span><span class="dot"></span></h1>
   <h2>senior product manager · 10+ years experience</h2>
   <p class="lead">I turn complex product problems into clear direction and measurable outcomes, across fintech, search and AI-native products in Brazil, Portugal and the Netherlands.</p>
-  <p class="lead">Today I do fractional product work through <span class="brand">dot<span class="dot"></span>product</span>, and use my free time for <a href="#projects">personal projects</a> at the intersection of art, data and design.</p>
+  <p class="lead">Today I do fractional product work through <span class="brand">dot<span class="dot"></span>product</span>.</p>
   <div class="hero-meta">
     <span class="label status"><span class="dot"></span>rio de janeiro · open to fractional and select full-time roles</span>
     <a class="redlink" href="https://www.linkedin.com/in/micaelaparente">linkedin <span>→</span></a>
@@ -310,17 +331,7 @@
 </section>
 
 <section>
-  <div class="label">03 · Selected experience</div>
-  <ul class="list cos">
-    <li><a class="co" href="https://www.jusbrasil.com.br" target="_blank" rel="noopener"><span class="logo px"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="2" width="2" height="1" fill="#6fae45"/><rect x="6" y="3" width="4" height="1" fill="#6fae45"/><rect x="5" y="4" width="1" height="1" fill="#f7c62a"/><rect x="6" y="4" width="4" height="1" fill="#6fae45"/><rect x="10" y="4" width="1" height="1" fill="#3b80c4"/><rect x="5" y="5" width="2" height="1" fill="#f7c62a"/><rect x="7" y="5" width="2" height="1" fill="#6fae45"/><rect x="9" y="5" width="2" height="1" fill="#3b80c4"/><rect x="4" y="6" width="3" height="1" fill="#f7c62a"/><rect x="7" y="6" width="2" height="1" fill="#6fae45"/><rect x="9" y="6" width="3" height="1" fill="#3b80c4"/><rect x="4" y="7" width="4" height="1" fill="#f7c62a"/><rect x="8" y="7" width="4" height="1" fill="#3b80c4"/><rect x="3" y="8" width="5" height="1" fill="#f7c62a"/><rect x="8" y="8" width="5" height="1" fill="#3b80c4"/><rect x="3" y="9" width="4" height="1" fill="#f7c62a"/><rect x="9" y="9" width="4" height="1" fill="#3b80c4"/><rect x="2" y="10" width="5" height="1" fill="#f7c62a"/><rect x="9" y="10" width="5" height="1" fill="#3b80c4"/><rect x="2" y="11" width="4" height="1" fill="#f7c62a"/><rect x="10" y="11" width="4" height="1" fill="#3b80c4"/><rect x="2" y="12" width="4" height="1" fill="#f7c62a"/><rect x="10" y="12" width="5" height="1" fill="#3b80c4"/><rect x="2" y="13" width="3" height="1" fill="#f7c62a"/><rect x="11" y="13" width="3" height="1" fill="#3b80c4"/><rect x="3" y="14" width="1" height="1" fill="#f7c62a"/><rect x="12" y="14" width="1" height="1" fill="#3b80c4"/></svg></span><span class="co-txt"><b>Jusbrasil</b><i>Senior PM, Search, Evals &amp; AI</i></span></a><span>Brazil</span></li>
-    <li><a class="co" href="https://www.olxgroup.com" target="_blank" rel="noopener"><span class="logo px"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="0" width="6" height="1" fill="#3c3c3e"/><rect x="3" y="1" width="10" height="1" fill="#3c3c3e"/><rect x="2" y="2" width="12" height="1" fill="#3c3c3e"/><rect x="1" y="3" width="4" height="1" fill="#3c3c3e"/><rect x="5" y="3" width="3" height="1" fill="#f8f8f4"/><rect x="8" y="3" width="7" height="1" fill="#3c3c3e"/><rect x="1" y="4" width="3" height="1" fill="#3c3c3e"/><rect x="4" y="4" width="4" height="1" fill="#f8f8f4"/><rect x="8" y="4" width="7" height="1" fill="#3c3c3e"/><rect x="0" y="5" width="3" height="1" fill="#3c3c3e"/><rect x="3" y="5" width="5" height="1" fill="#f8f8f4"/><rect x="8" y="5" width="8" height="1" fill="#3c3c3e"/><rect x="0" y="6" width="3" height="1" fill="#3c3c3e"/><rect x="3" y="6" width="5" height="1" fill="#f8f8f4"/><rect x="8" y="6" width="8" height="1" fill="#3c3c3e"/><rect x="0" y="7" width="3" height="1" fill="#3c3c3e"/><rect x="3" y="7" width="5" height="1" fill="#f8f8f4"/><rect x="8" y="7" width="8" height="1" fill="#3c3c3e"/><rect x="0" y="8" width="3" height="1" fill="#3c3c3e"/><rect x="3" y="8" width="2" height="1" fill="#f8f8f4"/><rect x="5" y="8" width="3" height="1" fill="#3c3c3e"/><rect x="8" y="8" width="5" height="1" fill="#f8f8f4"/><rect x="13" y="8" width="3" height="1" fill="#3c3c3e"/><rect x="0" y="9" width="3" height="1" fill="#3c3c3e"/><rect x="3" y="9" width="3" height="1" fill="#f8f8f4"/><rect x="6" y="9" width="2" height="1" fill="#3c3c3e"/><rect x="8" y="9" width="5" height="1" fill="#f8f8f4"/><rect x="13" y="9" width="3" height="1" fill="#3c3c3e"/><rect x="0" y="10" width="3" height="1" fill="#3c3c3e"/><rect x="3" y="10" width="4" height="1" fill="#f8f8f4"/><rect x="7" y="10" width="1" height="1" fill="#3c3c3e"/><rect x="8" y="10" width="5" height="1" fill="#f8f8f4"/><rect x="13" y="10" width="3" height="1" fill="#3c3c3e"/><rect x="1" y="11" width="3" height="1" fill="#3c3c3e"/><rect x="4" y="11" width="8" height="1" fill="#f8f8f4"/><rect x="12" y="11" width="3" height="1" fill="#3c3c3e"/><rect x="1" y="12" width="4" height="1" fill="#3c3c3e"/><rect x="5" y="12" width="6" height="1" fill="#f8f8f4"/><rect x="11" y="12" width="4" height="1" fill="#3c3c3e"/><rect x="2" y="13" width="12" height="1" fill="#3c3c3e"/><rect x="3" y="14" width="10" height="1" fill="#3c3c3e"/><rect x="5" y="15" width="6" height="1" fill="#3c3c3e"/></svg></span><span class="co-txt"><b>OLX Group</b><i>PM, Search &amp; Discovery</i></span></a><span>Portugal</span></li>
-    <li><a class="co" href="https://www.secfi.com" target="_blank" rel="noopener"><span class="logo px"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#4c62e4"/><rect x="5" y="5" width="6" height="1" fill="#ffffff"/><rect x="3" y="6" width="6" height="1" fill="#ffffff"/><rect x="10" y="6" width="3" height="1" fill="#ffffff"/><rect x="3" y="7" width="5" height="1" fill="#ffffff"/><rect x="9" y="7" width="4" height="1" fill="#ffffff"/><rect x="3" y="8" width="4" height="1" fill="#ffffff"/><rect x="9" y="8" width="4" height="1" fill="#ffffff"/><rect x="3" y="9" width="3" height="1" fill="#ffffff"/><rect x="11" y="9" width="2" height="1" fill="#ffffff"/><rect x="4" y="10" width="1" height="1" fill="#ffffff"/></svg></span><span class="co-txt"><b>Secfi</b><i>PM, Financing Experience</i></span></a><span>Netherlands</span></li>
-    <li><a class="co" href="https://www.hugeinc.com" target="_blank" rel="noopener"><span class="logo px"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#ec008c"/><rect x="4" y="4" width="2" height="1" fill="#ffffff"/><rect x="10" y="4" width="2" height="1" fill="#ffffff"/><rect x="4" y="5" width="2" height="1" fill="#ffffff"/><rect x="10" y="5" width="2" height="1" fill="#ffffff"/><rect x="4" y="6" width="2" height="1" fill="#ffffff"/><rect x="10" y="6" width="2" height="1" fill="#ffffff"/><rect x="4" y="7" width="8" height="1" fill="#ffffff"/><rect x="4" y="8" width="8" height="1" fill="#ffffff"/><rect x="4" y="9" width="2" height="1" fill="#ffffff"/><rect x="10" y="9" width="2" height="1" fill="#ffffff"/><rect x="4" y="10" width="2" height="1" fill="#ffffff"/><rect x="10" y="10" width="2" height="1" fill="#ffffff"/><rect x="4" y="11" width="2" height="1" fill="#ffffff"/><rect x="10" y="11" width="2" height="1" fill="#ffffff"/></svg></span><span class="co-txt"><b>Huge Inc</b><i>Jr. Product Strategist</i></span></a><span>Brazil</span></li>
-  </ul>
-</section>
-
-<section>
-  <div class="label">04 · Open to</div>
+  <div class="label">03 · Open to</div>
   <div>
     <ul class="list roles">
       <li><span>Fractional Product Lead</span><span>fractional · remote</span></li>
@@ -330,7 +341,17 @@
   </div>
 </section>
 
-<section class="writing">
+<section>
+  <div class="label">04 · Selected experience</div>
+  <ul class="list cos">
+    <li><a class="co" href="https://www.jusbrasil.com.br" target="_blank" rel="noopener"><span class="logo px"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="2" width="2" height="1" fill="#6fae45"/><rect x="6" y="3" width="4" height="1" fill="#6fae45"/><rect x="5" y="4" width="1" height="1" fill="#f7c62a"/><rect x="6" y="4" width="4" height="1" fill="#6fae45"/><rect x="10" y="4" width="1" height="1" fill="#3b80c4"/><rect x="5" y="5" width="2" height="1" fill="#f7c62a"/><rect x="7" y="5" width="2" height="1" fill="#6fae45"/><rect x="9" y="5" width="2" height="1" fill="#3b80c4"/><rect x="4" y="6" width="3" height="1" fill="#f7c62a"/><rect x="7" y="6" width="2" height="1" fill="#6fae45"/><rect x="9" y="6" width="3" height="1" fill="#3b80c4"/><rect x="4" y="7" width="4" height="1" fill="#f7c62a"/><rect x="8" y="7" width="4" height="1" fill="#3b80c4"/><rect x="3" y="8" width="5" height="1" fill="#f7c62a"/><rect x="8" y="8" width="5" height="1" fill="#3b80c4"/><rect x="3" y="9" width="4" height="1" fill="#f7c62a"/><rect x="9" y="9" width="4" height="1" fill="#3b80c4"/><rect x="2" y="10" width="5" height="1" fill="#f7c62a"/><rect x="9" y="10" width="5" height="1" fill="#3b80c4"/><rect x="2" y="11" width="4" height="1" fill="#f7c62a"/><rect x="10" y="11" width="4" height="1" fill="#3b80c4"/><rect x="2" y="12" width="4" height="1" fill="#f7c62a"/><rect x="10" y="12" width="5" height="1" fill="#3b80c4"/><rect x="2" y="13" width="3" height="1" fill="#f7c62a"/><rect x="11" y="13" width="3" height="1" fill="#3b80c4"/><rect x="3" y="14" width="1" height="1" fill="#f7c62a"/><rect x="12" y="14" width="1" height="1" fill="#3b80c4"/></svg></span><span class="co-txt"><b>Jusbrasil</b><i>Senior PM, Search, Evals &amp; AI</i></span></a><span>Brazil</span></li>
+    <li><a class="co" href="https://www.olxgroup.com" target="_blank" rel="noopener"><span class="logo px"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="0" width="6" height="1" fill="#3c3c3e"/><rect x="3" y="1" width="10" height="1" fill="#3c3c3e"/><rect x="2" y="2" width="12" height="1" fill="#3c3c3e"/><rect x="1" y="3" width="4" height="1" fill="#3c3c3e"/><rect x="5" y="3" width="3" height="1" fill="#f8f8f4"/><rect x="8" y="3" width="7" height="1" fill="#3c3c3e"/><rect x="1" y="4" width="3" height="1" fill="#3c3c3e"/><rect x="4" y="4" width="4" height="1" fill="#f8f8f4"/><rect x="8" y="4" width="7" height="1" fill="#3c3c3e"/><rect x="0" y="5" width="3" height="1" fill="#3c3c3e"/><rect x="3" y="5" width="5" height="1" fill="#f8f8f4"/><rect x="8" y="5" width="8" height="1" fill="#3c3c3e"/><rect x="0" y="6" width="3" height="1" fill="#3c3c3e"/><rect x="3" y="6" width="5" height="1" fill="#f8f8f4"/><rect x="8" y="6" width="8" height="1" fill="#3c3c3e"/><rect x="0" y="7" width="3" height="1" fill="#3c3c3e"/><rect x="3" y="7" width="5" height="1" fill="#f8f8f4"/><rect x="8" y="7" width="8" height="1" fill="#3c3c3e"/><rect x="0" y="8" width="3" height="1" fill="#3c3c3e"/><rect x="3" y="8" width="2" height="1" fill="#f8f8f4"/><rect x="5" y="8" width="3" height="1" fill="#3c3c3e"/><rect x="8" y="8" width="5" height="1" fill="#f8f8f4"/><rect x="13" y="8" width="3" height="1" fill="#3c3c3e"/><rect x="0" y="9" width="3" height="1" fill="#3c3c3e"/><rect x="3" y="9" width="3" height="1" fill="#f8f8f4"/><rect x="6" y="9" width="2" height="1" fill="#3c3c3e"/><rect x="8" y="9" width="5" height="1" fill="#f8f8f4"/><rect x="13" y="9" width="3" height="1" fill="#3c3c3e"/><rect x="0" y="10" width="3" height="1" fill="#3c3c3e"/><rect x="3" y="10" width="4" height="1" fill="#f8f8f4"/><rect x="7" y="10" width="1" height="1" fill="#3c3c3e"/><rect x="8" y="10" width="5" height="1" fill="#f8f8f4"/><rect x="13" y="10" width="3" height="1" fill="#3c3c3e"/><rect x="1" y="11" width="3" height="1" fill="#3c3c3e"/><rect x="4" y="11" width="8" height="1" fill="#f8f8f4"/><rect x="12" y="11" width="3" height="1" fill="#3c3c3e"/><rect x="1" y="12" width="4" height="1" fill="#3c3c3e"/><rect x="5" y="12" width="6" height="1" fill="#f8f8f4"/><rect x="11" y="12" width="4" height="1" fill="#3c3c3e"/><rect x="2" y="13" width="12" height="1" fill="#3c3c3e"/><rect x="3" y="14" width="10" height="1" fill="#3c3c3e"/><rect x="5" y="15" width="6" height="1" fill="#3c3c3e"/></svg></span><span class="co-txt"><b>OLX Group</b><i>PM, Search &amp; Discovery</i></span></a><span>Portugal</span></li>
+    <li><a class="co" href="https://www.secfi.com" target="_blank" rel="noopener"><span class="logo px"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#4c62e4"/><rect x="5" y="5" width="6" height="1" fill="#ffffff"/><rect x="3" y="6" width="6" height="1" fill="#ffffff"/><rect x="10" y="6" width="3" height="1" fill="#ffffff"/><rect x="3" y="7" width="5" height="1" fill="#ffffff"/><rect x="9" y="7" width="4" height="1" fill="#ffffff"/><rect x="3" y="8" width="4" height="1" fill="#ffffff"/><rect x="9" y="8" width="4" height="1" fill="#ffffff"/><rect x="3" y="9" width="3" height="1" fill="#ffffff"/><rect x="11" y="9" width="2" height="1" fill="#ffffff"/><rect x="4" y="10" width="1" height="1" fill="#ffffff"/></svg></span><span class="co-txt"><b>Secfi</b><i>PM, Financing Experience</i></span></a><span>Netherlands</span></li>
+    <li><a class="co" href="https://www.hugeinc.com" target="_blank" rel="noopener"><span class="logo px"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#ec008c"/><rect x="4" y="4" width="2" height="1" fill="#ffffff"/><rect x="10" y="4" width="2" height="1" fill="#ffffff"/><rect x="4" y="5" width="2" height="1" fill="#ffffff"/><rect x="10" y="5" width="2" height="1" fill="#ffffff"/><rect x="4" y="6" width="2" height="1" fill="#ffffff"/><rect x="10" y="6" width="2" height="1" fill="#ffffff"/><rect x="4" y="7" width="8" height="1" fill="#ffffff"/><rect x="4" y="8" width="8" height="1" fill="#ffffff"/><rect x="4" y="9" width="2" height="1" fill="#ffffff"/><rect x="10" y="9" width="2" height="1" fill="#ffffff"/><rect x="4" y="10" width="2" height="1" fill="#ffffff"/><rect x="10" y="10" width="2" height="1" fill="#ffffff"/><rect x="4" y="11" width="2" height="1" fill="#ffffff"/><rect x="10" y="11" width="2" height="1" fill="#ffffff"/></svg></span><span class="co-txt"><b>Huge Inc</b><i>Jr. Product Strategist</i></span></a><span>Brazil</span></li>
+  </ul>
+</section>
+
+<section class="writing" id="writing">
   <div class="label">05 · Writing</div>
   <div>
     <ul class="list">
@@ -342,34 +363,19 @@
   </div>
 </section>
 
-<section id="projects">
-  <div class="label">06 · Personal projects</div>
+<section class="lab-mini" id="lab">
+  <div class="label">06 · Lab</div>
   <div>
-    <div class="proj-head">
-      <div>
-        <h3 class="proj-title"><a href="photography/">photography</a></h3>
-        <p class="proj-sub">80 million views on Unsplash</p>
-      </div>
-      <a class="redlink" href="photography/">see all photos <span>→</span></a>
-    </div>
-    <div class="proj-head second">
-      <div>
-        <h3 class="proj-title"><a href="https://micaelaparente.com/diversidade-do-rio/">data art</a></h3>
-        <p class="proj-sub">Posters and maps about Rio</p>
-      </div>
-      <a class="redlink" href="https://micaelaparente.com/diversidade-do-rio/">see all projects <span>→</span></a>
-    </div>
-    <div class="proj-head second">
-      <div>
-        <h3 class="proj-title"><a href="mono-printable-calendar/">mono calendar</a></h3>
-        <p class="proj-sub">Printable calendar generator</p>
-      </div>
-      <a class="redlink" href="mono-printable-calendar/">open calendar <span>→</span></a>
-    </div>
+    <ul class="list">
+      <li><span>photography</span><span>street, travel, landscape</span></li>
+      <li><span>art posters</span><span>data art about Rio</span></li>
+      <li><span>small tools</span><span>mono printable calendar</span></li>
+    </ul>
+    <a class="redlink more" href="lab/">see the lab <span>→</span></a>
   </div>
 </section>
 
-<footer>
+<footer id="contact">
   <div class="contact">
     <p><a href="mailto:dot.product.mgp@gmail.com">dot.product.mgp@gmail.com</a></p>
     <p><a class="redlink" href="https://www.linkedin.com/in/micaelaparente">linkedin.com/in/micaelaparente <span>→</span></a></p>
