@@ -110,12 +110,31 @@
     .lb-wrap { padding-bottom: 64px; }
   }
   @media (prefers-reduced-motion: reduce) { .gallery img { transition: none; } }
+
+  /* lab look (same as /lab) */
+  :root { --paper: #eef0fa; --muted: #5d6178; --rule: #cdd2ec; }
+  .redlink { color: var(--blue); }
+  .redlink:hover { border-color: var(--blue); }
+  .gallery a { background: #dfe3f5; }
+  .gallery a:focus-visible { outline-color: var(--blue); }
+  .top { align-items: baseline; padding-bottom: 8px; }
+  .top .wm { font: 400 22px/1 var(--pixel); color: var(--blue); }
+  .top .wm .dot { width: .4em; height: .4em; margin-left: .08em; }
+  .top nav { display: flex; gap: 24px; }
+  .top nav a { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: color .15s; }
+  .top nav a:hover { color: var(--blue); }
+  .top nav a[aria-current] { color: var(--ink); }
 </style>
 </head>
 <body>
 
 <div class="top">
-  <a class="home" href="../">mica<span class="dot"></span></a>
+  <a class="wm" href="../lab/">lab<span class="dot"></span></a>
+  <nav aria-label="lab">
+    <a href="./" aria-current="page">photos</a>
+    <a href="../diversidade-do-rio/">posters</a>
+    <a href="../mono-printable-calendar/">calendar</a>
+  </nav>
 </div>
 
 <div class="intro">
@@ -207,7 +226,7 @@
 
 <footer>
   <a class="redlink" href="https://unsplash.com/@mparente">see more on unsplash <span>→</span></a>
-  <a class="redlink" href="../">back to home <span>→</span></a>
+  <a class="redlink" href="../lab/">back to lab <span>→</span></a>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Photo viewer">
