@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>2027 printable calendar maker — mono calendar — mica</title>
-<meta name="description" content="2027 calendar to print in black and white: one A4 landscape sheet per month, with holidays and reminders. Free, right in your browser.">
+<title>Free Printable 2027 Calendar with Holidays — mono calendar</title>
+<meta name="description" content="Free printable 2027 calendar, one sheet per month. Suggests holidays for the US, UK, Canada, Australia, Ireland and New Zealand, plus your own reminders.">
 <meta name="theme-color" content="#f8f8f4">
 <link rel="canonical" href="https://micaelaparente.com/mono-printable-calendar/en/">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://micaelaparente.com/mono-printable-calendar/en/">
 <meta property="og:title" content="Minimalist calendars to customize and print at home — mono calendar">
-<meta property="og:description" content="Pick a style, add your reminders and print. One A4 sheet per month, no backgrounds or colors.">
+<meta property="og:description" content="Pick a style, add your reminders and print. With holidays for the US, UK, Canada, Australia, Ireland, New Zealand and more.">
 <meta property="og:image" content="https://micaelaparente.com/mono-printable-calendar/og-en.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <link rel="alternate" hreflang="pt-BR" href="https://micaelaparente.com/mono-printable-calendar/">
 <link rel="alternate" hreflang="en" href="https://micaelaparente.com/mono-printable-calendar/en/">
 <link rel="alternate" hreflang="x-default" href="https://micaelaparente.com/mono-printable-calendar/en/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"mono calendar","url":"https://micaelaparente.com/mono-printable-calendar/en/","inLanguage":"en","description":"2027 calendar to print in black and white: one A4 landscape sheet per month, with holidays and reminders.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"mica","url":"https://micaelaparente.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"mono calendar","url":"https://micaelaparente.com/mono-printable-calendar/en/","inLanguage":"en","description":"Free printable 2027 calendar, one sheet per month. Suggests holidays for the US, UK, Canada, Australia, Ireland and New Zealand, plus your own reminders.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"mica","url":"https://micaelaparente.com/"}}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
@@ -640,7 +640,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
 </div>
 <!-- sobre -->
 <section class="sobre" id="sobre" aria-labelledby="sobreH">
-  <h2 id="sobreH">2027 calendar to print at home</h2>
+  <h2 id="sobreH">Free printable 2027 calendar with holidays</h2>
   <p>mono calendar makes a yearly calendar to print on a black and white printer: one A4 landscape sheet per month, with no backgrounds or colors, so it uses little ink. It’s free and runs right in your browser, nothing to install.</p>
   <h3>How it works</h3>
   <ol>
@@ -728,7 +728,7 @@ const dim=(y,m)=>new Date(y,m+1,0).getDate();
 const uid=()=>Math.random().toString(36).slice(2,10);
 const pad=n=>String(n).padStart(2,'0');
 const ddmm=(m,d)=>MD?`${pad(m+1)}/${pad(d)}`:`${pad(d)}/${pad(m+1)}`;
-if(EN){document.documentElement.lang='en';document.title='2027 printable calendar maker — mono calendar — mica';{const s=$('#sobre'),e=$('#sobreEn');if(s&&e){s.innerHTML=e.innerHTML;s.lang='en'}}$$('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);
+if(EN){document.documentElement.lang='en';document.title='Free Printable 2027 Calendar with Holidays — mono calendar';{const s=$('#sobre'),e=$('#sobreEn');if(s&&e){s.innerHTML=e.innerHTML;s.lang='en'}}$$('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);
  [['al','aria-label'],['ti','title']].forEach(([k,a])=>$$(`[data-en-${k}]`).forEach(e=>e.setAttribute(a,e.getAttribute('data-en-'+k))));
  const md=$('meta[name=description]');if(md)md.content='Yearly calendar to print in black and white: one A4 landscape sheet per month, with holidays and reminders.'}
 

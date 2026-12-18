@@ -660,7 +660,7 @@ select.in:disabled{background-color:var(--paper);color:var(--muted)}
   </dl>
 </section>
 <template id="sobreEn">
-  <h2 id="sobreH">2027 calendar to print at home</h2>
+  <h2 id="sobreH">Free printable 2027 calendar with holidays</h2>
   <p>mono calendar makes a yearly calendar to print on a black and white printer: one A4 landscape sheet per month, with no backgrounds or colors, so it uses little ink. It’s free and runs right in your browser, nothing to install.</p>
   <h3>How it works</h3>
   <ol>
@@ -748,7 +748,7 @@ const dim=(y,m)=>new Date(y,m+1,0).getDate();
 const uid=()=>Math.random().toString(36).slice(2,10);
 const pad=n=>String(n).padStart(2,'0');
 const ddmm=(m,d)=>MD?`${pad(m+1)}/${pad(d)}`:`${pad(d)}/${pad(m+1)}`;
-if(EN){document.documentElement.lang='en';document.title='2027 printable calendar maker — mono calendar — mica';{const s=$('#sobre'),e=$('#sobreEn');if(s&&e){s.innerHTML=e.innerHTML;s.lang='en'}}$$('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);
+if(EN){document.documentElement.lang='en';document.title='Free Printable 2027 Calendar with Holidays — mono calendar';{const s=$('#sobre'),e=$('#sobreEn');if(s&&e){s.innerHTML=e.innerHTML;s.lang='en'}}$$('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);
  [['al','aria-label'],['ti','title']].forEach(([k,a])=>$$(`[data-en-${k}]`).forEach(e=>e.setAttribute(a,e.getAttribute('data-en-'+k))));
  const md=$('meta[name=description]');if(md)md.content='Yearly calendar to print in black and white: one A4 landscape sheet per month, with holidays and reminders.'}
 
